@@ -26,4 +26,4 @@ buttons.forEach(button=>button.addEventListener('click',()=>select(button.datase
 search.addEventListener('input',filter);kind.addEventListener('change',filter);languageButton.addEventListener('click',()=>setLanguage(lang==='de'?'en':'de'));
 select(location.hash.slice(1)||(sheets.some(sheet=>sheet.id==='team-gold-crm-showcase')?'team-gold-crm-showcase':buttons[0]?.dataset.id));setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'de');
 if(matchMedia('(max-width:820px)').matches)document.querySelector('details').open=false;
-</script></body></html>
+</script><script src="/project-media.js?v=4"></script></body></html>

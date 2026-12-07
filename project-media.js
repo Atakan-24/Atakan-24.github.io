@@ -1,26 +1,33 @@
-// Keep project clips under visitor control and avoid competing audio tracks.
-document.addEventListener('play', function (event) {
-  if (!(event.target instanceof HTMLVideoElement)) return;
-  document.querySelectorAll('video').forEach(function (video) {
-    if (video !== event.target) video.pause();
-  });
-}, true);
-
-// The CRM clip starts muted when it scrolls into view, unless the visitor has paused it.
+// All clips play muted and looped while on screen. A clip the visitor pauses stays
+// paused until they press play again; unmuting one clip mutes the others.
 (function () {
-  var video = document.querySelector('[data-project="team-gold-crm-showcase"] video');
-  if (!video || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var pausedByVisitor = false;
-  video.muted = true;
-  video.loop = true;
-  video.preload = 'auto';
-  video.addEventListener('pause', function () { pausedByVisitor = !video.ended && !hidden; });
-  var hidden = false;
-  new IntersectionObserver(function (entries) {
-    hidden = !entries[0].isIntersecting;
-    if (hidden) video.pause();
-    else if (!pausedByVisitor) video.play().catch(function () {});
-  }, { threshold: 0.5 }).observe(video);
+  var videos = document.querySelectorAll('video');
+  var onScreen = new Set();
+  var pausedByVisitor = new Set();
+  videos.forEach(function (video) {
+    video.muted = true;
+    video.loop = true;
+    video.addEventListener('play', function () { pausedByVisitor.delete(video); });
+    video.addEventListener('pause', function () { if (onScreen.has(video)) pausedByVisitor.add(video); });
+    video.addEventListener('volumechange', function () {
+      if (video.muted) return;
+      videos.forEach(function (other) { if (other !== video) other.muted = true; });
+    });
+  });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var video = e.target;
+      if (!e.isIntersecting) {
+        onScreen.delete(video);
+        video.pause();
+      } else {
+        onScreen.add(video);
+        if (!pausedByVisitor.has(video)) video.play().catch(function () {});
+      }
+    });
+  }, { threshold: 0.5 });
+  videos.forEach(function (video) { io.observe(video); });
 })();
 
 document.querySelectorAll('.ba__row').forEach(function (row) {
