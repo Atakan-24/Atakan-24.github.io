@@ -16,7 +16,7 @@ Explain engineering work through examples and enable a practical project convers
 - Scroll-driven CRM illustration, scoring and pagination examples.
 - Local quick answers plus a separate external free-text chat.
 - Includes updated CRM and voice case studies and a new sharing image.
-- Includes six project previews with media and linked DE/EN documentation for the 16 public repositories.
+- Includes six project previews with media and linked DE/EN documentation for the 18 public repositories.
 
 ## Structure
 

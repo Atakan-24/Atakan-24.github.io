@@ -194,6 +194,206 @@
     }
   },
   {
+    "name": "arch-linux-prayer-board",
+    "visibility": "public",
+    "category": "application",
+    "group": "Arch Ricing Prayer Times",
+    "summary": {
+      "de": "Islamische Gebetszeiten für den Linux-Desktop als Vollbild-Tafel, kompakte Leiste und passives Hintergrundbild. Python mit GTK 3 und Cairo; die Zeiten kommen aus dem Fazilet-Kalender und werden zwischengespeichert. Version 0.5.1 ist ein Quellpaket für die Installation pro Benutzer.",
+      "en": "Islamic prayer times for the Linux desktop as a full-screen board, a compact bar and a passive wallpaper. Python with GTK 3 and Cairo; times come from the Fazilet Calendar and are cached. Release 0.5.1 is a per-user source package."
+    },
+    "purpose": {
+      "de": "Die Tafel zeigt das nächste Gebet, einen Countdown und die Ortszeit einer gewählten Stadt und dient zugleich zum Üben arabisch-indischer Ziffern. Sie ist für Arch-Linux-Ricing mit bspwm/X11 gebaut und unterstützt Wayland, wenn der Compositor Layer-Shell anbietet.",
+      "en": "The board shows the next prayer, a countdown and the local time for a chosen city, and doubles as practice for Arabic-Indic numerals. It is built for Arch Linux ricing with bspwm/X11 and supports Wayland where the compositor offers layer-shell."
+    },
+    "features": {
+      "de": [
+        "Vollbild-Tafel mit Ortswahl, Countdown, Ortszeit und umschaltbaren arabischen oder umschriebenen Gebetsnamen.",
+        "Kompakte Leiste `--bar` mit Position, Vorschau und optionaler Stadtuhr; passiver Hintergrund `--wall` unter X11 oder Wayland mit Layer-Shell.",
+        "Einmalige Ausgabe `--waybar` und `--polybar` aus den zwischengespeicherten Zeiten für vorhandene Leisten.",
+        "Einstellungen für Logo, Zahlenregen, Anzeigeformat und Lernkarten, Oberfläche auf Englisch oder Deutsch und Zurücksetzen auf die Standardansicht.",
+        "Anzeige- und Energie-Timer für ruhiges Zeichnen und Abdunkeln; der CPU-Sparmodus begrenzt Animationen auf acht Bilder pro Sekunde."
+      ],
+      "en": [
+        "Full-screen board with location chooser, countdown, local time and switchable Arabic or transliterated prayer names.",
+        "Compact `--bar` with placement, preview and optional city clock; passive `--wall` background on X11 or Wayland layer-shell.",
+        "One-shot `--waybar` and `--polybar` output from cached times for existing panels.",
+        "Appearance controls for logo, number rain, readout format and learning cards, an English or German interface and a reset to defaults.",
+        "Display and power timers for quiet rendering and dimming; a CPU saver caps animation at eight frames per second."
+      ]
+    },
+    "architecture": {
+      "de": [
+        "`app/data.py` holt den Zeitplan, prüft jeden Tag auf Vollständigkeit und Reihenfolge und speichert ihn unter `~/.cache/arch-prayer-board`.",
+        "`app/view.py`, die `board_*`-Module und `prayer_bar.py` zeichnen Tafel und Leiste mit GTK und Cairo; `ui_language.py` enthält die deutschen und englischen Texte.",
+        "`install.sh` installiert pro Benutzer nach `~/.local`, ohne sudo, und ersetzt keine vorhandenen Dateien. `desktop-ui/` enthält eine optionale bspwm-Desktop-Suite mit App-Rad, Starter und Quran-Übung.",
+        "`tests/` enthält Unit-Tests für Aussehen, Leiste, Bedienelemente, Energie, Anzeige und Sprache sowie Smoke-Tests für echte Leisten- und Hintergrundfenster."
+      ],
+      "en": [
+        "`app/data.py` fetches the timetable, checks each day for completeness and order, and caches it under `~/.cache/arch-prayer-board`.",
+        "`app/view.py`, the `board_*` modules and `prayer_bar.py` draw the board and bar with GTK and Cairo; `ui_language.py` holds the English and German texts.",
+        "`install.sh` installs per user into `~/.local` without sudo and refuses to replace existing files. `desktop-ui/` holds an optional bspwm desktop suite with an app wheel, launcher and Quran practice.",
+        "`tests/` contains unit tests for appearance, bar, controls, power, readout and language, plus smoke tests that open real bar and wallpaper windows."
+      ]
+    },
+    "setup": [
+      {
+        "command": "sha256sum -c SHA256SUMS\ntar -xzf arch-prayer-board-0.5.1.tar.gz\ncd arch-prayer-board-0.5.1\nsh install.sh",
+        "de": "Release-Archiv und SHA256SUMS herunterladen, prüfen, entpacken und als Desktop-Benutzer installieren. Benötigt Python 3.10+, GTK 3, PyGObject, Pycairo, curl, Node.js und tzdata.",
+        "en": "Download the release archive and SHA256SUMS, verify, unpack and install as the desktop user. Needs Python 3.10+, GTK 3, PyGObject, Pycairo, curl, Node.js and tzdata."
+      }
+    ],
+    "files": [
+      {
+        "path": "app/data.py",
+        "de": "Zeitplan holen, prüfen und zwischenspeichern.",
+        "en": "Fetches, checks and caches the timetable."
+      },
+      {
+        "path": "app/view.py",
+        "de": "Vollbild-Tafel mit GTK und Cairo.",
+        "en": "Full-screen board with GTK and Cairo."
+      },
+      {
+        "path": "app/prayer_bar.py",
+        "de": "Kompakte Leiste und Ausgabe für Waybar und Polybar.",
+        "en": "Compact bar and Waybar/Polybar output."
+      },
+      {
+        "path": "install.sh",
+        "de": "Installation pro Benutzer ohne sudo.",
+        "en": "Per-user installation without sudo."
+      },
+      {
+        "path": "install-ricing.sh",
+        "de": "Gemeinsame Installation mit Hermes Ricing oder nur einem der beiden Teile.",
+        "en": "Combined installation with Hermes Ricing, or either part alone."
+      },
+      {
+        "path": "desktop-ui/",
+        "de": "Optionale bspwm-Desktop-Suite, frühe Beta.",
+        "en": "Optional bspwm desktop suite, early beta."
+      },
+      {
+        "path": "docs/PLATFORMS.md",
+        "de": "Leiste, Hintergrund und Verhalten unter X11 und Wayland.",
+        "en": "Bar, wallpaper and behaviour on X11 and Wayland."
+      }
+    ],
+    "limits": {
+      "de": [
+        "Der erste Start braucht Internet; danach wird der Zwischenspeicher genutzt, solange er das aktuelle Datum abdeckt.",
+        "Die Verankerung unter Wayland braucht gtk-layer-shell und Unterstützung durch den Compositor. Sonst ist die Leiste ein normales Fenster, und `--wall` beendet sich, ohne das Hintergrundbild zu ändern.",
+        "KDE, GNOME, Hyprland, mehrere Monitore und Skalierung sind nicht in allen Kombinationen geprüft.",
+        "Die Desktop-Suite in `desktop-ui/` ist eine frühe Beta, nur unter Arch mit bspwm/X11 getestet. Persönliche Erweiterungen aus dem Rundgang (Polybar-Thema, Erinnerungsdienste, Fensterregeln) gehören nicht zum Paket.",
+        "Im Hauptverzeichnis liegt keine Lizenzdatei. Die Tests wurden für diese Seite nicht ausgeführt."
+      ],
+      "en": [
+        "The first launch needs internet; afterwards the cached timetable is used while it covers the current date.",
+        "Wayland anchoring needs gtk-layer-shell and compositor support. Otherwise the bar is a normal window, and `--wall` exits without changing the wallpaper.",
+        "KDE, GNOME, Hyprland, multi-monitor and scaling combinations are not universally validated.",
+        "The desktop suite in `desktop-ui/` is an early beta, tested only on Arch with bspwm/X11. Personal integrations from the walkthrough (Polybar theme, reminder services, window rules) are not part of the package.",
+        "There is no license file at the repository root. The tests were not run for this page."
+      ]
+    },
+    "sources": [
+      {
+        "title": "README.md",
+        "url": "https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/README.md"
+      },
+      {
+        "title": "docs/PLATFORMS.md",
+        "url": "https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/docs/PLATFORMS.md"
+      },
+      {
+        "title": "app/data.py",
+        "url": "https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/app/data.py"
+      },
+      {
+        "title": "Releases",
+        "url": "https://github.com/Atakan-24/arch-linux-prayer-board/releases"
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "source",
+          "de": "Fazilet-Kalender",
+          "en": "Fazilet Calendar"
+        },
+        {
+          "id": "data",
+          "de": "Holen, prüfen, zwischenspeichern",
+          "en": "Fetch, check and cache"
+        },
+        {
+          "id": "board",
+          "de": "Vollbild-Tafel (GTK, Cairo)",
+          "en": "Full-screen board (GTK, Cairo)"
+        },
+        {
+          "id": "bar",
+          "de": "Kompakte Leiste --bar",
+          "en": "Compact bar --bar"
+        },
+        {
+          "id": "wall",
+          "de": "Hintergrund --wall",
+          "en": "Wallpaper --wall"
+        },
+        {
+          "id": "panels",
+          "de": "Waybar / Polybar",
+          "en": "Waybar / Polybar"
+        }
+      ],
+      "edges": [
+        [
+          "source",
+          "data"
+        ],
+        [
+          "data",
+          "board"
+        ],
+        [
+          "data",
+          "bar"
+        ],
+        [
+          "data",
+          "wall"
+        ],
+        [
+          "data",
+          "panels"
+        ]
+      ]
+    },
+    "media": [
+      {
+        "kind": "video",
+        "url": "assets/ricing/arch-walk.mp4",
+        "caption": {
+          "de": "26 Sekunden, aufgenommen auf einem laufenden Arch-Linux-Desktop.",
+          "en": "26 seconds, recorded on a running Arch Linux desktop."
+        }
+      },
+      {
+        "kind": "demo",
+        "url": "https://atakan-24.github.io/arch-linux-prayer-board/",
+        "caption": {
+          "de": "Vollständiger Rundgang mit Kapiteln.",
+          "en": "Full walkthrough with chapters."
+        }
+      }
+    ],
+    "evidence_note": {
+      "de": "README, docs/PLATFORMS.md, Dateiliste, app/data.py und die Releases am 08.12.2026 statisch geprüft (Commit 77fc8f0). Das Video stammt aus dem Repository. Installation und Tests wurden hier nicht ausgeführt.",
+      "en": "Statically reviewed the README, docs/PLATFORMS.md, file list, app/data.py and releases on 8 December 2026 (commit 77fc8f0). The video comes from the repository. Installation and tests were not run here."
+    }
+  },
+  {
     "name": "Atakan-24.github.io",
     "visibility": "public",
     "category": "application",
@@ -212,14 +412,14 @@
         "Scrollgesteuerte CRM-Darstellung, Bewertungs- und Paginierungsbeispiele.",
         "Lokale Kurzantworten und ein separater externer Freitext-Chat.",
         "aktualisierte CRM- und Voice-Fallstudien sowie neues Link-Vorschaubild.",
-        "sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation der 16 öffentlichen Repos."
+        "sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation der 18 öffentlichen Repos."
       ],
       "en": [
         "German and English editions, light and dark modes.",
         "Scroll-driven CRM illustration, scoring and pagination examples.",
         "Local quick answers plus a separate external free-text chat.",
         "Includes updated CRM and voice case studies and a new sharing image.",
-        "Includes six project previews with media and linked DE/EN documentation for the 16 public repositories."
+        "Includes six project previews with media and linked DE/EN documentation for the 18 public repositories."
       ]
     },
     "architecture": {
@@ -1216,6 +1416,212 @@
     "evidence_note": {
       "de": "README und gesamtes gitingest.py am 02.11.2026 gelesen. Das Skript wurde nicht ausgeführt und kein fremder Quellcode für diese Prüfung geklont.",
       "en": "Read the README and complete gitingest.py on 2 November 2026. The script was not run and no external source repository was cloned for this review."
+    }
+  },
+  {
+    "name": "hermes-ricing",
+    "visibility": "public",
+    "category": "application",
+    "group": "Hermes Ricing",
+    "summary": {
+      "de": "Fünf Plugins für die Agenten-App Hermes Desktop: Quran auswendig lernen, Gebetszeiten im Hintergrund und kompakte Anzeigen im Arbeitsbereich. Version 1.0.0 installiert den Code auf macOS und Arch Linux; Rezitationen und Übersetzungen kommen separat dazu.",
+      "en": "Five plugins for the Hermes Desktop agent app that add Quran memorization, a prayer-time background and compact workspace meters. Release v1.0.0 installs the code on macOS and Arch Linux; recitations and translations are supplied separately."
+    },
+    "purpose": {
+      "de": "Das Auswendiglernen liegt neben der täglichen Arbeit mit Agenten statt in einer eigenen App. Eine Sure lässt sich wiederholen, pausieren und fortsetzen, während der Chat offen bleibt, und das Desert-Matrix-Thema zeigt die nächste Gebetszeit im Chat-Hintergrund.",
+      "en": "Memorization sits next to everyday agent work instead of in a separate app. A surah can be repeated, paused and resumed while the chat stays open, and the Desert Matrix theme shows the next prayer time in the chat background."
+    },
+    "features": {
+      "de": [
+        "Einzelne Suren (90–114) oder getrennte Lern- und Wiederholungslisten; auswendig gelernte Suren werden getrennt von Hörzählern markiert.",
+        "Wiederholungen mit Pause und Fortsetzen; erledigte Wiederholungen bleiben erhalten, die restliche Abspielzeit wird geschätzt.",
+        "Verszeiten pro Aufnahme; Wort-Hervorhebung nur, wo eine geprüfte Wort-Zuordnung vorliegt.",
+        "Desert-Matrix-Hintergrund mit Gebetszeiten-Vorschau, Quran-Fokus zum Abdunkeln und Umschalter für Englisch und Deutsch.",
+        "Nur lesende Kontingentanzeigen für Codex und Claude, Aufschlüsselung der Kontextnutzung und ein Regler für die Denkstufe im Eingabefeld."
+      ],
+      "en": [
+        "Single surahs (90–114) or separate learning and review lists; memorized surahs are marked apart from listening counts.",
+        "Repetitions with pause and resume; completed repetitions are kept and the remaining playback time is estimated.",
+        "Verse timing files per recording; word highlighting only where a verified word-level alignment exists.",
+        "Desert Matrix background with a prayer timetable preview, Quran focus dimming and an English/German interface switch.",
+        "Read-only quota meters for Codex and Claude, a context-usage breakdown and a reasoning-effort control in the composer."
+      ]
+    },
+    "architecture": {
+      "de": [
+        "Jedes Plugin ist eine JavaScript-Datei unter `plugins/` auf Basis des Hermes-Plugin-SDK und React; die Oberflächentexte stehen in eigenen Übersetzungstabellen.",
+        "`install.py` kopiert die fünf Einstiegspunkte in den Hermes-Ordner `desktop-plugins`, hält SHA-256-Prüfsummen in einem Manifest fest und schreibt atomar.",
+        "Der Installer verweigert symbolische Links und fremde Plugins mit gleichem Namen; die Deinstallation entfernt nur unveränderte, selbst verwaltete Einstiegspunkte."
+      ],
+      "en": [
+        "Each plugin is one JavaScript file under `plugins/`, built on the Hermes plugin SDK and React; UI texts live in explicit translation tables.",
+        "`install.py` copies the five entry points into the Hermes `desktop-plugins` folder, records SHA-256 digests in a manifest and writes atomically.",
+        "The installer refuses symbolic links and foreign plugins of the same name; uninstall removes only unchanged, managed entry points."
+      ]
+    },
+    "setup": [
+      {
+        "command": "python3 install.py install",
+        "de": "Als normaler Benutzer mit vorhandenem, kompatiblem Hermes Desktop und Python 3.10+ ausführen. `python3 install.py uninstall` entfernt es wieder.",
+        "en": "Run as your normal user with an existing compatible Hermes Desktop and Python 3.10+. `python3 install.py uninstall` removes it again."
+      }
+    ],
+    "files": [
+      {
+        "path": "install.py",
+        "de": "Installation und Deinstallation mit Manifest und Prüfsummen.",
+        "en": "Install and uninstall with a manifest and digests."
+      },
+      {
+        "path": "plugins/audio-regler/plugin.js",
+        "de": "Quran-Wiedergabe, Wiederholungen, Verszeiten und Fokus; das größte Plugin.",
+        "en": "Quran playback, repetitions, verse timing and focus; the largest plugin."
+      },
+      {
+        "path": "plugins/desert-matrix/plugin.js",
+        "de": "Hintergrund, Gebetszeiten-Vorschau und eigene Ansicht.",
+        "en": "Background, prayer timetable preview and its own view."
+      },
+      {
+        "path": "plugins/abo-leiste/plugin.js",
+        "de": "Zwei nur lesende Kontingentanzeigen.",
+        "en": "Two read-only quota meters."
+      },
+      {
+        "path": "plugins/kontext-anzeige/plugin.js",
+        "de": "Kontextnutzung nach Kategorien.",
+        "en": "Context usage by category."
+      },
+      {
+        "path": "plugins/denk-skala/plugin.js",
+        "de": "Regler für die Denkstufe, verbunden mit dem Hermes-Menü.",
+        "en": "Reasoning-effort control mapped to the Hermes menu."
+      },
+      {
+        "path": "docs/GALLERY.md",
+        "de": "Bildergalerie und Bedienhilfe, auch auf Deutsch.",
+        "en": "Screenshot gallery and controls guide, also in German."
+      }
+    ],
+    "limits": {
+      "de": [
+        "Nur Code: Rezitationen, Übersetzungen und Wortzeiten sind nicht enthalten und müssen vor der Wiedergabe in den Datenordner des Audio-Plugins gelegt werden.",
+        "Braucht einen vorhandenen, kompatiblen Hermes Desktop; die Plugins hängen von dessen SDK ab und laufen nicht eigenständig.",
+        "Die Ortswahl braucht eine externe Zeitplan-Anbindung und einen Städtekatalog, die dieses Repository nicht mitliefert.",
+        "Das Repository hat keine automatischen Tests und keine Lizenzdatei. Laut README ist der portable Datenablauf noch in Arbeit.",
+        "Bilder und Videos nutzen Beispielwerte oder zugeschnittene Aufnahmen; manche zeigen einen älteren Entwicklungsstand."
+      ],
+      "en": [
+        "Code only: recitations, translations and word-timing files are not bundled and must be added to the audio plugin's data folder before playback works.",
+        "Requires an existing compatible Hermes Desktop; the plugins depend on its SDK and do not run on their own.",
+        "The location picker needs an external timetable bridge and city catalog that this repository does not provide.",
+        "The repository has no automated tests and no license file. The README says the portable data workflow is still in development.",
+        "Images and videos use demo values or cropped captures; some show an earlier development build."
+      ]
+    },
+    "sources": [
+      {
+        "title": "README.md",
+        "url": "https://github.com/Atakan-24/hermes-ricing/blob/main/README.md"
+      },
+      {
+        "title": "install.py",
+        "url": "https://github.com/Atakan-24/hermes-ricing/blob/main/install.py"
+      },
+      {
+        "title": "plugins/",
+        "url": "https://github.com/Atakan-24/hermes-ricing/tree/main/plugins"
+      },
+      {
+        "title": "Release v1.0.0",
+        "url": "https://github.com/Atakan-24/hermes-ricing/releases/tag/v1.0.0"
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "installer",
+          "de": "install.py mit Manifest",
+          "en": "install.py with manifest"
+        },
+        {
+          "id": "plugins",
+          "de": "Fünf Plugin-Dateien",
+          "en": "Five plugin files"
+        },
+        {
+          "id": "sdk",
+          "de": "Hermes-Plugin-SDK und React",
+          "en": "Hermes plugin SDK and React"
+        },
+        {
+          "id": "audio",
+          "de": "Quran-Wiedergabe und Fokus",
+          "en": "Quran playback and focus"
+        },
+        {
+          "id": "matrix",
+          "de": "Desert-Matrix-Hintergrund",
+          "en": "Desert Matrix background"
+        },
+        {
+          "id": "meters",
+          "de": "Kontingent- und Kontextanzeigen",
+          "en": "Quota and context meters"
+        }
+      ],
+      "edges": [
+        [
+          "installer",
+          "plugins"
+        ],
+        [
+          "plugins",
+          "sdk"
+        ],
+        [
+          "sdk",
+          "audio"
+        ],
+        [
+          "sdk",
+          "matrix"
+        ],
+        [
+          "sdk",
+          "meters"
+        ]
+      ]
+    },
+    "media": [
+      {
+        "kind": "video",
+        "url": "https://atakan-24.github.io/hermes-ricing/media/hermes-workspace-motion.mp4",
+        "caption": {
+          "de": "16 Sekunden ohne Ton: Quran-Fokus und bewegter Arch-Hintergrund, macOS mit Beispielwerten.",
+          "en": "16 seconds, silent: Quran focus and animated Arch background, macOS with demo values."
+        }
+      },
+      {
+        "kind": "video",
+        "url": "https://atakan-24.github.io/hermes-ricing/media/live-2026-12-05/quran.mp4",
+        "caption": {
+          "de": "13 Sekunden ohne Ton: Rezitation von Al-Ikhlas mit Wort-Hervorhebung, aufgenommen unter Arch Linux.",
+          "en": "13 seconds, silent: Al-Ikhlas recitation with word highlighting, recorded on Arch Linux."
+        }
+      },
+      {
+        "kind": "demo",
+        "url": "https://atakan-24.github.io/hermes-ricing/",
+        "caption": {
+          "de": "Projektseite mit allen Videos.",
+          "en": "Project page with all videos."
+        }
+      }
+    ],
+    "evidence_note": {
+      "de": "README, install.py und die fünf Plugin-Dateien am 08.12.2026 statisch geprüft (Commit 048ec5a). Der Installer wurde gelesen, hier aber nicht ausgeführt. Die Videos stammen von der GitHub-Pages-Seite des Projekts.",
+      "en": "Statically reviewed the README, install.py and the five plugin files on 8 December 2026 (commit 048ec5a). The installer was read, not run here. The videos come from the project's GitHub Pages site."
     }
   },
   {

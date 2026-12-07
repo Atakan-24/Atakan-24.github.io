@@ -1,6 +1,6 @@
 # Atakan · GitHub project documentation
 
-16 repositories · DE / EN · 2026-11-02
+18 repositories · DE / EN · 2026-12-08
 
 Public projects only.
 
@@ -8,11 +8,13 @@ Public projects only.
 |---|---|---|
 | [ai-voice-agent-demo](projects/ai-voice-agent-demo.en.md) | Case study | Team Gold Voice Agent |
 | [Atakan-24.github.io](projects/atakan-24-github-io.en.md) | Application | Atakan profile and portfolio |
+| [arch-linux-prayer-board](projects/arch-linux-prayer-board.en.md) | Application | Arch Ricing Prayer Times |
 | [autolm](projects/autolm.en.md) | Research / experiment | AutoLM |
 | [fahm](projects/fahm.en.md) | Application | Fahm |
 | [gh-radar](projects/gh-radar.en.md) | Tool | gh-radar |
 | [git-secret-scan](projects/git-secret-scan.en.md) | Tool | git-secret-scan |
 | [gitingest](projects/gitingest.en.md) | Tool | gitingest |
+| [hermes-ricing](projects/hermes-ricing.en.md) | Application | Hermes Ricing |
 | [linux-werkzeuge](projects/linux-werkzeuge.en.md) | Tool | Linux Workplace Tools |
 | [multi-machine-agent-sync](projects/multi-machine-agent-sync.en.md) | Tool | Multi-machine Agent Sync |
 | [pokeapi](projects/pokeapi.en.md) | Upstream / fork | PokeAPI |
