@@ -66,4 +66,9 @@ README, docs/PLATFORMS.md, Dateiliste, app/data.py und die Releases am 08.12.202
 ## Bilder und Demos
 
 - [26 Sekunden, aufgenommen auf einem laufenden Arch-Linux-Desktop.](../assets/ricing/arch-walk.mp4)
+- [Gebetstafel mit Countdown, Uhr und den Gebetszeiten des Tages](../assets/ricing/a-1.jpg)
+- [Die Tafel als Hintergrund hinter offenen Programmen](../assets/ricing/a-2.jpg)
+- [Einstellungen für den Ziffernregen](../assets/ricing/a-3.jpg)
+- [Dichter Ziffernregen hinter der Tafel](../assets/ricing/a-4.jpg)
+- [Ruhige Tafel ohne Regen](../assets/ricing/a-5.jpg)
 - [Vollständiger Rundgang mit Kapiteln.](https://atakan-24.github.io/arch-linux-prayer-board/)

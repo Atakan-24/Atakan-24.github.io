@@ -380,6 +380,46 @@
         }
       },
       {
+        "kind": "image",
+        "url": "assets/ricing/a-1.jpg",
+        "caption": {
+          "de": "Gebetstafel mit Countdown, Uhr und den Gebetszeiten des Tages",
+          "en": "Prayer board with countdown, clock and the day's prayer times"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/a-2.jpg",
+        "caption": {
+          "de": "Die Tafel als Hintergrund hinter offenen Programmen",
+          "en": "The board as wallpaper behind open apps"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/a-3.jpg",
+        "caption": {
+          "de": "Einstellungen für den Ziffernregen",
+          "en": "Settings for the digit rain"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/a-4.jpg",
+        "caption": {
+          "de": "Dichter Ziffernregen hinter der Tafel",
+          "en": "Dense digit rain behind the board"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/a-5.jpg",
+        "caption": {
+          "de": "Ruhige Tafel ohne Regen",
+          "en": "Calm board without rain"
+        }
+      },
+      {
         "kind": "demo",
         "url": "https://atakan-24.github.io/arch-linux-prayer-board/",
         "caption": {

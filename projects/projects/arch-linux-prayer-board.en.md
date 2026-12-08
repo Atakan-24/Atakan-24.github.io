@@ -66,4 +66,9 @@ Statically reviewed the README, docs/PLATFORMS.md, file list, app/data.py and re
 ## Images and demos
 
 - [26 seconds, recorded on a running Arch Linux desktop.](../assets/ricing/arch-walk.mp4)
+- [Prayer board with countdown, clock and the day's prayer times](../assets/ricing/a-1.jpg)
+- [The board as wallpaper behind open apps](../assets/ricing/a-2.jpg)
+- [Settings for the digit rain](../assets/ricing/a-3.jpg)
+- [Dense digit rain behind the board](../assets/ricing/a-4.jpg)
+- [Calm board without rain](../assets/ricing/a-5.jpg)
 - [Full walkthrough with chapters.](https://atakan-24.github.io/arch-linux-prayer-board/)
