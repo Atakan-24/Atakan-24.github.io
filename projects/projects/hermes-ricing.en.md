@@ -63,4 +63,10 @@ Statically reviewed the README, install.py and the five plugin files on 8 Decemb
 
 - [16 seconds, silent: Quran focus and animated Arch background, macOS with demo values.](https://atakan-24.github.io/hermes-ricing/media/hermes-workspace-motion.mp4)
 - [13 seconds, silent: Al-Ikhlas recitation with word highlighting, recorded on Arch Linux.](https://atakan-24.github.io/hermes-ricing/media/live-2026-12-05/quran.mp4)
+- [Full setup: Quran bar, prayer time and Desert Matrix background](../assets/ricing/h-1.jpg)
+- [Quran focus mode](../assets/ricing/h-2.jpg)
+- [Reciter and playback settings](../assets/ricing/h-3.jpg)
+- [Practice lists for learning and memorized surahs](../assets/ricing/h-4.jpg)
+- [Prayer timetable preview](../assets/ricing/h-5.jpg)
+- [German interface](../assets/ricing/h-6.jpg)
 - [Project page with all videos.](https://atakan-24.github.io/hermes-ricing/)

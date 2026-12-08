@@ -1611,6 +1611,54 @@
         }
       },
       {
+        "kind": "image",
+        "url": "assets/ricing/h-1.jpg",
+        "caption": {
+          "de": "Gesamtansicht: Quran-Leiste, Gebetszeit und Desert-Matrix-Hintergrund",
+          "en": "Full setup: Quran bar, prayer time and Desert Matrix background"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/h-2.jpg",
+        "caption": {
+          "de": "Quran-Fokus",
+          "en": "Quran focus mode"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/h-3.jpg",
+        "caption": {
+          "de": "Rezitator und Wiedergabe einstellen",
+          "en": "Reciter and playback settings"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/h-4.jpg",
+        "caption": {
+          "de": "Übungslisten für Lernen und Auswendig",
+          "en": "Practice lists for learning and memorized surahs"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/h-5.jpg",
+        "caption": {
+          "de": "Vorschau der Gebetszeiten",
+          "en": "Prayer timetable preview"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/ricing/h-6.jpg",
+        "caption": {
+          "de": "Deutsche Oberfläche",
+          "en": "German interface"
+        }
+      },
+      {
         "kind": "demo",
         "url": "https://atakan-24.github.io/hermes-ricing/",
         "caption": {
