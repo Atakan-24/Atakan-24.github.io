@@ -412,14 +412,14 @@
         "Scrollgesteuerte CRM-Darstellung, Bewertungs- und Paginierungsbeispiele.",
         "Lokale Kurzantworten und ein separater externer Freitext-Chat.",
         "aktualisierte CRM- und Voice-Fallstudien sowie neues Link-Vorschaubild.",
-        "sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation der 18 öffentlichen Repos."
+        "sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation von 21 Projekten, davon 19 öffentlich."
       ],
       "en": [
         "German and English editions, light and dark modes.",
         "Scroll-driven CRM illustration, scoring and pagination examples.",
         "Local quick answers plus a separate external free-text chat.",
         "Includes updated CRM and voice case studies and a new sharing image.",
-        "Includes six project previews with media and linked DE/EN documentation for the 18 public repositories."
+        "Includes six project previews with media and linked DE/EN documentation for 21 projects, 19 of them public."
       ]
     },
     "architecture": {
@@ -1830,6 +1830,200 @@
     }
   },
   {
+    "name": "mobile-lab-app",
+    "visibility": "private",
+    "category": "application",
+    "group": "Mobile lab service, USA (client, anonymised)",
+    "summary": {
+      "de": "Ein Projekt für einen mobilen Blutentnahme-Dienst in den USA: Buchungswebsite, installierbare Patienten-App und Klinikportal mit zehn Bereichen. Englisch und Spanisch. Kundenprojekt, anonymisiert, Quellcode privat.",
+      "en": "One build for a US mobile blood-draw service: booking website, installable patient app and a clinic portal with ten sections. English and Spanish. Client build, anonymised, private source."
+    },
+    "purpose": {
+      "de": "Patienten buchen einen Hausbesuch, verfolgen ihn live und sehen, wie viele Blutabnahmen in ihrem Paket übrig sind. Die Klinik plant Termine und Personal an einer Stelle.",
+      "en": "Patients book a home visit, follow it live and see how many draws are left in their package. The clinic plans appointments and staff in one place."
+    },
+    "features": {
+      "de": [
+        "Buchung in vier Schritten mit gespeicherten Adressen, Preisübersicht und Einwilligung.",
+        "Besuch live mit Zeitleiste; Terminpass mit QR-Code und Kalenderdatei.",
+        "Pakete mit Restguthaben; jede Buchung zieht eine Blutabnahme vom ältesten aktiven Paket ab.",
+        "Klinikportal: Übersicht, Termine, Live-Besuche, Patienten, Personal, Leistungen, Abrechnung, Berichte, Support und Einstellungen.",
+        "Sprachassistent, der Termine prüfen und das Buchungsformular ausfüllen kann."
+      ],
+      "en": [
+        "Four-step booking with saved addresses, price review and consent.",
+        "Live visit timeline; appointment pass with QR code and calendar file.",
+        "Packages with remaining balance; each booking takes one draw from the oldest active package.",
+        "Clinic portal: overview, appointments, live visits, patients, field staff, services, billing, reports, support and settings.",
+        "Voice assistant that can check times and fill in the booking form."
+      ]
+    },
+    "architecture": {
+      "de": [
+        "React und TypeScript mit Vite; Website, Patienten-App und Portal in einer Anwendung.",
+        "Supabase mit Row-Level Security; Änderungen durch Personal über rollengeprüfte Funktionen mit Protokoll und Ratenbegrenzung.",
+        "Besuchsstatus per Realtime mit Polling als Ersatz.",
+        "Playwright-Tests für Abläufe, Layout in zwei Browser-Engines und Installation auf dem Handy."
+      ],
+      "en": [
+        "React and TypeScript with Vite; website, patient app and portal in one application.",
+        "Supabase with row-level security; staff changes go through role-checked functions with audit entries and rate limits.",
+        "Visit status via Realtime with polling as a fallback.",
+        "Playwright tests for workflows, layout in two browser engines and phone installation."
+      ]
+    },
+    "setup": [],
+    "files": [
+      {
+        "path": "src/app/BookingWizard.tsx",
+        "de": "Die vier Buchungsschritte.",
+        "en": "The four booking steps."
+      },
+      {
+        "path": "src/app/LiveVisit.tsx",
+        "de": "Zeitleiste des laufenden Besuchs.",
+        "en": "Timeline of the live visit."
+      },
+      {
+        "path": "src/app/portal/",
+        "de": "Die zehn Bereiche des Klinikportals.",
+        "en": "The ten clinic portal sections."
+      },
+      {
+        "path": "supabase/migrations/",
+        "de": "Schema, Row-Level Security und Funktionen.",
+        "en": "Schema, row-level security and functions."
+      },
+      {
+        "path": "tests/",
+        "de": "Playwright-Tests.",
+        "en": "Playwright tests."
+      }
+    ],
+    "limits": {
+      "de": [
+        "Private Vorschau mit Beispieldaten, noch kein Livebetrieb.",
+        "Zahlung ist eine Demo; echte Zahlung, E-Mail-Versand und Kalenderabgleich sind noch nicht gebaut.",
+        "Datenschutzseiten mit Blick auf US-Gesundheitsdaten, nicht zertifiziert und noch nicht juristisch geprüft.",
+        "Kundenname und Code werden nicht veröffentlicht."
+      ],
+      "en": [
+        "Private preview with sample data, not yet a live service.",
+        "Payment is a demo; real payment, email sending and calendar sync are not built yet.",
+        "Privacy pages written with US health-data rules in mind, not certified and not yet legally reviewed.",
+        "Client name and code are not published."
+      ]
+    },
+    "sources": [
+      {
+        "title": "Portfolio: Patient app and clinic portal",
+        "url": "https://atakan-24.github.io/"
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "site",
+          "de": "Buchungswebsite",
+          "en": "Booking website"
+        },
+        {
+          "id": "app",
+          "de": "Patienten-App (PWA)",
+          "en": "Patient app (PWA)"
+        },
+        {
+          "id": "portal",
+          "de": "Klinikportal",
+          "en": "Clinic portal"
+        },
+        {
+          "id": "db",
+          "de": "Supabase mit RLS",
+          "en": "Supabase with RLS"
+        },
+        {
+          "id": "live",
+          "de": "Live-Besuch (Realtime)",
+          "en": "Live visit (Realtime)"
+        },
+        {
+          "id": "voice",
+          "de": "Sprachassistent",
+          "en": "Voice assistant"
+        }
+      ],
+      "edges": [
+        [
+          "site",
+          "app"
+        ],
+        [
+          "app",
+          "portal"
+        ],
+        [
+          "site",
+          "voice"
+        ],
+        [
+          "app",
+          "db"
+        ],
+        [
+          "portal",
+          "live"
+        ]
+      ]
+    },
+    "media": [
+      {
+        "kind": "image",
+        "url": "assets/clinic/c-1.jpg",
+        "caption": {
+          "de": "Patienten-App: Besuch live, die Fachkraft ist unterwegs.",
+          "en": "Patient app: live visit with the phlebotomist on the way."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/clinic/c-2.jpg",
+        "caption": {
+          "de": "Buchung: Datum und Uhrzeit wählen.",
+          "en": "Booking: choose date and time."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/clinic/c-3.jpg",
+        "caption": {
+          "de": "Terminpass mit QR-Code.",
+          "en": "Appointment pass with QR code."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/clinic/c-4.jpg",
+        "caption": {
+          "de": "Klinikportal auf dem Handy mit Beispieldaten.",
+          "en": "Clinic portal on the phone with sample data."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/clinic/c-5.jpg",
+        "caption": {
+          "de": "Klinikberichte auf Spanisch im dunklen Modus.",
+          "en": "Clinic reports in Spanish, dark mode."
+        }
+      }
+    ],
+    "evidence_note": {
+      "de": "Beschrieben aus der privaten Projektübersicht des Repos am 08.12.2026. Bilder aus der privaten Vorschau mit Beispieldaten. Der Code ist nicht öffentlich.",
+      "en": "Described from the repository's private project overview on 8 December 2026. Screens from the private preview with sample data. The code is not public."
+    }
+  },
+  {
     "name": "multi-machine-agent-sync",
     "visibility": "public",
     "category": "tool",
@@ -2526,6 +2720,385 @@
     "evidence_note": {
       "de": "README, komplette Implementierung und Paketdatei am 02.11.2026 gelesen. Testzahlen sind dokumentarisch übernommen; weder Tests noch Datenbankanfragen wurden ausgeführt.",
       "en": "Read the README, complete implementation and package manifest on 2 November 2026. Test counts are documentary; no tests or database requests were run."
+    }
+  },
+  {
+    "name": "remote-rizq-discord-bot",
+    "visibility": "private",
+    "category": "application",
+    "group": "Remote Rizq (client)",
+    "summary": {
+      "de": "Discord-Bot für Remote Rizq, ein Online-Coaching-Programm. Er schickt jeden Morgen eine gebündelte Follow-up-Liste, meldet stille Teilnehmer, erinnert an Termine und liest Anwesenheits- und Formular-Exporte ein. Kundenprojekt, Quellcode privat.",
+      "en": "Discord bot for Remote Rizq, an online coaching program. It sends one grouped follow-up list each morning, flags quiet students, reminds everyone of events and reads attendance and form exports. Client build, private source."
+    },
+    "purpose": {
+      "de": "Das Team betreut über 150 Teilnehmerkanäle. Der Bot sagt ihm, wer eine Nachfrage braucht, statt dass jemand jeden Kanal von Hand durchsieht. Er schreibt Teilnehmern nicht von sich aus; das Team bleibt am Zug.",
+      "en": "The team looks after more than 150 student channels. The bot tells them who needs a check-in instead of someone reading every channel by hand. It does not message students on its own; the team stays in charge."
+    },
+    "features": {
+      "de": [
+        "Hinweis auf stille Teilnehmer: Wochengruppe nach 7 und 14 Tagen, Monatsgruppe nach 30 Tagen, in einem privaten Teamkanal.",
+        "Eine gebündelte Follow-up-Liste ab 9:00 UK-Zeit.",
+        "Erinnerungen an geplante Discord-Termine morgens sowie 5 Stunden und 1 Stunde vorher, mit @everyone in #announcements.",
+        "Tägliche Formularprüfung nach 22:00 UK-Zeit für die Rolle „Application Phase“.",
+        "Anwesenheits- und Formular-Exporte als CSV einlesen.",
+        "`/autopilot` schaltet jede Automatik einzeln ein und aus; alle starten ausgeschaltet."
+      ],
+      "en": [
+        "Quiet-student alerts: weekly group after 7 and 14 days, monthly group after 30 days, in a private team channel.",
+        "One grouped follow-up list from 9:00 UK time.",
+        "Reminders for scheduled Discord events in the morning and 5 hours and 1 hour before, pinging @everyone in #announcements.",
+        "Daily form check after 22:00 UK time for the Application Phase role.",
+        "Imports attendance and form exports as CSV.",
+        "`/autopilot` switches each automation on or off; all start switched off."
+      ]
+    },
+    "architecture": {
+      "de": [
+        "Python mit discord.py und SQLite; derselbe Regelkern läuft als Offline-Demo und als Dienst.",
+        "Private Einstellungen, Zugangsdaten und echte Exporte liegen außerhalb von Git.",
+        "Läuft als Dienst auf einem Mini-PC, der immer an ist; Sicherung der Datenbank vor Änderungen.",
+        "244 automatische Tests (Stand 07.12.2026)."
+      ],
+      "en": [
+        "Python with discord.py and SQLite; the same rule core runs as an offline demo and as a service.",
+        "Private settings, credentials and real exports stay outside Git.",
+        "Runs as a service on an always-on mini PC; the database is backed up before changes.",
+        "244 automated tests (as of 7 Dec 2026)."
+      ]
+    },
+    "setup": [],
+    "files": [
+      {
+        "path": "rrbot/rules.py",
+        "de": "Regeln für stille Teilnehmer und Fristen.",
+        "en": "Rules for quiet students and deadlines."
+      },
+      {
+        "path": "rrbot/service.py",
+        "de": "Dienstbetrieb mit Discord-Anbindung.",
+        "en": "Service mode with the Discord connection."
+      },
+      {
+        "path": "rrbot/store.py",
+        "de": "SQLite-Speicher und Sicherung.",
+        "en": "SQLite store and backup."
+      },
+      {
+        "path": "rrbot/sheets.py",
+        "de": "Einlesen von Formular- und Anwesenheitsdaten.",
+        "en": "Reads form and attendance data."
+      },
+      {
+        "path": "tests/",
+        "de": "Automatische Tests mit erfundenen Daten.",
+        "en": "Automated tests with invented data."
+      }
+    ],
+    "limits": {
+      "de": [
+        "Quellcode privat; die Seite beschreibt den Aufbau ohne Code.",
+        "Videos und Bilder zeigen nur Beispielkanäle wie #student-a; der Chatverlauf ist ausgeblendet.",
+        "Die Formularprüfung braucht ein freigegebenes Antwort-Sheet, das der Bot lesen darf."
+      ],
+      "en": [
+        "Source code private; this page describes the structure without code.",
+        "Videos and screens show sample channels such as #student-a only; chat history is hidden.",
+        "The form check needs an approved response sheet the bot is allowed to read."
+      ]
+    },
+    "sources": [
+      {
+        "title": "Portfolio: Discord operations bot for Remote Rizq",
+        "url": "https://atakan-24.github.io/"
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "discord",
+          "de": "Discord-Server",
+          "en": "Discord server"
+        },
+        {
+          "id": "bot",
+          "de": "Bot (discord.py)",
+          "en": "Bot (discord.py)"
+        },
+        {
+          "id": "store",
+          "de": "SQLite mit Sicherung",
+          "en": "SQLite with backup"
+        },
+        {
+          "id": "alerts",
+          "de": "Stille Teilnehmer, Liste",
+          "en": "Quiet students, list"
+        },
+        {
+          "id": "events",
+          "de": "Terminerinnerungen",
+          "en": "Event reminders"
+        },
+        {
+          "id": "forms",
+          "de": "Formular- und CSV-Import",
+          "en": "Form and CSV import"
+        }
+      ],
+      "edges": [
+        [
+          "discord",
+          "bot"
+        ],
+        [
+          "bot",
+          "store"
+        ],
+        [
+          "bot",
+          "alerts"
+        ],
+        [
+          "bot",
+          "events"
+        ],
+        [
+          "bot",
+          "forms"
+        ]
+      ]
+    },
+    "media": [
+      {
+        "kind": "video",
+        "url": "assets/discord-bot/guide.mp4",
+        "caption": {
+          "de": "1:14 Minuten · Erklärvideo auf Englisch (Musik: Kevin MacLeod, CC BY 4.0).",
+          "en": "1:14 minutes · explainer (music: Kevin MacLeod, CC BY 4.0)."
+        }
+      },
+      {
+        "kind": "video",
+        "url": "assets/discord-bot/walkthrough.mp4",
+        "caption": {
+          "de": "1:13 Minuten ohne Ton · Rundgang in Discord mit Beispielkanälen.",
+          "en": "1:13 minutes, silent · walkthrough in Discord with sample channels."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/d-2.jpg",
+        "caption": {
+          "de": "Das Team bekommt den Hinweis.",
+          "en": "The team gets the alert."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/d-3.jpg",
+        "caption": {
+          "de": "Terminerinnerungen mit @everyone.",
+          "en": "Event reminders with @everyone."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/d-4.jpg",
+        "caption": {
+          "de": "Tägliche Formularprüfung um 22:00 UK-Zeit.",
+          "en": "Daily form check at 22:00 UK time."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/d-5.jpg",
+        "caption": {
+          "de": "/autopilot für das Team.",
+          "en": "/autopilot team controls."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/d-7.jpg",
+        "caption": {
+          "de": "Hinweise zu stillen Teilnehmern in Discord.",
+          "en": "Student follow-up alerts in Discord."
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/d-8.jpg",
+        "caption": {
+          "de": "Tägliche Formularprüfung in Discord.",
+          "en": "Daily form check in Discord."
+        }
+      }
+    ],
+    "evidence_note": {
+      "de": "Beschrieben aus der privaten Projektdokumentation und den Anleitungsvideos vom 06.12.2026. Testzahl aus dem Arbeitsprotokoll vom 07.12.2026. Der Code ist nicht öffentlich.",
+      "en": "Described from the private project documentation and the guide videos of 6 December 2026. Test count from the work log of 7 December 2026. The code is not public."
+    }
+  },
+  {
+    "name": "simple-rec",
+    "visibility": "public",
+    "category": "application",
+    "group": "Simple REC",
+    "summary": {
+      "de": "Mac-Bildschirmrecorder, den KI-Assistenten bedienen können. Bildschirm, Systemton und Mikrofon werden lokal zu einem Verlauf aus Apps, Bildschirmtext und Gesprochenem, dazu ein eingebauter Editor. Das öffentliche Repo enthält Downloads und Anleitung; der Quellcode ist privat.",
+      "en": "A Mac screen recorder that AI assistants can operate. Screen, system sound and microphone become a local timeline of apps, on-screen text and speech, plus a built-in editor. The public repository holds downloads and instructions; the source code is private."
+    },
+    "purpose": {
+      "de": "Wer aufnimmt, soll danach Claude Code oder Codex sagen können, wie geschnitten wird, statt jeden Schnitt von Hand zu setzen. Dafür legt die App jede Aufnahme so ab, dass ein Agent sie lesen und bearbeiten kann.",
+      "en": "After recording, you tell Claude Code or Codex how to cut it instead of placing every cut by hand. The app stores each recording so an agent can read and edit it."
+    },
+    "features": {
+      "de": [
+        "Bildschirm, Kamera, Systemton und Mikrofon in einer Aufnahme; Quellenwechsel und Pause mitten in der Aufnahme.",
+        "Lokale Auswertung nach dem Stopp: Transkript mit Zeitmarken, Bildschirmtext (Apple Vision) und aktive App als Verlauf.",
+        "Editor mit Zeitleiste, Teilen, Löschen, Rückgängig, Zoom, Untertiteln und Export.",
+        "MCP-Server, über den Claude Code und Codex Aufnahmen auflisten, durchsuchen und schneiden.",
+        "Updatesuche in der App mit Prüfsumme; kostenlose Beta mit 30 Tagen Testzeit."
+      ],
+      "en": [
+        "Screen, camera, system sound and microphone in one recording; switch sources or pause mid-recording.",
+        "Local processing after stop: timestamped transcript, on-screen text (Apple Vision) and the active app as a timeline.",
+        "Editor with timeline, split, delete, undo, zoom, captions and export.",
+        "An MCP server lets Claude Code and Codex list, search and cut recordings.",
+        "In-app update check with checksum; free beta with a 30-day trial."
+      ]
+    },
+    "architecture": {
+      "de": [
+        "Swift/AppKit-App mit ScreenCaptureKit für Bildschirm und Systemton.",
+        "Python-Schritte nach der Aufnahme: Teile zusammenfügen, Whisper (MLX) für Sprache, Auswertung in `info.json`, `transcript.md` und `verlauf.md`.",
+        "Schnitte als Liste von Stücken in `info.json`; gerendert mit ffmpeg und Hardware-Encoder, das Original bleibt unverändert.",
+        "Alles läuft lokal auf dem Mac; Aufnahmen verlassen den Rechner nicht."
+      ],
+      "en": [
+        "Swift/AppKit app using ScreenCaptureKit for screen and system sound.",
+        "Python steps after recording: join parts, Whisper (MLX) for speech, results in `info.json`, `transcript.md` and `verlauf.md`.",
+        "Edits are a list of pieces in `info.json`, rendered with ffmpeg and the hardware encoder; the original stays untouched.",
+        "Everything runs locally on the Mac; recordings do not leave the machine."
+      ]
+    },
+    "setup": [],
+    "files": [
+      {
+        "path": "README.md",
+        "de": "Download, Voraussetzungen und Beta-Hinweis zum ersten Start.",
+        "en": "Download, requirements and the first-launch beta note."
+      },
+      {
+        "path": "assets/",
+        "de": "Bild der Webseite für das README.",
+        "en": "Website image for the README."
+      }
+    ],
+    "limits": {
+      "de": [
+        "Nur Apple-Silicon-Macs (M1 oder neuer) mit macOS 15 oder neuer.",
+        "Beta 0.9.8 vom 27.11.2026, noch nicht von Apple notarisiert; beim ersten Start „Trotzdem öffnen“ in den Systemeinstellungen.",
+        "Quellcode privat; das Repo enthält nur README und Bild, die Pakete liegen im Repo simple-rec-releases."
+      ],
+      "en": [
+        "Apple silicon Macs only (M1 or newer) with macOS 15 or newer.",
+        "Beta 0.9.8 from 27 Nov 2026, not yet notarized by Apple; on first launch use \"Open Anyway\" in System Settings.",
+        "Source code private; the repository holds only the README and an image, packages live in the simple-rec-releases repository."
+      ]
+    },
+    "sources": [
+      {
+        "title": "README.md",
+        "url": "https://github.com/Atakan-24/simple-rec/blob/main/README.md"
+      },
+      {
+        "title": "Simple REC website",
+        "url": "https://simplerec.teamgoldllc.de"
+      },
+      {
+        "title": "Release v0.9.8-beta",
+        "url": "https://github.com/Atakan-24/simple-rec-releases/releases/tag/v0.9.8-beta"
+      }
+    ],
+    "diagram": {
+      "nodes": [
+        {
+          "id": "capture",
+          "de": "ScreenCaptureKit-Aufnahme",
+          "en": "ScreenCaptureKit capture"
+        },
+        {
+          "id": "process",
+          "de": "Whisper, OCR, aktive App",
+          "en": "Whisper, OCR, active app"
+        },
+        {
+          "id": "folder",
+          "de": "Aufnahme-Ordner mit Verlauf",
+          "en": "Recording folder with timeline"
+        },
+        {
+          "id": "editor",
+          "de": "Editor mit Zeitleiste",
+          "en": "Editor with timeline"
+        },
+        {
+          "id": "mcp",
+          "de": "MCP für Claude und Codex",
+          "en": "MCP for Claude and Codex"
+        },
+        {
+          "id": "render",
+          "de": "ffmpeg-Schnitt",
+          "en": "ffmpeg render"
+        }
+      ],
+      "edges": [
+        [
+          "capture",
+          "process"
+        ],
+        [
+          "process",
+          "folder"
+        ],
+        [
+          "folder",
+          "editor"
+        ],
+        [
+          "folder",
+          "mcp"
+        ],
+        [
+          "mcp",
+          "render"
+        ]
+      ]
+    },
+    "media": [
+      {
+        "kind": "video",
+        "url": "https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4",
+        "caption": {
+          "de": "1:22 Minuten · Studio-Rundgang von der Simple-REC-Webseite.",
+          "en": "1:22 minutes · studio tour from the Simple REC website."
+        }
+      },
+      {
+        "kind": "demo",
+        "url": "https://simplerec.teamgoldllc.de",
+        "caption": {
+          "de": "Webseite mit Download und Demo.",
+          "en": "Website with download and demo."
+        }
+      }
+    ],
+    "evidence_note": {
+      "de": "Öffentliches README (Commit c12781f) und Releases am 08.12.2026 gelesen. Die Beschreibung von Aufbau und Funktionen stammt aus der privaten Projektübergabe des Entwicklers; der Code selbst ist nicht öffentlich.",
+      "en": "Read the public README (commit c12781f) and releases on 8 December 2026. Structure and features are described from the developer's private project handover; the code itself is not public."
     }
   },
   {

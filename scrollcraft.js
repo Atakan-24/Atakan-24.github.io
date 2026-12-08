@@ -1185,6 +1185,10 @@
       layout();
     }, { passive: true });
 
+    // Lazy images and clips grow the page after the first layout. Without a fresh
+    // measure every act below them pins at a stale offset and starts moving early.
+    new ResizeObserver(layout).observe(document.body);
+
     if (document.fonts && document.fonts.ready) {
       // Line splitting measures line boxes, so it has to wait for the real face.
       document.fonts.ready.then(function () {

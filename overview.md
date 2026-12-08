@@ -4,7 +4,7 @@
 - `de/index.html`: German edition with the same project links.
 - `scrollcraft.css` / `scrollcraft.js`: shared visual tokens and scroll behavior.
 - `project-media.css` / `project-media.js`: project previews and visitor-controlled video playback.
-- `projects/`: reviewed bilingual documentation for the 18 public repositories, with diagrams, local screenshots and links to public project media.
+- `projects/`: reviewed bilingual documentation for 21 projects (19 public repositories, 2 private client builds described without code), with diagrams, local screenshots and links to public project media.
 - `og.jpg`: image shown when a portfolio link is shared.
 - `v1/`: clearly identified historical edition.
 

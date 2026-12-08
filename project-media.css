@@ -42,7 +42,6 @@
   object-fit: contain;
 }
 .project-preview__media video { background: #08090b; }
-.project-preview__media + .project-preview__media, .project-preview__media + .ps__strip { margin-top: var(--sc-2); }
 .project-preview__description {
   color: var(--sc-ink-soft);
   font-size: var(--sc-t-base);
@@ -97,7 +96,10 @@
 .ps__strip { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: .5rem; }
 .ps__strip img { flex: 0 0 min(46%, 230px); height: auto; min-width: 0; aspect-ratio: 480 / 1039; object-fit: cover; scroll-snap-align: start; border-radius: 18px; border: 1px solid color-mix(in oklab, currentColor 14%, transparent); }
 @media (max-width: 700px) { .ps__strip img { flex-basis: 62%; } }
-.ps__strip--wide img { flex-basis: min(78%, 520px); aspect-ratio: auto; object-fit: contain; align-self: flex-start; background: var(--sc-surface); }
-@media (max-width: 700px) { .ps__strip--wide img { flex-basis: 88%; } }
+/* Wide clips and screens sit two to a column, so the row is as tall as a strip of
+   phone screens next to it and the headings of both cards line up. */
+.ps__strip--wide { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: min(432px, calc(88.5% - 11px)); }
+.ps__strip--wide > img, .ps__strip--wide > video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; scroll-snap-align: start; border-radius: 14px; background: #08090b; }
+@media (max-width: 700px) { .ps__strip--wide { grid-auto-columns: 88%; } }
 /* Phones: the phone mock-up of the Team Gold site is not shown */
 @media (max-width: 760px) { .v4-rail__dev--phone { display: none; } }

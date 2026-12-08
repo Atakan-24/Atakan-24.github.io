@@ -1,8 +1,8 @@
 # Atakan · GitHub-Projektdokumentation
 
-18 repositories · DE / EN · 2026-12-08
+21 Projekte · DE / EN · 2026-12-08
 
-Nur öffentliche Projekte.
+Öffentliche Repos und zwei private Kundenprojekte, ohne Code beschrieben.
 
 | Repository | Rolle | Projektgruppe |
 |---|---|---|
@@ -16,10 +16,13 @@ Nur öffentliche Projekte.
 | [gitingest](projects/gitingest.de.md) | Werkzeug | gitingest |
 | [hermes-ricing](projects/hermes-ricing.de.md) | Anwendung | Hermes Ricing |
 | [linux-werkzeuge](projects/linux-werkzeuge.de.md) | Werkzeug | Linux Workplace Tools |
+| [mobile-lab-app](projects/mobile-lab-app.de.md) | Anwendung · privat | Mobile lab service, USA (client, anonymised) |
 | [multi-machine-agent-sync](projects/multi-machine-agent-sync.de.md) | Werkzeug | Multi-machine Agent Sync |
 | [pokeapi](projects/pokeapi.de.md) | Fremdprojekt / Fork | PokeAPI |
 | [portfolio-tracker](projects/portfolio-tracker.de.md) | Anwendung | Atakan Portfolio |
+| [remote-rizq-discord-bot](projects/remote-rizq-discord-bot.de.md) | Anwendung · privat | Remote Rizq (client) |
 | [postgrest-keyset-page](projects/postgrest-keyset-page.de.md) | Werkzeug | postgrest-keyset-page |
+| [simple-rec](projects/simple-rec.de.md) | Anwendung | Simple REC |
 | [team-gold-crm-showcase](projects/team-gold-crm-showcase.de.md) | Fallstudie | Team Gold CRM |
 | [windows-screen-time-manager](projects/windows-screen-time-manager.de.md) | Anwendung | Windows Screen Time Manager |
 | [yt-transcript](projects/yt-transcript.de.md) | Werkzeug | yt-transcript |

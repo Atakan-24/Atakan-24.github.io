@@ -16,7 +16,7 @@ Technische Arbeit anhand von Beispielen erklären und ein konkretes Projektgespr
 - Scrollgesteuerte CRM-Darstellung, Bewertungs- und Paginierungsbeispiele.
 - Lokale Kurzantworten und ein separater externer Freitext-Chat.
 - aktualisierte CRM- und Voice-Fallstudien sowie neues Link-Vorschaubild.
-- sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation der 18 öffentlichen Repos.
+- sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation von 21 Projekten, davon 19 öffentlich.
 
 ## Aufbau
 

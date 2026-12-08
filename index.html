@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="scrollcraft.css">
-<link rel="stylesheet" href="/project-media.css?v=4">
+<link rel="stylesheet" href="/project-media.css?v=6">
 <style>
 /* ===========================================================================
    1 · TOKENS. The whole rebrand: six colours, two faces, one mono for code.
@@ -154,17 +154,12 @@
 @media (max-width: 700px) {
   .v4-controls { top: auto; bottom: max(0.75rem, env(safe-area-inset-bottom)); left: 0.9rem; right: 0.9rem; justify-content: flex-end; }
 }
-/* ---- "Plain English": the page explains itself for non-developers -------
-   Off by default, so a technical reader sees exactly the page as built. On,
-   it underlines jargon (tap for a plain sentence) and puts one plain line at
-   the top of each act. Both are added at runtime and removed again, so the
-   markup and the page length stay untouched while it is off. */
+/* ---- Floating controls: language and theme ------------------------------ */
 .v4-plainbtn { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem;
   border-radius: var(--sc-r-pill); font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); font-weight: 500;
   letter-spacing: 0.02em; color: var(--sc-ink); background: var(--v4-glass);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--v4-hair); box-shadow: var(--sc-e1); cursor: pointer; }
-.v4-plainbtn svg { width: 1rem; height: 1rem; }
 .v4-langbtn { font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); font-weight: 600; letter-spacing: 0.04em; }
 .v4-langbtn .on { color: var(--sc-accent); }
 .v4-langbtn .off { color: var(--sc-ink-soft); }
@@ -181,39 +176,6 @@
 @media (max-width: 700px) { .v4-langnote { top: auto; bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 56px); } }
 .v4-plainbtn:hover { border-color: var(--sc-accent); }
 .v4-plainbtn:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
-.v4-plainbtn[aria-pressed="true"] { background: var(--sc-accent); color: var(--sc-accent-ink); border-color: var(--sc-accent); }
-@media (max-width: 430px) { .v4-plainbtn__label { display: none; } .v4-plainbtn { padding: 0 0.75rem; } }
-
-.v4-jargon { display: inline; font: inherit; color: inherit; background: none; border: 0;   /* a button is inline-block by default, which makes a two-word term an unbreakable box and pushes a line */ padding: 0.42em 0.16em; margin: -0.42em -0.16em;   /* padding + negative margin: a finger-sized target without moving a single line of text */
-  cursor: help; text-decoration: underline dotted var(--sc-accent); text-underline-offset: 0.22em;
-  text-decoration-thickness: 2px; border-radius: 4px; }
-.v4-jargon:hover, .v4-jargon[aria-pressed="true"] { background: color-mix(in oklab, var(--sc-accent) 14%, transparent); color: var(--sc-accent); }
-.v4-jargon:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 1px; }
-
-.v4-plain__intro { margin: 0 0 var(--sc-4); padding: 0.7rem 1rem; border-radius: 12px;
-  font-size: var(--sc-t-base); line-height: 1.5; color: var(--sc-ink);
-  background: color-mix(in oklab, var(--sc-accent) 8%, transparent);
-  border-left: 3px solid var(--sc-accent); max-width: 60ch; }
-.v4-plain__intro b { font-weight: 600; color: var(--sc-accent); }
-/* A pinned act has a fixed stage height; the full-size line pushed #crm 10px
-   past it (measured), so inside a pin it runs compact. */
-[data-sc-act="pin"] .v4-plain__intro { padding: 0.45rem 0.8rem; margin-bottom: var(--sc-2); font-size: var(--sc-t-sm); }
-
-.v4-plainbar { position: fixed; z-index: 61; left: 0.9rem; bottom: max(1rem, env(safe-area-inset-bottom));
-  width: min(26rem, calc(100vw - 1.8rem)); padding: 0.9rem 1rem 0.9rem 1.1rem; border-radius: 16px;
-  display: none; grid-template-columns: 1fr auto; gap: 0.6rem; align-items: start;
-  background: var(--v4-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--v4-hair); box-shadow: var(--sc-e3);
-  font-size: var(--sc-t-base); line-height: 1.5; color: var(--sc-ink); }
-.v4-plainbar.is-on { display: grid; }
-.v4-plainbar b { font-weight: 600; color: var(--sc-accent); }
-.v4-plainbar__x { min-width: 32px; min-height: 32px; border-radius: 50%; border: 0; cursor: pointer;
-  background: color-mix(in oklab, var(--sc-ink) 8%, transparent); color: var(--sc-ink);
-  font-family: var(--sc-font-mono); font-size: var(--sc-t-sm); line-height: 1; }
-.v4-plainbar__x:hover { background: var(--sc-accent); color: var(--sc-accent-ink); }
-@media (max-width: 700px) {
-  .v4-plainbar { left: 0.9rem; right: 0.9rem; width: auto; bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 56px); }
-}
 
 /* ===========================================================================
    2 · GROUND RULES
@@ -1130,7 +1092,7 @@ img { display: block; max-width: 100%; }
 <div class="project-preview__media"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/images/02-dashboard.png" aria-label="Team Gold CRM"><source src="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4" type="video/mp4"><a href="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4">Watch video</a></video></div>
 <h3>Team Gold CRM</h3><p class="project-preview__description">Lead management, browser calling and follow-up in one workflow. The case study explains the architecture and selected code excerpts.</p><p class="project-preview__caption">Video · recorded locally with synthetic data.</p><p class="project-preview__links"><a href="/projects/?lang=en#team-gold-crm-showcase">Project, media and architecture ↗</a><a href="https://github.com/Atakan-24/team-gold-crm-showcase" rel="noopener noreferrer">GitHub ↗</a></p></article><article class="project-preview" data-project="ai-voice-agent-demo"><p class="project-preview__type">Guided demo · sample appointments</p>
 <div class="project-preview__media"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/Atakan-24/ai-voice-agent-demo/main/images/short-poster.jpg" aria-label="Voice receptionist"><source src="https://raw.githubusercontent.com/Atakan-24/ai-voice-agent-demo/main/media/call-demo-short.mp4" type="video/mp4"><a href="https://raw.githubusercontent.com/Atakan-24/ai-voice-agent-demo/main/media/call-demo-short.mp4">Watch video</a></video></div>
-<h3>Voice receptionist</h3><p class="project-preview__description">A receptionist flow for service businesses: capture the enquiry, confirm details and offer sample appointments. The browser demo uses fixed replies.</p><p class="project-preview__caption">1:37 minutes · scripted call with a fictional business. No real appointment booking.</p><p class="project-preview__links"><a href="/projects/?lang=en#ai-voice-agent-demo">Project, media and architecture ↗</a><a href="https://github.com/Atakan-24/ai-voice-agent-demo" rel="noopener noreferrer">GitHub ↗</a></p></article><article class="project-preview" data-project="booking-demo"><p class="project-preview__type">Client build · anonymised</p><div class="ps__strip" tabindex="0"><img src="/projects/assets/clinic/c-1.jpg" loading="lazy" width="480" height="1039" alt="Patient app: live visit with the phlebotomist on the way"><img src="/projects/assets/clinic/c-2.jpg" loading="lazy" width="480" height="1039" alt="Booking: choose date and time"><img src="/projects/assets/clinic/c-3.jpg" loading="lazy" width="480" height="1039" alt="Appointment pass with QR code"><img src="/projects/assets/clinic/c-4.jpg" loading="lazy" width="480" height="1039" alt="Clinic portal on the phone: overview with demo data"><img src="/projects/assets/clinic/c-5.jpg" loading="lazy" width="480" height="1039" alt="Clinic reports in Spanish, dark mode"></div><h3>Patient app and clinic portal for a mobile lab service</h3><p class="project-preview__description">One build for a US mobile blood-draw service: the booking website, a patient app that installs on the phone and a clinic portal with ten sections for appointments, clients, scheduling and reports. Patients follow their visit live, keep an appointment pass with QR code and see how many draws are left in their package. English and Spanish, with privacy pages written with US health-data rules in mind.</p><p class="project-preview__caption">Screens from the private preview with sample data, not yet a live service. Swipe sideways.</p></article><article class="project-preview" data-project="discord-bot"><p class="project-preview__type">Client build · Remote Rizq</p><div class="project-preview__media"><video controls playsinline preload="none" poster="/projects/assets/discord-bot/d-1.jpg" aria-label="Remote Rizq bot guide"><source src="/projects/assets/discord-bot/guide.mp4" type="video/mp4"></video></div><div class="project-preview__media"><video controls playsinline preload="none" poster="/projects/assets/discord-bot/d-6.jpg" aria-label="Remote Rizq bot live in Discord"><source src="/projects/assets/discord-bot/walkthrough.mp4" type="video/mp4"></video></div><div class="ps__strip ps__strip--wide" tabindex="0"><img src="/projects/assets/discord-bot/d-1.jpg" loading="lazy" width="1280" height="720" alt="Guide: who needs a check-in"><img src="/projects/assets/discord-bot/d-2.jpg" loading="lazy" width="1280" height="720" alt="Guide: the team gets the alert"><img src="/projects/assets/discord-bot/d-3.jpg" loading="lazy" width="1280" height="720" alt="Guide: event reminders with @everyone"><img src="/projects/assets/discord-bot/d-4.jpg" loading="lazy" width="1280" height="720" alt="Guide: daily form check at 22:00 UK time"><img src="/projects/assets/discord-bot/d-5.jpg" loading="lazy" width="1280" height="720" alt="Guide: /autopilot team controls"><img src="/projects/assets/discord-bot/d-6.jpg" loading="lazy" width="1280" height="720" alt="Discord: start in #bot-commands"><img src="/projects/assets/discord-bot/d-7.jpg" loading="lazy" width="1280" height="720" alt="Discord: student follow-up alerts"><img src="/projects/assets/discord-bot/d-8.jpg" loading="lazy" width="1280" height="720" alt="Discord: daily form check"></div><h3>Discord operations bot for Remote Rizq</h3><p class="project-preview__description">Remote Rizq, an online coaching program, runs its daily follow-up on Discord. The bot sends one grouped follow-up list each morning, notices when a student has gone quiet, reminds everyone of events, and reads attendance and form exports. Every automation starts switched off, and the team turns each one on from a menu. Python, discord.py and SQLite, 244 automated tests, running as a service on an always-on mini PC.</p><p class="project-preview__caption">Two guides of about 1:14 minutes each: the explainer (music: Kevin MacLeod, CC BY 4.0) and a silent walkthrough in Discord. Sample channels only, chat history hidden. Swipe the screens sideways.</p></article><article class="project-preview" data-project="fahm"><p class="project-preview__type">Own app · live, public source</p><div class="ps__strip" tabindex="0"><img src="/projects/assets/fahm/fahm-1.jpg" loading="lazy" width="480" height="1039" alt="A word card with sound, example sentence and Turkish hint"><img src="/projects/assets/fahm/fahm-2.jpg" loading="lazy" width="480" height="1039" alt="The next word with a memory hook"><img src="/projects/assets/fahm/fahm-3.jpg" loading="lazy" width="480" height="1039" alt="Listening practice with Arabic sentences"><img src="/projects/assets/fahm/fahm-4.jpg" loading="lazy" width="480" height="1039" alt="Writing practice with an Arabic keyboard"><img src="/projects/assets/fahm/fahm-5.jpg" loading="lazy" width="480" height="1039" alt="Reading Quran chapters word by word"></div><h3>Fahm, Arabic for Quran readers</h3><p class="project-preview__description">Learn Quranic Arabic through the words that appear most often. Each word comes with sound, a memory hook, an example sentence and a Turkish or German anchor. Spaced repetition decides when it comes back, and listening, writing on an Arabic keyboard and reading Quran chapters train the same words. One HTML file, no framework, no build step, installable and offline.</p><p class="project-preview__caption">Screens from the live app, 15 Nov 2026. Swipe sideways.</p><p class="project-preview__links"><a href="https://fahm-web.vercel.app" rel="noopener noreferrer">Open the app ↗</a><a href="https://github.com/Atakan-24/fahm" rel="noopener noreferrer">Source on GitHub ↗</a></p></article><article class="project-preview" data-project="windows-screen-time-manager"><p class="project-preview__type">Own system · public source</p><div class="ps__strip ps__strip--wide" tabindex="0"><img src="/projects/assets/wstm/w-1.jpg" loading="lazy" width="720" height="405" alt="Full-screen lock view shown as a driver-error diagnosis, photographed on a real monitor"><img src="/projects/assets/wstm/w-2.jpg" loading="lazy" width="720" height="746" alt="Admin window: daily limits, tolerance and day change"><img src="/projects/assets/wstm/w-3.jpg" loading="lazy" width="720" height="746" alt="Admin window: warnings before the limit"><img src="/projects/assets/wstm/w-4.jpg" loading="lazy" width="720" height="746" alt="Admin window: the status bar shown on screen"><img src="/projects/assets/wstm/w-5.jpg" loading="lazy" width="720" height="746" alt="Admin window: recovery of time through breaks"></div><h3>Windows Screen Time Manager</h3><p class="project-preview__description">Screen-time limits and a parental lock for Windows. A SYSTEM scheduled task counts the time every minute, the lock view appears in the active user session, and the settings are protected by permissions and salted PIN hashes. PowerShell, Win32 and .NET.</p><p class="project-preview__caption">First image: the lock view on a real monitor. The rest: the admin window.</p><p class="project-preview__links"><a href="https://github.com/Atakan-24/windows-screen-time-manager" rel="noopener noreferrer">Source and documentation ↗</a><a href="https://youtube.com/shorts/ujELrVr45qw" rel="noopener noreferrer">Video ↗</a></p></article><article class="project-preview" data-project="hermes-ricing"><p class="project-preview__type">Own project · public source</p><div class="project-preview__media"><video controls playsinline preload="none" poster="/projects/assets/ricing/hermes-poster.jpg" aria-label="Hermes Ricing: Quran focus and animated Arch background"><source src="https://atakan-24.github.io/hermes-ricing/media/hermes-workspace-motion.mp4" type="video/mp4"><a href="https://atakan-24.github.io/hermes-ricing/media/hermes-workspace-motion.mp4">Watch video</a></video></div><h3>Hermes Ricing</h3><p class="project-preview__description">Quran memorization inside the Hermes Desktop agent app, so practice sits next to the work. Pick a surah, set repetitions and follow the recitation word by word. A Desert Matrix theme puts the prayer timetable in the chat background. Plugins for macOS and Arch Linux, English and German interface, release v1.0.0.</p><p class="project-preview__caption">16 seconds, silent · macOS with demo values.</p><p class="project-preview__links"><a href="https://atakan-24.github.io/hermes-ricing/" rel="noopener noreferrer">Videos ↗</a><a href="https://github.com/Atakan-24/hermes-ricing" rel="noopener noreferrer">Source on GitHub ↗</a></p></article><article class="project-preview" data-project="arch-linux-prayer-board"><p class="project-preview__type">Own project · public source</p><div class="project-preview__media"><video controls playsinline preload="none" poster="/projects/assets/ricing/arch-poster.jpg" aria-label="Arch Ricing Prayer Times on a running desktop"><source src="/projects/assets/ricing/arch-walk.mp4" type="video/mp4"><a href="/projects/assets/ricing/arch-walk.mp4">Watch video</a></video></div><h3>Arch Ricing Prayer Times</h3><p class="project-preview__description">Islamic prayer times as a Linux wallpaper and a small GTK widget: the next prayer, a live countdown and Arabic numeral artwork. Works on X11 and supported Wayland desktops, with Polybar and Waybar modules. Python, GTK and Cairo.</p><p class="project-preview__caption">26 seconds · recorded on a running Arch Linux desktop.</p><p class="project-preview__links"><a href="https://atakan-24.github.io/arch-linux-prayer-board/" rel="noopener noreferrer">Live video ↗</a><a href="https://github.com/Atakan-24/arch-linux-prayer-board" rel="noopener noreferrer">Source on GitHub ↗</a></p></article>
+<h3>Voice receptionist</h3><p class="project-preview__description">A receptionist flow for service businesses: capture the enquiry, confirm details and offer sample appointments. The browser demo uses fixed replies.</p><p class="project-preview__caption">1:37 minutes · scripted call with a fictional business. No real appointment booking.</p><p class="project-preview__links"><a href="/projects/?lang=en#ai-voice-agent-demo">Project, media and architecture ↗</a><a href="https://github.com/Atakan-24/ai-voice-agent-demo" rel="noopener noreferrer">GitHub ↗</a></p></article><article class="project-preview" data-project="booking-demo"><p class="project-preview__type">Client build · anonymised</p><div class="ps__strip" tabindex="0"><img src="/projects/assets/clinic/c-1.jpg" loading="lazy" width="480" height="1039" alt="Patient app: live visit with the phlebotomist on the way"><img src="/projects/assets/clinic/c-2.jpg" loading="lazy" width="480" height="1039" alt="Booking: choose date and time"><img src="/projects/assets/clinic/c-3.jpg" loading="lazy" width="480" height="1039" alt="Appointment pass with QR code"><img src="/projects/assets/clinic/c-4.jpg" loading="lazy" width="480" height="1039" alt="Clinic portal on the phone: overview with demo data"><img src="/projects/assets/clinic/c-5.jpg" loading="lazy" width="480" height="1039" alt="Clinic reports in Spanish, dark mode"></div><h3>Patient app and clinic portal for a mobile lab service</h3><p class="project-preview__description">One build for a US mobile blood-draw service: the booking website, a patient app that installs on the phone and a clinic portal with ten sections for appointments, clients, scheduling and reports. Patients follow their visit live, keep an appointment pass with QR code and see how many draws are left in their package. English and Spanish, with privacy pages written with US health-data rules in mind.</p><p class="project-preview__caption">Screens from the private preview with sample data, not yet a live service. Swipe sideways.</p></article><article class="project-preview" data-project="discord-bot"><p class="project-preview__type">Client build · Remote Rizq</p><div class="ps__strip ps__strip--wide" tabindex="0"><video controls playsinline preload="none" poster="/projects/assets/discord-bot/d-1.jpg" aria-label="Remote Rizq bot guide"><source src="/projects/assets/discord-bot/guide.mp4" type="video/mp4"></video><video controls playsinline preload="none" poster="/projects/assets/discord-bot/d-6.jpg" aria-label="Remote Rizq bot live in Discord"><source src="/projects/assets/discord-bot/walkthrough.mp4" type="video/mp4"></video><img src="/projects/assets/discord-bot/d-2.jpg" loading="lazy" width="1280" height="720" alt="Guide: the team gets the alert"><img src="/projects/assets/discord-bot/d-3.jpg" loading="lazy" width="1280" height="720" alt="Guide: event reminders with @everyone"><img src="/projects/assets/discord-bot/d-4.jpg" loading="lazy" width="1280" height="720" alt="Guide: daily form check at 22:00 UK time"><img src="/projects/assets/discord-bot/d-5.jpg" loading="lazy" width="1280" height="720" alt="Guide: /autopilot team controls"><img src="/projects/assets/discord-bot/d-7.jpg" loading="lazy" width="1280" height="720" alt="Discord: student follow-up alerts"><img src="/projects/assets/discord-bot/d-8.jpg" loading="lazy" width="1280" height="720" alt="Discord: daily form check"></div><h3>Discord operations bot for Remote Rizq</h3><p class="project-preview__description">Remote Rizq, an online coaching program, runs its daily follow-up on Discord. The bot sends one grouped follow-up list each morning, notices when a student has gone quiet, reminds everyone of events, and reads attendance and form exports. Every automation starts switched off, and the team turns each one on from a menu. Python, discord.py and SQLite, 244 automated tests, running as a service on an always-on mini PC.</p><p class="project-preview__caption">Two guides of about 1:14 minutes each: the explainer (music: Kevin MacLeod, CC BY 4.0) and a silent walkthrough in Discord. Sample channels only, chat history hidden. Swipe the screens sideways.</p></article><article class="project-preview" data-project="fahm"><p class="project-preview__type">Own app · live, public source</p><div class="ps__strip" tabindex="0"><img src="/projects/assets/fahm/fahm-1.jpg" loading="lazy" width="480" height="1039" alt="A word card with sound, example sentence and Turkish hint"><img src="/projects/assets/fahm/fahm-2.jpg" loading="lazy" width="480" height="1039" alt="The next word with a memory hook"><img src="/projects/assets/fahm/fahm-3.jpg" loading="lazy" width="480" height="1039" alt="Listening practice with Arabic sentences"><img src="/projects/assets/fahm/fahm-4.jpg" loading="lazy" width="480" height="1039" alt="Writing practice with an Arabic keyboard"><img src="/projects/assets/fahm/fahm-5.jpg" loading="lazy" width="480" height="1039" alt="Reading Quran chapters word by word"></div><h3>Fahm, Arabic for Quran readers</h3><p class="project-preview__description">Learn Quranic Arabic through the words that appear most often. Each word comes with sound, a memory hook, an example sentence and a Turkish or German anchor. Spaced repetition decides when it comes back, and listening, writing on an Arabic keyboard and reading Quran chapters train the same words. One HTML file, no framework, no build step, installable and offline.</p><p class="project-preview__caption">Screens from the live app, 15 Nov 2026. Swipe sideways.</p><p class="project-preview__links"><a href="https://fahm-web.vercel.app" rel="noopener noreferrer">Open the app ↗</a><a href="https://github.com/Atakan-24/fahm" rel="noopener noreferrer">Source on GitHub ↗</a></p></article><article class="project-preview" data-project="windows-screen-time-manager"><p class="project-preview__type">Own system · public source</p><div class="ps__strip ps__strip--wide" tabindex="0"><img src="/projects/assets/wstm/w-1.jpg" loading="lazy" width="720" height="405" alt="Full-screen lock view shown as a driver-error diagnosis, photographed on a real monitor"><img src="/projects/assets/wstm/w-2.jpg" loading="lazy" width="720" height="746" alt="Admin window: daily limits, tolerance and day change"><img src="/projects/assets/wstm/w-3.jpg" loading="lazy" width="720" height="746" alt="Admin window: warnings before the limit"><img src="/projects/assets/wstm/w-4.jpg" loading="lazy" width="720" height="746" alt="Admin window: the status bar shown on screen"><img src="/projects/assets/wstm/w-5.jpg" loading="lazy" width="720" height="746" alt="Admin window: recovery of time through breaks"></div><h3>Windows Screen Time Manager</h3><p class="project-preview__description">Screen-time limits and a parental lock for Windows. A SYSTEM scheduled task counts the time every minute, the lock view appears in the active user session, and the settings are protected by permissions and salted PIN hashes. PowerShell, Win32 and .NET.</p><p class="project-preview__caption">First image: the lock view on a real monitor. The rest: the admin window.</p><p class="project-preview__links"><a href="https://github.com/Atakan-24/windows-screen-time-manager" rel="noopener noreferrer">Source and documentation ↗</a><a href="https://youtube.com/shorts/ujELrVr45qw" rel="noopener noreferrer">Video ↗</a></p></article><article class="project-preview" data-project="hermes-ricing"><p class="project-preview__type">Own project · public source</p><div class="project-preview__media"><video controls playsinline preload="none" poster="/projects/assets/ricing/hermes-poster.jpg" aria-label="Hermes Ricing: Quran focus and animated Arch background"><source src="https://atakan-24.github.io/hermes-ricing/media/hermes-workspace-motion.mp4" type="video/mp4"><a href="https://atakan-24.github.io/hermes-ricing/media/hermes-workspace-motion.mp4">Watch video</a></video></div><h3>Hermes Ricing</h3><p class="project-preview__description">Quran memorization inside the Hermes Desktop agent app, so practice sits next to the work. Pick a surah, set repetitions and follow the recitation word by word. A Desert Matrix theme puts the prayer timetable in the chat background. Plugins for macOS and Arch Linux, English and German interface, release v1.0.0.</p><p class="project-preview__caption">16 seconds, silent · macOS with demo values.</p><p class="project-preview__links"><a href="https://atakan-24.github.io/hermes-ricing/" rel="noopener noreferrer">Videos ↗</a><a href="https://github.com/Atakan-24/hermes-ricing" rel="noopener noreferrer">Source on GitHub ↗</a></p></article><article class="project-preview" data-project="arch-linux-prayer-board"><p class="project-preview__type">Own project · public source</p><div class="project-preview__media"><video controls playsinline preload="none" poster="/projects/assets/ricing/arch-poster.jpg" aria-label="Arch Ricing Prayer Times on a running desktop"><source src="/projects/assets/ricing/arch-walk.mp4" type="video/mp4"><a href="/projects/assets/ricing/arch-walk.mp4">Watch video</a></video></div><h3>Arch Ricing Prayer Times</h3><p class="project-preview__description">Islamic prayer times as a Linux wallpaper and a small GTK widget: the next prayer, a live countdown and Arabic numeral artwork. Works on X11 and supported Wayland desktops, with Polybar and Waybar modules. Python, GTK and Cairo.</p><p class="project-preview__caption">26 seconds · recorded on a running Arch Linux desktop.</p><p class="project-preview__links"><a href="https://atakan-24.github.io/arch-linux-prayer-board/" rel="noopener noreferrer">Live video ↗</a><a href="https://github.com/Atakan-24/arch-linux-prayer-board" rel="noopener noreferrer">Source on GitHub ↗</a></p></article>
 </div></div></section>
 <section class="v4-sec" id="before-after" data-sc-act="flow" data-sc-drift="#F7F7F5"><div class="v4-wrap"><h2 class="v4-claim v4-claim--wide">Before and after.</h2><p class="v4-sub">Each site shown in full, from top to bottom: the old version first, then the new one. Swipe or use the arrows. The new versions are concept builds and demos, not live replacements.</p><article class="ba"><h3>Clearance company, Monheim</h3><p class="ba__text">Rebuilt from the old WordPress site, using its photos and texts. Clear fixed-price headline, phone and WhatsApp in the header, self-hosted fonts and no external requests.</p><div class="ba__row"><span class="ba__tag ba__tag--o">Before</span><div class="ba__strip" tabindex="0"><img src="/projects/assets/ba/okto-o-1.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 1/7"><img src="/projects/assets/ba/okto-o-2.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 2/7"><img src="/projects/assets/ba/okto-o-3.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 3/7"><img src="/projects/assets/ba/okto-o-4.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 4/7"><img src="/projects/assets/ba/okto-o-5.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 5/7"><img src="/projects/assets/ba/okto-o-6.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 6/7"><img src="/projects/assets/ba/okto-o-7.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim Before 7/7"></div><button class="ba__nav ba__nav--prev" aria-label="Previous">‹</button><button class="ba__nav ba__nav--next" aria-label="Next">›</button></div><div class="ba__row"><span class="ba__tag ba__tag--n">After</span><div class="ba__strip" tabindex="0"><img src="/projects/assets/ba/okto-n-1.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 1/13"><img src="/projects/assets/ba/okto-n-2.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 2/13"><img src="/projects/assets/ba/okto-n-3.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 3/13"><img src="/projects/assets/ba/okto-n-4.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 4/13"><img src="/projects/assets/ba/okto-n-5.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 5/13"><img src="/projects/assets/ba/okto-n-6.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 6/13"><img src="/projects/assets/ba/okto-n-7.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 7/13"><img src="/projects/assets/ba/okto-n-8.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 8/13"><img src="/projects/assets/ba/okto-n-9.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 9/13"><img src="/projects/assets/ba/okto-n-10.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 10/13"><img src="/projects/assets/ba/okto-n-11.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 11/13"><img src="/projects/assets/ba/okto-n-12.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 12/13"><img src="/projects/assets/ba/okto-n-13.jpg" loading="lazy" width="900" height="563" alt="Clearance company, Monheim After 13/13"></div><button class="ba__nav ba__nav--prev" aria-label="Previous">‹</button><button class="ba__nav ba__nav--next" aria-label="Next">›</button></div></article><article class="ba"><h3>Mobile lab service, USA</h3><p class="ba__text">A demo built on the same content as the old Wix site: booking for guests and clients, client account, owner view, a voice assistant, English and Spanish.</p><div class="ba__row"><span class="ba__tag ba__tag--o">Before</span><div class="ba__strip" tabindex="0"><img src="/projects/assets/ba/kinn-o-1.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA Before 1/3"><img src="/projects/assets/ba/kinn-o-2.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA Before 2/3"><img src="/projects/assets/ba/kinn-o-3.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA Before 3/3"></div><button class="ba__nav ba__nav--prev" aria-label="Previous">‹</button><button class="ba__nav ba__nav--next" aria-label="Next">›</button></div><div class="ba__row"><span class="ba__tag ba__tag--n">After</span><div class="ba__strip" tabindex="0"><img src="/projects/assets/ba/kinn-n-1.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA After 1/6"><img src="/projects/assets/ba/kinn-n-2.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA After 2/6"><img src="/projects/assets/ba/kinn-n-3.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA After 3/6"><img src="/projects/assets/ba/kinn-n-4.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA After 4/6"><img src="/projects/assets/ba/kinn-n-5.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA After 5/6"><img src="/projects/assets/ba/kinn-n-6.jpg" loading="lazy" width="900" height="563" alt="Mobile lab service, USA After 6/6"></div><button class="ba__nav ba__nav--prev" aria-label="Previous">‹</button><button class="ba__nav ba__nav--next" aria-label="Next">›</button></div></article><article class="ba"><h3>Home care agency, New York</h3><p class="ba__text">A concept with one app that keeps a call running across pages, a virtual front desk and the existing articles and area pages carried over.</p><div class="ba__row"><span class="ba__tag ba__tag--o">Before</span><div class="ba__strip" tabindex="0"><img src="/projects/assets/ba/zbest-o-1.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 1/7"><img src="/projects/assets/ba/zbest-o-2.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 2/7"><img src="/projects/assets/ba/zbest-o-3.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 3/7"><img src="/projects/assets/ba/zbest-o-4.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 4/7"><img src="/projects/assets/ba/zbest-o-5.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 5/7"><img src="/projects/assets/ba/zbest-o-6.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 6/7"><img src="/projects/assets/ba/zbest-o-7.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York Before 7/7"></div><button class="ba__nav ba__nav--prev" aria-label="Previous">‹</button><button class="ba__nav ba__nav--next" aria-label="Next">›</button></div><div class="ba__row"><span class="ba__tag ba__tag--n">After</span><div class="ba__strip" tabindex="0"><img src="/projects/assets/ba/zbest-n-1.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 1/9"><img src="/projects/assets/ba/zbest-n-2.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 2/9"><img src="/projects/assets/ba/zbest-n-3.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 3/9"><img src="/projects/assets/ba/zbest-n-4.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 4/9"><img src="/projects/assets/ba/zbest-n-5.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 5/9"><img src="/projects/assets/ba/zbest-n-6.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 6/9"><img src="/projects/assets/ba/zbest-n-7.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 7/9"><img src="/projects/assets/ba/zbest-n-8.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 8/9"><img src="/projects/assets/ba/zbest-n-9.jpg" loading="lazy" width="900" height="563" alt="Home care agency, New York After 9/9"></div><button class="ba__nav ba__nav--prev" aria-label="Previous">‹</button><button class="ba__nav ba__nav--next" aria-label="Next">›</button></div></article></div></section>
 <section class="v4-sec" id="benefits" data-sc-act="flow" data-sc-drift="#FAFAF8"><div class="v4-wrap"><h2 class="v4-claim v4-claim--wide">What this means for your business.</h2><p class="v4-sub">No technical terms. This is what the systems I build do day to day.</p><div class="v4-grid"><article class="cat-idx-card"><h4>Fewer missed enquiries</h4><p>A website, a phone assistant and a chat catch every enquiry, even when nobody is free to answer.</p></article><article class="cat-idx-card"><h4>Everything in one place</h4><p>Calls, messages and bookings land in one system instead of notes and spreadsheets.</p></article><article class="cat-idx-card"><h4>A person stays in charge</h4><p>The software prepares and suggests. Anything involving money or access waits for a human yes.</p></article></div><p class="v4-note"><a href="/projects/?lang=en#team-gold-crm-showcase">Technical details are on the project pages ↗</a></p></div></section>
@@ -1466,16 +1428,8 @@ img { display: block; max-width: 100%; }
 <div class="v4-langnote" id="lang-note"></div>
 <div class="v4-controls">
   <a class="v4-plainbtn v4-langbtn" id="lang-switch" href="#" hreflang="de"><span class="on">EN</span><span class="off">|&#8202;DE</span></a>
-  <button type="button" class="v4-plainbtn" id="plain-toggle" aria-pressed="false" title="Explain the technical words on this page">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M8 8h7M8 12h5"/></svg>
-    <span class="v4-plainbtn__label">Plain English</span>
-  </button>
   <button type="button" class="v4-theme" id="theme-toggle" aria-pressed="false">Dark</button>
 </div>
-<aside class="v4-plainbar" id="plain-bar" aria-live="polite">
-  <p id="plain-bar-text"></p>
-  <button type="button" class="v4-plainbar__x" id="plain-bar-x" aria-label="Close explanation">&#215;</button>
-</aside>
 <script>
 (function () {
   var root = document.documentElement, btn = document.getElementById('theme-toggle'), KEY = 'v4-theme';
@@ -1489,171 +1443,6 @@ img { display: block; max-width: 100%; }
   var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   apply(saved === 'dark' ? 'dark' : 'light', false);
   btn.addEventListener('click', function () { apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
-})();
-</script>
-
-<script>
-/* ============================================================================
-   PLAIN ENGLISH. A visitor who does not write software should still be able to
-   read this page. The switch marks the technical words and puts one plain line
-   at the top of each act; off, the DOM is exactly as authored.
-   ========================================================================== */
-(function () {
-  var btn = document.getElementById('plain-toggle');
-  var bar = document.getElementById('plain-bar');
-  var barText = document.getElementById('plain-bar-text');
-  var barX = document.getElementById('plain-bar-x');
-  if (!btn || !bar) return;
-  var KEY = 'v4-plain', on = false, hinted = false;
-
-  /* --- the glossary. Written for someone who runs a business, not a build. -- */
-  var PLAIN = {
-    'offset paging': 'A way of reading a long list in chunks by counting: "skip 30, give me the next 10". If rows are added or removed while you are reading, the count slips and you see the same row twice or miss one.',
-    'cursor pagination': 'Reading a long list in chunks by remembering the last item you saw, instead of counting positions. Rows can be added or removed while you read and nothing is skipped or repeated.',
-    'geometric mean': 'A way of averaging where one bad value drags the whole result down, instead of being cancelled out by a good one. Useful when a lead has to be decent on every count, not just on one.',
-    'row-level security': 'A rule kept inside the database itself about who may see which rows, so a mistake in the app cannot show one person another person\u2019s data.',
-    'pre-commit hook': 'A small check that runs on your own machine the moment you save work into the project history, and refuses it if something is wrong \u2014 here: if a password or key slipped into the text.',
-    'precision': 'Of everything the tool flagged as a problem, how much really was one. Low precision means it cries wolf and people start ignoring it.',
-    'recall': 'Of all the real problems that were there, how many the tool actually caught. Low recall means it stays quiet while something slips through.',
-    'false positive': 'A false alarm: the tool says there is a problem when there is none. Too many of them and people switch the tool off.',
-    'labelled benchmark': 'A set of test cases where a human has written down the right answer in advance, so a tool can be measured instead of guessed about.',
-    'hreflang': 'A marker in a page that tells search engines "this is the German version, that is the English one", so the right one is shown to the right visitor.',
-    'JSON-LD': 'A block of structured facts added to a page for machines to read \u2014 opening hours, address, services \u2014 so search engines can show them directly in results.',
-    'watchdog': 'A second small program whose only job is to check that the first one is really working, and to restart it and raise the alarm when it is not.',
-    'softphone': 'A telephone that is just a part of the web page: the call runs through the browser, so nobody needs a handset on the desk.',
-    'WebRTC': 'The browser technology behind a softphone: talking to a customer directly from the CRM tab, no separate phone needed.',
-    'LLM': 'The kind of AI behind chat assistants: it reads and writes language. Here it speaks on calls and reviews call transcripts.',
-    'MCP': 'A standard plug that lets an AI reach real tools and data \u2014 a database, a browser, an inbox \u2014 instead of only chatting about them.',
-    'human-in-the-loop': 'The machine prepares the work but a person approves it before anything leaves the building. Speed of automation, with a human still answerable for it.',
-    'kill switch': 'One control that stops the whole thing at once, on purpose, without needing to understand which part went wrong.',
-    'spend cap': 'A hard ceiling on what the system may spend by itself. Once it is reached, it stops and asks, rather than continuing quietly.',
-    'scraper': 'A program that opens public web pages like a visitor would and collects the facts from them \u2014 here: business listings that become leads.',
-    'daemon': 'A program with no window that just runs in the background all day and does its job on a schedule.',
-    'CI': 'A service that runs all the checks automatically on every change, on a clean machine, so "it works on my computer" is not the standard.',
-    'repository': 'The project\u2019s folder with its full history: every change ever made, who made it, and the ability to go back.',
-    'ICP': 'A written description of the kind of customer actually worth calling, used to score new leads instead of judging them by feel.',
-    'A/B-tested': 'Two versions were used in turn on real calls, and the numbers decided which one stays \u2014 rather than an opinion deciding.',
-    'reachability': 'How likely this contact is to actually pick up: a working number, a real person behind it, at an hour they answer.',
-    'warm-up ramp': 'Starting with very few emails a day and raising the number slowly, so mail providers learn to trust the sender instead of filing it as spam.',
-    'loopback': 'Set so a service can only be reached from the machine it runs on \u2014 not from the internet, even if a port is open.',
-    'keystore': 'The operating system\u2019s own safe for passwords and keys, so they never sit in a file or in the project history.',
-    'ARM instance': 'A rented server built on the same efficient chip family as a phone \u2014 cheaper to run for small always-on jobs.',
-    'RSS': 'An old, free format that many sites publish new items in. Reading it needs no paid access and no permission.',
-    'blind grading': 'The reviewer is not told which version produced the answer, so the judgement cannot lean toward the favourite.'
-  };
-  /* Longest first, so "cursor pagination" wins over "pagination". */
-  var TERMS = Object.keys(PLAIN).sort(function (a, b) { return b.length - a.length; });
-
-  /* --- one sentence per act ------------------------------------------------ */
-  var INTRO = {
-    'ai-os': 'In plain words: routine work runs on its own overnight, but anything that costs money or cannot be undone stops and waits for a human yes.',
-    'crm': 'In plain words: the software a salesperson works in all day \u2014 the phone, and the rules that pick who is worth calling.',
-    'pipeline': 'In plain words: finding businesses to call, keeping that list correct while it changes, and noticing when the machine that collects them dies quietly.',
-    'secretscan': 'In plain words: a guard that stops passwords and access keys from being saved into a project by accident \u2014 the mistake that leaks companies.',
-    'shipped': 'In plain words: things other people use right now, not demos \u2014 a business website, a learning app, and an automation delivered to a customer.',
-    'full-list': 'In plain words: the rest of what was built, in one line each. Tap a card to open the ones that are public on GitHub.',
-    'about': 'In plain words: how the work actually gets done, and the road here \u2014 learned by building things that had to keep running.',
-    'skills': 'In plain words: the tools behind everything above. Tap any of them for what it is, without jargon.'
-  };
-  var INTRO_AFTER = {
-    'ai-os': '.v4-claim', 'crm': '.v4-sub', 'pipeline': '.v4-rail__lead .v4-sub',
-    'secretscan': '.v4-claim', 'shipped': '.v4-rail__lead .v4-sub', 'full-list': '.v4-claim',
-    'about': '.v4-rail__lead .v4-sub', 'skills': '.v4-skillhint'
-  };
-
-  /* --- marking ------------------------------------------------------------- */
-  var SCOPE = '.v4-sub, .v4-demo p.why, .v4-local, .v4-note, .cat-idx-card p, .v4-about__p,' +
-              ' .v4-rail__cap, .v4-facts li .l, .v4-marks li .t, figcaption, .v4-timeline li span';
-  var SKIP = 'code, button, a, input, textarea, .v4-jargon, #askLog, .v4-track, .v4-lane, #scan-out, .v4-plain__intro';
-  function esc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-
-  function markSection(sec) {
-    var used = {};
-    Array.prototype.forEach.call(sec.querySelectorAll(SCOPE), function (host) {
-      if (host.closest(SKIP)) return;
-      var walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT, null);
-      var nodes = [], n;
-      while ((n = walker.nextNode())) { if (!n.parentElement.closest(SKIP)) nodes.push(n); }
-      nodes.forEach(function (node) {
-        for (var i = 0; i < TERMS.length; i++) {
-          var term = TERMS[i];
-          if (used[term]) continue;
-          var re = new RegExp('\\b' + esc(term) + '\\b', 'i');
-          var m = re.exec(node.nodeValue);
-          if (!m) continue;
-          var after = node.splitText(m.index);
-          after.nodeValue = after.nodeValue.slice(m[0].length);
-          var mark = document.createElement('button');
-          mark.type = 'button';
-          mark.className = 'v4-jargon';
-          mark.setAttribute('aria-pressed', 'false');
-          mark.dataset.term = term;
-          mark.textContent = m[0];
-          after.parentNode.insertBefore(mark, after);
-          used[term] = true;
-          node = after;                      /* keep scanning the tail */
-        }
-      });
-    });
-  }
-
-  function unmark() {
-    Array.prototype.forEach.call(document.querySelectorAll('.v4-jargon'), function (b) {
-      var parent = b.parentNode;
-      parent.replaceChild(document.createTextNode(b.textContent), b);
-      parent.normalize();
-    });
-  }
-
-  function addIntros() {
-    Object.keys(INTRO).forEach(function (id) {
-      var sec = document.getElementById(id); if (!sec) return;
-      var anchor = sec.querySelector(INTRO_AFTER[id]); if (!anchor) return;
-      var p = document.createElement('p');
-      p.className = 'v4-plain__intro';
-      p.innerHTML = '<b>Plain English</b> \u2014 ' + INTRO[id].replace(/^In plain words: /, '');
-      anchor.parentNode.insertBefore(p, anchor.nextSibling);
-    });
-  }
-  function removeIntros() {
-    Array.prototype.forEach.call(document.querySelectorAll('.v4-plain__intro'), function (p) { p.remove(); });
-  }
-
-  /* --- the bar ------------------------------------------------------------- */
-  function showBar(html) { barText.innerHTML = html; bar.classList.add('is-on'); }
-  function hideBar() {
-    bar.classList.remove('is-on');
-    Array.prototype.forEach.call(document.querySelectorAll('.v4-jargon[aria-pressed="true"]'),
-      function (b) { b.setAttribute('aria-pressed', 'false'); });
-  }
-  barX.addEventListener('click', hideBar);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideBar(); });
-  document.addEventListener('click', function (e) {
-    var mark = e.target.closest && e.target.closest('.v4-jargon');
-    if (!mark) return;
-    var open = mark.getAttribute('aria-pressed') === 'true';
-    hideBar();
-    if (open) return;
-    mark.setAttribute('aria-pressed', 'true');
-    showBar('<b>' + mark.textContent + '</b> \u2014 ' + PLAIN[mark.dataset.term]);
-  });
-
-  /* --- the switch ---------------------------------------------------------- */
-  function apply(state, persist) {
-    on = state;
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (on) {
-      Array.prototype.forEach.call(document.querySelectorAll('main > section'), markSection);
-      addIntros();
-      if (!hinted) { hinted = true; showBar('<b>Plain English is on</b> \u2014 every underlined word can be tapped for what it means.'); }
-    } else {
-      unmark(); removeIntros(); hideBar();
-    }
-    if (persist) { try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} }
-  }
-  btn.addEventListener('click', function () { apply(!on, true); });
-  var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  if (saved === 'on') { hinted = true; apply(true, false); }
 })();
 </script>
 
@@ -1730,7 +1519,7 @@ img { display: block; max-width: 100%; }
 })();
 </script>
 
-<script src="scrollcraft.js"></script>
+<script src="scrollcraft.js?v=2"></script>
 <script>ScrollCraft.mount(document.body);</script>
 <script>
 /* ============================================================================
