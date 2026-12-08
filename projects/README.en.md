@@ -1,6 +1,6 @@
 # Atakan · GitHub project documentation
 
-21 projects · DE / EN · 2026-12-08
+20 projects · DE / EN · 2026-12-08
 
 Public repositories, plus two private client builds described without code.
 
@@ -18,7 +18,6 @@ Public repositories, plus two private client builds described without code.
 | [linux-werkzeuge](projects/linux-werkzeuge.en.md) | Tool | Linux Workplace Tools |
 | [mobile-lab-app](projects/mobile-lab-app.en.md) | Application · private | Mobile lab service, USA (client, anonymised) |
 | [multi-machine-agent-sync](projects/multi-machine-agent-sync.en.md) | Tool | Multi-machine Agent Sync |
-| [pokeapi](projects/pokeapi.en.md) | Upstream / fork | PokeAPI |
 | [portfolio-tracker](projects/portfolio-tracker.en.md) | Application | Atakan Portfolio |
 | [remote-rizq-discord-bot](projects/remote-rizq-discord-bot.en.md) | Application · private | Remote Rizq (client) |
 | [postgrest-keyset-page](projects/postgrest-keyset-page.en.md) | Tool | postgrest-keyset-page |

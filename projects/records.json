@@ -452,14 +452,14 @@
         "Scrollgesteuerte CRM-Darstellung, Bewertungs- und Paginierungsbeispiele.",
         "Lokale Kurzantworten und ein separater externer Freitext-Chat.",
         "aktualisierte CRM- und Voice-Fallstudien sowie neues Link-Vorschaubild.",
-        "sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation von 21 Projekten, davon 19 öffentlich."
+        "sechs Projektvorschauen mit Medien und verlinkte DE/EN-Dokumentation von 20 Projekten, davon 18 öffentlich."
       ],
       "en": [
         "German and English editions, light and dark modes.",
         "Scroll-driven CRM illustration, scoring and pagination examples.",
         "Local quick answers plus a separate external free-text chat.",
         "Includes updated CRM and voice case studies and a new sharing image.",
-        "Includes six project previews with media and linked DE/EN documentation for 21 projects, 19 of them public."
+        "Includes six project previews with media and linked DE/EN documentation for 20 projects, 18 of them public."
       ]
     },
     "architecture": {
@@ -2278,188 +2278,6 @@
     "evidence_note": {
       "de": "README, beide Sync-Skripte und Linux-Einrichtung am 02.11.2026 gelesen. Der Ablauf wurde statisch geprüft. Kein Scheduler wurde eingerichtet, kein Git-Push ausgeführt und kein privater Rechnerbestand übernommen.",
       "en": "Read the README, both sync scripts and Linux setup on 2 November 2026. The sequence was reviewed statically. No scheduler was installed, Git push performed or private machine inventory copied."
-    }
-  },
-  {
-    "name": "pokeapi",
-    "visibility": "public",
-    "category": "fork",
-    "group": "PokeAPI",
-    "summary": {
-      "de": "Fork des Projekts PokeAPI/pokeapi, einer REST- und GraphQL-Schnittstelle für Pokémon-Daten. Das Repository gehört zur öffentlichen Lern- und Arbeitsumgebung. Es wird nicht als von Atakan entwickelte API oder als Nachweis eigener Beiträge dargestellt.",
-      "en": "Fork of PokeAPI/pokeapi, a REST and GraphQL interface for Pokémon data. The repository belongs to the public learning and working environment. It is not presented as an API authored by Atakan or as evidence of personal contributions."
-    },
-    "purpose": {
-      "de": "Der Quellbestand erlaubt das Studium einer größeren datengetriebenen Django-Anwendung. Die dokumentierte lokale Einrichtung lädt Abhängigkeiten, legt die Datenbank an und startet einen Entwicklungsserver. Der Code stammt aus dem upstream Projekt; eigene Änderungen wurden in diesem Audit nicht ermittelt.",
-      "en": "The source supports studying a larger data-driven Django application. Its documented local setup installs dependencies, initializes a database and starts a development server. The code comes from the upstream project; this audit did not establish personal modifications."
-    },
-    "features": {
-      "de": [
-        "Django und Django REST Framework für die API.",
-        "CSV-basierte Datenaufbereitung und versionierte Datenmodelle.",
-        "Docker-Compose-Dienste für PostgreSQL, Redis, Webserver und Hasura.",
-        "Makefile-Aufgaben für Installation, Entwicklung und Qualitätsprüfungen."
-      ],
-      "en": [
-        "Django and Django REST Framework API.",
-        "CSV-based data preparation and versioned data models.",
-        "Docker Compose services for PostgreSQL, Redis, web serving and Hasura.",
-        "Makefile tasks for installation, development and quality checks."
-      ]
-    },
-    "architecture": {
-      "de": [
-        "Django bindet pokemon_v2-Routen ein. Die Paketdatei beschreibt API-, Caching- und Datenbankbibliotheken.",
-        "Compose trennt Anwendung, PostgreSQL und Redis. Ein Webcontainer übernimmt externe HTTP-Zugriffe; Hasura nutzt dieselbe Datenbank für GraphQL.",
-        "CSV-Import und Migrationen sind getrennte Schritte. Das Neuaufbauen der Daten kann vorhandene Tabelleninhalte ersetzen."
-      ],
-      "en": [
-        "Django includes pokemon_v2 routes. The package manifest declares API, caching and database libraries.",
-        "Compose separates the application, PostgreSQL and Redis. A web container handles external HTTP access, while Hasura uses the database for GraphQL.",
-        "CSV loading and migrations are separate steps. Rebuilding data can replace existing table contents."
-      ]
-    },
-    "setup": [
-      {
-        "command": "make help",
-        "de": "Zeigt die beobachteten Aufgaben ohne Datenbankaufbau. Weitere Einrichtung nur in einer frischen lokalen Testumgebung nach upstream Anleitung.",
-        "en": "Lists the observed tasks without building a database. Follow upstream instructions for further setup in a fresh local test environment."
-      },
-      {
-        "command": "make install",
-        "de": "Dokumentierte lokale Installation über vorhandenes uv; lädt Projektabhängigkeiten.",
-        "en": "Documented local installation using an existing uv installation; downloads project dependencies."
-      },
-      {
-        "command": "make serve",
-        "de": "Startet nach abgeschlossener lokaler Datenbankeinrichtung den Entwicklungsserver.",
-        "en": "Starts the development server after local database setup is complete."
-      }
-    ],
-    "files": [
-      {
-        "path": "pyproject.toml",
-        "de": "Django- und Datenbankabhängigkeiten.",
-        "en": "Django and database dependencies."
-      },
-      {
-        "path": "Makefile",
-        "de": "Beobachtete Entwicklungsaufgaben.",
-        "en": "Observed development tasks."
-      },
-      {
-        "path": "config/urls.py",
-        "de": "Bindet die API-Routen ein.",
-        "en": "Includes API routes."
-      },
-      {
-        "path": "docker-compose.yml",
-        "de": "Container und Datenvolumes.",
-        "en": "Containers and data volumes."
-      }
-    ],
-    "limits": {
-      "de": [
-        "GitHub kennzeichnet diesen Bestand als Fork von PokeAPI/pokeapi. Eigene Autorenschaft oder gemergte Beiträge wurden nicht nachgewiesen.",
-        "README-Badges und öffentlicher API-Betrieb beziehen sich auf upstream, nicht auf diesen Fork.",
-        "Keine Installation, Datenladung oder Containerprüfung ausgeführt. Beispielkonfiguration ist keine Sicherheitsfreigabe für einen öffentlichen Server."
-      ],
-      "en": [
-        "GitHub identifies this repository as a fork of PokeAPI/pokeapi. Personal authorship or merged contributions were not established.",
-        "README badges and the public API service refer to upstream, not to this fork.",
-        "No installation, data load or container test was performed. Sample configuration is not approval for a public server deployment."
-      ]
-    },
-    "sources": [
-      {
-        "title": "Fork metadata",
-        "url": "https://api.github.com/repos/Atakan-24/pokeapi"
-      },
-      {
-        "title": "README.md",
-        "url": "https://github.com/Atakan-24/pokeapi/blob/master/README.md"
-      },
-      {
-        "title": "pyproject.toml",
-        "url": "https://github.com/Atakan-24/pokeapi/blob/master/pyproject.toml"
-      },
-      {
-        "title": "Makefile",
-        "url": "https://github.com/Atakan-24/pokeapi/blob/master/Makefile"
-      },
-      {
-        "title": "config/urls.py",
-        "url": "https://github.com/Atakan-24/pokeapi/blob/master/config/urls.py"
-      },
-      {
-        "title": "docker-compose.yml",
-        "url": "https://github.com/Atakan-24/pokeapi/blob/master/docker-compose.yml"
-      }
-    ],
-    "diagram": {
-      "nodes": [
-        {
-          "id": "client",
-          "de": "API-Client",
-          "en": "API client"
-        },
-        {
-          "id": "web",
-          "de": "Webcontainer",
-          "en": "Web container"
-        },
-        {
-          "id": "django",
-          "de": "Django / REST Framework",
-          "en": "Django / REST Framework"
-        },
-        {
-          "id": "db",
-          "de": "PostgreSQL",
-          "en": "PostgreSQL"
-        },
-        {
-          "id": "cache",
-          "de": "Redis",
-          "en": "Redis"
-        },
-        {
-          "id": "graphql",
-          "de": "Hasura GraphQL",
-          "en": "Hasura GraphQL"
-        }
-      ],
-      "edges": [
-        [
-          "client",
-          "web"
-        ],
-        [
-          "web",
-          "django"
-        ],
-        [
-          "django",
-          "db"
-        ],
-        [
-          "django",
-          "cache"
-        ],
-        [
-          "client",
-          "graphql"
-        ],
-        [
-          "graphql",
-          "db"
-        ]
-      ]
-    },
-    "media": [],
-    "evidence_note": {
-      "de": "Fork-Metadaten, README, Paketdatei, Makefile, URL-Konfiguration und Compose-Datei am 02.11.2026 gelesen. Die Darstellung beschreibt upstream Architektur; ein Vergleich eigener Commits mit upstream war nicht Teil dieses Audits.",
-      "en": "Read fork metadata, README, package manifest, Makefile, URL configuration and Compose file on 2 November 2026. This describes upstream architecture; comparing personal commits against upstream was outside this audit."
     }
   },
   {
