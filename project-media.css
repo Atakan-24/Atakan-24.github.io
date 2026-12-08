@@ -42,6 +42,7 @@
   object-fit: contain;
 }
 .project-preview__media video { background: #08090b; }
+.project-preview__media + .project-preview__media, .project-preview__media + .ps__strip { margin-top: var(--sc-2); }
 .project-preview__description {
   color: var(--sc-ink-soft);
   font-size: var(--sc-t-base);
