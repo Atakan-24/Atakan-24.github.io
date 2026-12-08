@@ -359,16 +359,6 @@ img { display: block; max-width: 100%; }
 .v4-hero__lede { font-size: var(--sc-t-lg); color: var(--sc-ink-soft); line-height: 1.4;
                  max-width: 44ch; margin: var(--sc-4) auto 0; text-wrap: pretty; }
 .v4-hero__act { margin-top: var(--sc-5); display: flex; gap: var(--sc-3); justify-content: center; flex-wrap: wrap; max-width: 46rem; margin-inline: auto; }
-.v4-hero__rig {
-  position: relative; z-index: 1; width: min(32rem, 100%);
-  margin-top: clamp(1rem, 3vh, 2.25rem);
-  transform: translate3d(0, calc((1 - var(--sc-p, 0)) * 9vh), 0)
-             scale(calc(0.88 + var(--sc-p, 0) * 0.12));
-  transform-origin: 50% 0%;
-  will-change: transform;
-}
-/* The pinned hero has room for a landscape frame; the crop keeps the Kaaba and the railing. */
-.v4-hero__photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 68%; border-radius: var(--sc-r-md); }
 
 @keyframes v4blink { 50% { opacity: 0; } }
 
@@ -970,7 +960,6 @@ img { display: block; max-width: 100%; }
   }
   #crm .v4-peak__state + .v4-peak__state { margin-top: var(--sc-8); }
   .v4-peak__in, .v4-close { grid-template-columns: minmax(0, 1fr); }
-  .v4-hero__rig { width: 100%; }
   .v4-verdicts { grid-template-columns: minmax(0, 1fr); }
   .v4-srow { grid-template-columns: 5.5rem 1fr 2.8rem; gap: var(--sc-3); }
   .v4-explode__stack { transform: translate3d(0, calc(var(--e) * -0.5rem), 0); }
@@ -988,7 +977,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 700px) {
   #hero { height: auto !important; }
   #hero [data-sc-stage] { position: static; height: auto; overflow: visible; padding-block: var(--sc-5) var(--sc-8); }
-  #hero .v4-hero__copy, #hero .v4-hero__drift, #hero .v4-hero__rig { opacity: 1 !important; transform: none !important; }
+  #hero .v4-hero__copy, #hero .v4-hero__drift { opacity: 1 !important; transform: none !important; }
 }
 
 /* Reduced motion. "Fewer and gentler, not zero": what carries meaning stays,
@@ -1003,7 +992,7 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   #crm .v4-peak__state { --e: 1 !important; --e2: 1 !important; --e3: 1 !important; }
   .v4-explode__stack { transform: none !important; }
-  .v4-hero__rig, .v4-hero__drift, .v4-close__rig { transform: none !important; }
+  .v4-hero__drift, .v4-close__rig { transform: none !important; }
   .v4-marks li { transform: none !important; opacity: 1 !important; }
   .v4-hero__net { opacity: 0.28; }
 
@@ -1054,9 +1043,6 @@ img { display: block; max-width: 100%; }
          </div>
         </div>
 
-        <div class="v4-hero__rig">
-          <img class="v4-hero__photo" src="/projects/assets/hero-kaaba.jpg" width="1000" height="1334" alt="Atakan am Geländer über der Kaaba in Mekka" fetchpriority="high">
-        </div>
       </div>
     </div>
   </section>
@@ -1064,11 +1050,7 @@ img { display: block; max-width: 100%; }
   <section id="photos" data-sc-act="pan" data-sc-span="2" data-sc-drift="#F4F4F2">
     <div data-sc-stage>
       <div class="v4-rail" data-sc-pan="0.06">
-        <div class="v4-rail__lead">
-          <p class="v4-eyebrow">Abseits vom Bildschirm</p>
-          <h2 class="v4-claim">Der Mensch hinter dem Code.</h2>
-          <p class="v4-sub">Beim Runterscrollen wandern die Bilder zur Seite.</p>
-        </div>
+        <figure class="v4-rail__photo"><img src="/projects/assets/hero-kaaba.jpg" width="1000" height="1334" alt="Atakan am Geländer über der Kaaba in Mekka"></figure>
         <figure class="v4-rail__photo"><img src="/projects/assets/me-1.jpg" loading="lazy" width="826" height="1100" alt="Atakan im Flugzeug"></figure>
         <figure class="v4-rail__photo"><img src="/projects/assets/me-2.jpg" loading="lazy" width="1400" height="1050" alt="Atakan an der Cheops-Pyramide in Gizeh"></figure>
         <figure class="v4-rail__photo"><img src="/projects/assets/me-3.jpg" loading="lazy" width="826" height="1100" alt="Atakan auf seinem Motorrad"></figure>
