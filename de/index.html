@@ -849,7 +849,6 @@ img { display: block; max-width: 100%; }
 .v4-rail__go { margin-top: var(--sc-4); }
 .v4-devlink { display: block; color: inherit; text-decoration: none; border-radius: 16px; }
 .v4-devlink:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 6px; }
-.v4-rail__note { width: min(34rem, 80vw); }
 .v4-rail__photo img { display: block; height: min(66vh, 36rem); width: auto; max-width: 100%; object-fit: cover; border-radius: 22px; }
 /* devices.md §3: a staggered settle so lateral travel reads as a drawer being
    pulled rather than a slideshow on rails. First item exempt. */
@@ -1107,7 +1106,7 @@ img { display: block; max-width: 100%; }
     <div data-sc-stage="">
       <div class="v4-rail" data-sc-pan="0.06">
         <div class="v4-rail__lead">
-          <h2 class="v4-claim">Dinge, die andere Leute wirklich öffnen.</h2>
+          <h2 class="v4-claim">Live-Seiten und Demos.</h2>
           <p class="v4-sub">Öffentliche Webprojekte und eine geführte Telefon-Demo. Bildschirmfotos vom 14.11.2026, die Links führen zu den Live-Seiten.</p>
         </div>
 
@@ -1120,7 +1119,7 @@ img { display: block; max-width: 100%; }
             <div class="dv__base" aria-hidden="true"></div>
           </div>
           </a>
-          <p class="v4-rail__cap"><b>teamgoldllc.de</b>Zweisprachig EN und DE mit korrektem hreflang, vier JSON-LD-Schematypen, nicht blockierendes Laden der Schriften.</p>
+          <p class="v4-rail__cap"><b>teamgoldllc.de</b>Die Website von Team Gold auf Deutsch und Englisch, lädt schnell und ist für Google gut lesbar.</p>
           <p class="v4-rail__go"><a class="v4-cta" href="https://teamgoldllc.de" rel="noopener noreferrer">teamgoldllc.de öffnen ↗</a></p>
         </div>
 
@@ -1145,11 +1144,6 @@ img { display: block; max-width: 100%; }
             <p><a href="https://teamgoldllc.de/voice-agent/de" rel="noopener noreferrer">Geführte Demo ausprobieren ↗</a> · <a href="https://github.com/Atakan-24/ai-voice-agent-demo" rel="noopener noreferrer">Fallstudie lesen ↗</a></p>
           </div>
         </div>
-
-        <div class="v4-rail__note">
-          <h3 class="v4-claim" style="font-size: var(--sc-t-2xl);">Infrastruktur und gemeinsamer Arbeitskontext.</h3>
-          <p class="v4-sub">Die Fallstudie multi-machine-agent-sync dokumentiert gemeinsamen Arbeitskontext und Git-Sicherungen über macOS, Linux und Windows. <a href="https://github.com/Atakan-24/multi-machine-agent-sync" rel="noopener noreferrer">Fallstudie lesen ↗</a></p>
-        </div>
       </div>
     </div>
   </section>
@@ -1160,7 +1154,7 @@ img { display: block; max-width: 100%; }
   <section class="v4-sec v4-sec--tight" id="full-list" data-sc-act="flow" data-sc-drift="#F7F7F5">
     <div class="v4-wrap" data-sc-in="" data-sc-stagger="50">
       <h2 class="v4-claim v4-claim--wide">Systeme und Werkzeuge.</h2>
-      <p class="v4-sub">Die Systeme hinter den Produkten und kleinere Werkzeuge mit öffentlichem Quellcode.</p>
+      <p class="v4-sub">Weitere Systeme und kleinere Werkzeuge, die oben noch nicht vorkommen.</p>
 
       <div class="v4-filter" id="filterbar" role="group" aria-label="Nach Art filtern">
         <button class="cat-filter-chip is-active" type="button" data-filter="all">Alle</button>
@@ -1169,28 +1163,20 @@ img { display: block; max-width: 100%; }
       </div>
 
       <div class="v4-grid" id="cardgrid" data-sc-in>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Eigenes Produkt · Live-Seite</p><h4><a href="https://simplerec.teamgoldllc.de" rel="noopener noreferrer">Simple REC ↗</a></h4><p>Am Mac aufnehmen und Claude oder Codex den Schnitt im Stil eines Creators machen lassen. Bildschirm, Systemton und Mikrofon werden zu einer Zeitleiste, die KI-Assistenten lesen können, dazu ein eingebauter Editor. Läuft lokal; kostenlose Beta, Quellcode privat.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">CRM · Live-Seite</p><h4><a href="https://teamgoldllc.de" rel="noopener noreferrer">teamgoldllc.de ↗</a></h4><p>Zweisprachige EN/DE-Marketing-Seite mit korrektem hreflang, vier JSON-LD-Schematypen und nicht blockierendem Laden der Schriften.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Eigenes Geschäftssystem · Fallstudie</p><h4><a href="https://github.com/Atakan-24/team-gold-crm-showcase" rel="noopener noreferrer">Team Gold CRM ↗</a></h4><p>Lead-Verwaltung, Anrufe im Browser und Nachfassen in einem Ablauf. Fallstudie mit Architektur und ausgewählten Codeausschnitten.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Geführte Demo · Beispieltermine</p><h4><a href="https://github.com/Atakan-24/ai-voice-agent-demo" rel="noopener noreferrer">KI-Telefonempfang ↗</a></h4><p>Ein Telefonempfang, der Beispieltermine bucht, mit aufgezeichneten Anrufdemos und nur Beispieldaten.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Eigenes System · öffentlicher Quellcode</p><h4><a href="https://github.com/Atakan-24/windows-screen-time-manager" rel="noopener noreferrer">Windows Screen Time Manager ↗</a></h4><p>Bildschirmzeit-Limits und Kindersicherung für Windows. Eine SYSTEM-Aufgabe zählt die Zeit, die Sperre erscheint in der aktiven Benutzersitzung, und die Einstellungen sind durch Rechte und gesalzene PIN-Hashes geschützt. PowerShell, Win32 und .NET, mit Live-Demovideo.</p></article>
         <article class="cat-idx-card" data-cat="systems"><p class="k">Eigenes System · öffentlicher Quellcode</p><h4><a href="https://github.com/Atakan-24/portfolio-tracker" rel="noopener noreferrer">Portfolio-Analytics und KI-Chat ↗</a></h4><p>Supabase Edge Functions für Portfolio-Analytics und einen fundierten KI-Chat. Rate Limiting ist eingebaut, rohe IP-Adressen landen nicht in den Anwendungsdaten.</p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Linux</p><h4><a href="https://github.com/Atakan-24/linux-werkzeuge" rel="noopener noreferrer">Linux-Werkzeuge ↗</a></h4><p>Kali/XFCE-Desktopeinrichtung, Strom- und Sperrsteuerung und Härtungsnotizen. Bash und Python mit Tests und CI. Die Doku ist auf Deutsch.</p></article>
-                <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Verkauf</p><h4>Lead-Auswertung</h4><p>Bedarf, Budget und Erreichbarkeit werden getrennt von einem eigenen ICP-Passungswert bewertet. Mehrere Quellen ergeben ein Profil, die Sicherheit wird getrennt von der Aktualität ausgewiesen. Signale zu Stellen, Werbebudget und Technik kommen aus bereits geladenen Seiten.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Anrufe</p><h4>Anrufbearbeitung</h4><p>Anrufe werden vor der Transkription in Kunden- und Agentenkanal getrennt. KI-Feedback läuft über menschliches Bestätigen, Ändern oder Ablehnen, mit blinder Bewertung. Die gesetzliche Anrufzeit wird getrennt vom Scoring geprüft, eingehende Anrufe fallen per Server-Sperre auf die Mailbox zurück.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Ansprache</p><h4>Ansprache und Experimente</h4><p>Ein E-Mail-Aufwärmplan und ein LinkedIn-Kanal mit Warteschlange, gemessene Zahlen getrennt von selbst berichteten. Testgruppen sind von der Produktivautomatisierung gesperrt, der wöchentliche Branchenfokus folgt gemessenen Erfolgsquoten.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · KI</p><h4>Agentensteuerung</h4><p>MCP-Server mit nur lesbaren Geschäftsdaten. Eine Telegram-Freigabe vor jeder Entscheidung über Geld, Zugang oder Richtung, eine bewertete Regel für Modell und Aufwand und ein Wächter, der prüft, ob der Prüfer noch lebt.</p></article>
+                <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Vertrieb</p><h4>Team-Gold-Vertriebssystem</h4><p>Das System hinter Team Gold. Es bewertet Leads, trennt und transkribiert Anrufe, steuert die E-Mail-Ansprache und wählt die Branche der Woche nach gemessenen Erfolgsquoten. KI-Feedback zu Anrufen bestätigt ein Mensch, und jede Entscheidung über Geld oder Zugang braucht eine Freigabe per Telegram.</p></article>
+        
+        
+        
         <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Workflow</p><h4>Multi-Machine Agent Sync</h4><p>Ein gemeinsames Gedächtnis für Claude Code und Codex auf macOS, Linux und Windows, mit Git-Sicherung alle 15 Minuten.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#multi-machine-agent-sync">Projektseite ↗</a> <a href="https://github.com/Atakan-24/multi-machine-agent-sync" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Workflow</p><h4>Video-Studio</h4><p>Videos aus HTML mit HyperFrames: Skripte, Sprachausgabe, Bildschirmaufnahmen und eine wiederverwendbare Stilbibliothek.</p></article>
         <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Workflow</p><h4>Selbstheilender Newsletter-Workflow</h4><p>Ein Workflow, der einen Newsletter schreibt, prüft und fehlgeschlagene Schritte selbst repariert. Braucht keinen API-Schlüssel.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · KI</p><h4>YouTube-Recherche</h4><p>Kanalüberwachung per RSS ohne bezahlte API, die eine Pipeline für geschäftliche und technische Erkenntnisse speist.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#yt-transcript">Projektseite ↗</a> <a href="https://github.com/Atakan-24/yt-transcript" rel="noopener noreferrer">GitHub ↗</a></p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Kundenprojekt</p><h4>Mobiler Labordienst, USA</h4><p>Buchungswebsite, eine Patienten-App fürs Handy und ein Klinikportal mit zehn Bereichen, gebaut mit React, TypeScript und Supabase. Besuch live verfolgen, Paketstand, Sprachassistent, Englisch und Spanisch. Name und Details des Kunden bleiben privat.</p></article><article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · Kundenprojekt</p><h4>Discord-Bot für die Betreuung</h4><p>Tägliche Betreuung für Remote Rizq, ein Online-Coaching-Programm: gebündelte Morgenliste, Hinweise auf stille Teilnehmer in über 150 Kanälen, Terminerinnerungen und Anwesenheitsimporte. Jede Automatik bleibt aus, bis das Team sie einschaltet. Python, discord.py, SQLite, 244 Tests.</p></article><article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · KI</p><h4>Agenten-Team auf eigenen Rechnern</h4><p>Hermes plant und meldet sich in Discord, vom Mac und von einem Arch-Linux-Mini-PC, der immer läuft. Codex erledigt Browser- und Rechercheläufe auf einem zweiten Mini-PC, ein Discord-Befehl stoppt ihn ohne KI dazwischen. Claude Code baut und prüft. Eine HANDOFF-Datei pro Projekt sorgt dafür, dass immer nur ein Agent daran arbeitet.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Spiel · privat</p><h4>Blackspire Dominion</h4><p>Ein Offline-Fantasy-Story-Spiel für Browser und Handy. Eine Kampagne mit rund achtzig Szenen, Quests, Spielstand und Folgen, die mitwandern. React, TypeScript und Vite als installierbare App, abgedeckt durch Unit- und Browser-Tests. Der Quellcode ist privat.</p></article>
-        <article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Desktop</p><h4><a href="https://github.com/Atakan-24/hermes-ricing" rel="noopener noreferrer">Hermes Ricing ↗</a></h4><p>Quran-Lernen und ein Gebetszeiten-Thema als Plugins für die Agenten-App Hermes Desktop auf macOS und Arch Linux.</p></article><article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Linux</p><h4><a href="https://github.com/Atakan-24/arch-linux-prayer-board" rel="noopener noreferrer">Arch Ricing Prayer Times ↗</a></h4><p>Gebetszeiten als Hintergrundbild und GTK-Widget mit Countdown, für X11 und Wayland, mit Modulen für Polybar und Waybar.</p></article><article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Sicherheit</p><h4>git-secret-scan</h4><p>Pre-Commit-Hook und GitHub Action, die unterstützte Schlüssel- und Tokenformate erkennen, mit dokumentiertem Benchmark.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#git-secret-scan">Projektseite ↗</a> <a href="https://github.com/Atakan-24/git-secret-scan" rel="noopener noreferrer">GitHub ↗</a></p></article>
+        <article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · KI</p><h4>YouTube-Recherche</h4><p>Kanalüberwachung per RSS ohne bezahlte API, die eine Pipeline für geschäftliche und technische Erkenntnisse speist.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#yt-transcript">Projektseite ↗</a> <a href="https://github.com/Atakan-24/yt-transcript" rel="noopener noreferrer">GitHub ↗</a></p></article><article class="cat-idx-card" data-cat="systems"><p class="k">Systeme · KI</p><h4>Agenten-Team auf eigenen Rechnern</h4><p>Hermes plant und meldet sich in Discord, vom Mac und von einem Arch-Linux-Mini-PC, der immer läuft. Codex erledigt Browser- und Rechercheläufe auf einem zweiten Mini-PC, ein Discord-Befehl stoppt ihn ohne KI dazwischen. Claude Code baut und prüft. Eine HANDOFF-Datei pro Projekt sorgt dafür, dass immer nur ein Agent daran arbeitet.</p></article>
+        <article class="cat-idx-card" data-cat="systems"><p class="k">Spiel · privat</p><h4>Blackspire Dominion</h4><p>Ein Offline-Fantasy-Story-Spiel für Browser und Handy. Eine Kampagne mit rund achtzig Szenen, Quests, Spielstand und Folgen, die mitwandern. React, TypeScript und Vite als installierbare App, abgedeckt durch Unit- und Browser-Tests. Der Quellcode ist privat.</p></article><article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Sicherheit</p><h4>git-secret-scan</h4><p>Pre-Commit-Hook und GitHub Action, die unterstützte Schlüssel- und Tokenformate erkennen, mit dokumentiertem Benchmark.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#git-secret-scan">Projektseite ↗</a> <a href="https://github.com/Atakan-24/git-secret-scan" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · GitHub</p><h4>gh-radar</h4><p>Ein täglicher, nur lesender Überblick, was auf GitHub auf dich wartet.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#gh-radar">Projektseite ↗</a> <a href="https://github.com/Atakan-24/gh-radar" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Daten</p><h4>postgrest-keyset-page</h4><p>Cursor-Seitenwechsel für PostgREST-ähnliche APIs; behebt verlorene und doppelte Zeilen bei gleichzeitigen Schreibvorgängen.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#postgrest-keyset-page">Projektseite ↗</a> <a href="https://github.com/Atakan-24/postgrest-keyset-page" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Forschung · experimentell</p><h4>AutoLM</h4><p>Ein kleines Sprachmodell von Grund auf: Tokenizer, Transformer, Training und eine Auswertung erzeugter n8n-Workflows.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#autolm">Projektseite ↗</a> <a href="https://github.com/Atakan-24/autolm" rel="noopener noreferrer">GitHub ↗</a></p></article>
-        <article class="cat-idx-card" data-cat="tools"><p class="k">Lern-App</p><h4>Fahm, arabische Vokabeln</h4><p>Web-App in einer Datei für Koranarabisch: über 500 Wörter, Wort-für-Wort-Zerlegung, Wiederholung nach Intervallen.</p><p class="cat-idx-card__links"><a href="/projects/?lang=de#fahm">Projektseite ↗</a> <a href="https://github.com/Atakan-24/fahm" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Sicherheit</p><h4>Autorisiertes Prüf-Toolkit</h4><p>Bündelt nmap, nikto, sqlmap und whatweb hinter einer Bereichssperre, die alles außerhalb von localhost und privaten Netzen ablehnt, solange sie nicht bewusst geöffnet wird.</p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Werkzeug · Agenten</p><h4>Tonsignale für Coding-Agenten</h4><p>Hooks, die einen kurzen Sprachclip spielen, wenn Claude Code fertig ist, eine Frage hat, auf einen Fehler läuft oder auf dich wartet. Dreizehn Ereignisse, kein Hintergrundprozess, und eine Datei schaltet alles stumm. Ein kleines Hilfsmittel für lange Agentenläufe.</p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Privat</p><h4>Frühe Projekte</h4><p>Eine Schach-Engine, ein Backtester für Krypto-Handel und klassische Programmier-Übungen. Privat, und der eigentliche Anfang.</p></article>
@@ -1210,8 +1196,8 @@ img { display: block; max-width: 100%; }
       <div class="v4-rail" data-sc-pan="0.06">
         <div class="v4-rail__lead">
           <p class="v4-eyebrow">Wer das baut</p>
-          <h2 class="v4-claim">Von einer Person gebaut. Hier ist, von wem.</h2>
-          <p class="v4-sub">Wie er arbeitet und wo er herkommt. Der Stack, mit dem alles entstand, steht direkt darunter.</p>
+          <h2 class="v4-claim">Über mich.</h2>
+          <p class="v4-sub">Wie ich arbeite und wo ich herkomme. Womit ich baue, steht direkt darunter.</p>
         </div>
 
         <div class="v4-rail__item v4-about-card v4-about-card--how" data-sc-in="">
@@ -1283,10 +1269,10 @@ img { display: block; max-width: 100%; }
           <h3 class="v4-about__h">Werdegang</h3>
           <p class="v4-note">Die Kurzfassung:</p>
           <ol class="v4-timeline">
-            <li style="--t: 0.16"><span class="yr">~19–21</span><span>Online-Geschäfte betrieben — E-Commerce, Affiliate-Marketing, einen YouTube-Kanal. Gelernt, wie man Aufmerksamkeit gewinnt und daraus einen Kunden macht, lange bevor ich eine Zeile Code schreiben konnte.</span></li>
-            <li style="--t: 0.26"><span class="yr">~20</span><span>Angefangen, Programmieren zu lernen, anfangs neben der Geschäftsarbeit.</span></li>
+            <li style="--t: 0.16"><span class="yr">19 bis 21</span><span>Online-Geschäfte betrieben: E-Commerce, Affiliate-Marketing und einen YouTube-Kanal. Gelernt, wie man Aufmerksamkeit gewinnt und daraus einen Kunden macht, lange bevor ich eine Zeile Code schreiben konnte.</span></li>
+            <li style="--t: 0.26"><span class="yr">20</span><span>Angefangen, Programmieren zu lernen, anfangs neben der Geschäftsarbeit.</span></li>
             <li style="--t: 0.36"><span class="yr">22</span><span>Nach Ägypten gezogen und den Fokus ganz auf Software verlagert.</span></li>
-            <li style="--t: 0.46"><span class="yr">22–23</span><span>Freiberufliche Kundenarbeit, dann der Aufbau meiner eigenen Akquise-Infrastruktur — Kaltakquise, KI-Telefonie, E-Mail und Ansprache — für Team Gold, das Geschäft hinter den meisten Systemen auf dieser Seite.</span></li>
+            <li style="--t: 0.46"><span class="yr">22 bis 23</span><span>Freiberufliche Kundenarbeit, dann der Aufbau meiner eigenen Akquise-Infrastruktur mit Kaltakquise, KI-Telefonie, E-Mail und Ansprache. Alles für Team Gold, das Geschäft hinter den meisten Systemen auf dieser Seite.</span></li>
             <li style="--t: 0.56"><span class="yr">Heute</span><span>Individuelle Software bauen und technische Partnerschaften über Team Gold entwickeln.</span></li>
           </ol>
         </div>
@@ -1313,7 +1299,7 @@ img { display: block; max-width: 100%; }
           <div class="v4-skills">
             <div class="v4-skills__group">
               <h4 class="v4-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8M14 3l-4 18"></path></svg>Sprachen</h4>
-              <div class="v4-skills__row"><button type="button" class="v4-skill" data-why="JavaScript mit Sicherheitsnetz: es prüft den Code auf Fehler, bevor er überhaupt läuft. Der größte Teil des CRM ist darin geschrieben." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#3178C6"></rect><text x="12" y="16.5" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="18" transform="translate(12 16.5) scale(0.61) translate(-12 -16.5)" font-weight="700" fill="#fff">TS</text></svg>TypeScript</button><button type="button" class="v4-skill" data-why="Die Sprache, die jeder Browser versteht. Sie bewegt diese Seite und lässt die interaktiven Demos laufen, die Sie oben angeklickt haben." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#F7DF1E"></rect><text x="12" y="16.5" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="18" transform="translate(12 16.5) scale(0.61) translate(-12 -16.5)" font-weight="700" fill="#1B1F24">JS</text></svg>JavaScript</button><button type="button" class="v4-skill" data-why="Eine schlichte, gut lesbare Sprache für Skripte und Automatisierung. Die täglichen Berichte, der Aufgaben-Wächter und der größte Teil der Werkzeuge laufen darauf." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 2c-4.8 0-4.5 2.1-4.5 2.1v2.2h4.6v.7H5.4S2.3 6.6 2.3 11.6s2.7 4.9 2.7 4.9h1.6v-2.3s-.1-2.7 2.7-2.7h4.5s2.6 0 2.6-2.5V4.6S16.8 2 11.7 2zm-2.5 1.5a.8.8 0 1 1 0 1.7.8.8 0 0 1 0-1.7z" fill="#3776AB"></path><path d="M12.3 22c4.8 0 4.5-2.1 4.5-2.1v-2.2h-4.6V17h6.4s3.1.4 3.1-4.6-2.7-4.9-2.7-4.9h-1.6v2.3s.1 2.7-2.7 2.7H10.2s-2.6 0-2.6 2.5v4.4S7.2 22 12.3 22zm2.5-1.5a.8.8 0 1 1 0-1.7.8.8 0 0 1 0 1.7z" fill="#FFD43B"></path></svg>Python</button><button type="button" class="v4-skill" data-why="Die Sprache, mit der man einer Datenbank Fragen stellt: welche Leads gerade anrufbar sind, wer gestern angerufen wurde und so weiter." aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A23C" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>SQL</button><button type="button" class="v4-skill" data-why="Die Kommandozeile. Kleine Skripte, die Werkzeuge verbinden und nach Zeitplan laufen, ohne dass jemand zusieht." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#1B1F24"></rect><path d="M6 8l4 4-4 4" fill="none" stroke="#4EDE8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 16h6" stroke="#E7E9EE" stroke-width="2" stroke-linecap="round"></path></svg>Bash / PowerShell</button></div>
+              <div class="v4-skills__row"><button type="button" class="v4-skill" data-why="JavaScript mit Sicherheitsnetz: es prüft den Code auf Fehler, bevor er überhaupt läuft. Der größte Teil des CRM ist darin geschrieben." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#3178C6"></rect><text x="12" y="16.5" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="18" transform="translate(12 16.5) scale(0.61) translate(-12 -16.5)" font-weight="700" fill="#fff">TS</text></svg>TypeScript</button><button type="button" class="v4-skill" data-why="Die Sprache, die jeder Browser versteht. Sie bewegt diese Seite und lässt die interaktiven Demos laufen, die du oben angeklickt hast." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#F7DF1E"></rect><text x="12" y="16.5" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-size="18" transform="translate(12 16.5) scale(0.61) translate(-12 -16.5)" font-weight="700" fill="#1B1F24">JS</text></svg>JavaScript</button><button type="button" class="v4-skill" data-why="Eine schlichte, gut lesbare Sprache für Skripte und Automatisierung. Die täglichen Berichte, der Aufgaben-Wächter und der größte Teil der Werkzeuge laufen darauf." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.7 2c-4.8 0-4.5 2.1-4.5 2.1v2.2h4.6v.7H5.4S2.3 6.6 2.3 11.6s2.7 4.9 2.7 4.9h1.6v-2.3s-.1-2.7 2.7-2.7h4.5s2.6 0 2.6-2.5V4.6S16.8 2 11.7 2zm-2.5 1.5a.8.8 0 1 1 0 1.7.8.8 0 0 1 0-1.7z" fill="#3776AB"></path><path d="M12.3 22c4.8 0 4.5-2.1 4.5-2.1v-2.2h-4.6V17h6.4s3.1.4 3.1-4.6-2.7-4.9-2.7-4.9h-1.6v2.3s.1 2.7-2.7 2.7H10.2s-2.6 0-2.6 2.5v4.4S7.2 22 12.3 22zm2.5-1.5a.8.8 0 1 1 0-1.7.8.8 0 0 1 0 1.7z" fill="#FFD43B"></path></svg>Python</button><button type="button" class="v4-skill" data-why="Die Sprache, mit der man einer Datenbank Fragen stellt: welche Leads gerade anrufbar sind, wer gestern angerufen wurde und so weiter." aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="#E8A23C" stroke-width="1.9" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"></ellipse><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>SQL</button><button type="button" class="v4-skill" data-why="Die Kommandozeile. Kleine Skripte, die Werkzeuge verbinden und nach Zeitplan laufen, ohne dass jemand zusieht." aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3" fill="#1B1F24"></rect><path d="M6 8l4 4-4 4" fill="none" stroke="#4EDE8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 16h6" stroke="#E7E9EE" stroke-width="2" stroke-linecap="round"></path></svg>Bash / PowerShell</button></div>
               <p class="v4-skill__why" hidden=""></p>
             </div>
             <div class="v4-skills__group">
@@ -1722,7 +1708,7 @@ img { display: block; max-width: 100%; }
   function render() {
     var hits = scan(input.value);
     if (!hits.length) {
-      out.innerHTML = '<div class="cat-finding ok"><span class="ln">&mdash;</span><span>Nichts gefunden. Fügen Sie etwas ein, das wie ein API-Schlüssel aussieht.</span></div>';
+      out.innerHTML = '<div class="cat-finding ok"><span class="ln">&mdash;</span><span>Nichts gefunden. Füge etwas ein, das wie ein API-Schlüssel aussieht.</span></div>';
       return;
     }
     out.innerHTML = hits.map(function (h) {
@@ -2147,7 +2133,7 @@ img { display: block; max-width: 100%; }
   var empty = log.querySelector('.v4-ask__empty');
   var chat = document.getElementById('askChat');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WELCOME = 'Hallo, ich bin der Chatbot dieser Seite. Fragen Sie mich alles zu Atakans Arbeit \u2014 tippen Sie auf eine Frage oder schreiben Sie eine eigene.';
+  var WELCOME = 'Hallo, ich bin der Chatbot dieser Seite. Frag mich alles zu Atakans Arbeit. Tippe auf eine Frage oder schreib eine eigene.';
   var welcomed = false;
   function typingDots() { var d = document.createElement('span'); d.className = 'v4-typing'; d.innerHTML = '<i></i><i></i><i></i>'; return d; }
   function typeInto(el, text, done) {
@@ -2205,7 +2191,7 @@ img { display: block; max-width: 100%; }
       .then(function (r) { return r.json(); })
       .then(function (d) { resolveMsg(pending, d.answer || 'Keine Antwort erhalten. Bitte noch einmal versuchen.'); })
       .catch(function () {
-        resolveMsg(pending, 'Der Antwortdienst ist von hier gerade nicht erreichbar. Die fünf Knöpfe oben antworten weiterhin, oder schreiben Sie an atakanfisc@gmail.com.');
+        resolveMsg(pending, 'Der Antwortdienst ist von hier gerade nicht erreichbar. Die fünf Knöpfe oben antworten weiterhin, oder schreib an atakanfisc@gmail.com.');
       });
   });
 })();

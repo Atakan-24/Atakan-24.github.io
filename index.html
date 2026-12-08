@@ -850,7 +850,6 @@ img { display: block; max-width: 100%; }
 .v4-rail__go { margin-top: var(--sc-4); }
 .v4-devlink { display: block; color: inherit; text-decoration: none; border-radius: 16px; }
 .v4-devlink:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 6px; }
-.v4-rail__note { width: min(34rem, 80vw); }
 .v4-rail__photo img { display: block; height: min(66vh, 36rem); width: auto; max-width: 100%; object-fit: cover; border-radius: 22px; }
 /* devices.md §3: a staggered settle so lateral travel reads as a drawer being
    pulled rather than a slideshow on rails. First item exempt. */
@@ -1112,7 +1111,7 @@ img { display: block; max-width: 100%; }
     <div data-sc-stage>
       <div class="v4-rail" data-sc-pan="0.06">
         <div class="v4-rail__lead">
-          <h2 class="v4-claim">Things other people actually open.</h2>
+          <h2 class="v4-claim">Live sites and demos.</h2>
           <p class="v4-sub">Public web projects and a guided phone demo. Screenshots from 14 Nov 2026; the links open the live sites.</p>
         </div>
 
@@ -1125,7 +1124,7 @@ img { display: block; max-width: 100%; }
             <div class="dv__base" aria-hidden="true"></div>
           </div>
           </a>
-          <p class="v4-rail__cap"><b>teamgoldllc.de</b>Bilingual EN and DE with correct hreflang, four JSON-LD schema types, non-blocking font loading.</p>
+          <p class="v4-rail__cap"><b>teamgoldllc.de</b>Team Gold’s website in English and German, quick to load and easy for Google to read.</p>
           <p class="v4-rail__go"><a class="v4-cta" href="https://teamgoldllc.de" rel="noopener noreferrer">Open teamgoldllc.de ↗</a></p>
         </div>
 
@@ -1150,11 +1149,6 @@ img { display: block; max-width: 100%; }
             <p><a href="https://teamgoldllc.de/voice-agent" rel="noopener noreferrer">Try the guided demo ↗</a> · <a href="https://github.com/Atakan-24/ai-voice-agent-demo" rel="noopener noreferrer">Read the case study ↗</a></p>
           </div>
         </div>
-
-        <div class="v4-rail__note">
-          <h3 class="v4-claim" style="font-size: var(--sc-t-2xl);">Infrastructure and shared working context.</h3>
-          <p class="v4-sub">The multi-machine-agent-sync case study documents shared working context and Git backups across macOS, Linux and Windows. <a href="https://github.com/Atakan-24/multi-machine-agent-sync" rel="noopener noreferrer">Read the case study ↗</a></p>
-        </div>
       </div>
     </div>
   </section>
@@ -1165,7 +1159,7 @@ img { display: block; max-width: 100%; }
   <section class="v4-sec v4-sec--tight" id="full-list" data-sc-act="flow" data-sc-drift="#F7F7F5">
     <div class="v4-wrap" data-sc-in data-sc-stagger="50">
       <h2 class="v4-claim v4-claim--wide">Systems and tools.</h2>
-      <p class="v4-sub">The systems behind the products, and smaller tools with public source.</p>
+      <p class="v4-sub">More systems and smaller tools that are not shown above.</p>
 
       <div class="v4-filter" id="filterbar" role="group" aria-label="Filter by type">
         <button class="cat-filter-chip is-active" type="button" data-filter="all">All</button>
@@ -1174,28 +1168,20 @@ img { display: block; max-width: 100%; }
       </div>
 
       <div class="v4-grid" id="cardgrid" data-sc-in>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Own product · live site</p><h4><a href="https://simplerec.teamgoldllc.de" rel="noopener noreferrer">Simple REC ↗</a></h4><p>Record on your Mac, then tell Claude or Codex to edit it like a creator you like. Screen, system sound and microphone become a timeline AI assistants can read, plus a built-in editor. Runs locally; free beta, source private.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">CRM · live site</p><h4><a href="https://teamgoldllc.de" rel="noopener noreferrer">teamgoldllc.de ↗</a></h4><p>Bilingual EN/DE marketing site with correct hreflang, four JSON-LD schema types, non-blocking font loading.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Own business system · case study</p><h4><a href="https://github.com/Atakan-24/team-gold-crm-showcase" rel="noopener noreferrer">Team Gold CRM ↗</a></h4><p>Lead management, browser calling and follow-up in one workflow. Case study with architecture and selected code excerpts.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Guided demo · sample appointments</p><h4><a href="https://github.com/Atakan-24/ai-voice-agent-demo" rel="noopener noreferrer">AI voice receptionist ↗</a></h4><p>A phone receptionist that books sample appointments, with recorded call demos and sample data only.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Own system · public source</p><h4><a href="https://github.com/Atakan-24/windows-screen-time-manager" rel="noopener noreferrer">Windows Screen Time Manager ↗</a></h4><p>Screen-time limits and a parental lock for Windows. A SYSTEM scheduled task counts the time, the lock screen shows up in the active user session, and the settings are protected with permissions and salted PIN hashes. PowerShell, Win32 and .NET, with a live demo video.</p></article>
         <article class="cat-idx-card" data-cat="systems"><p class="k">Own system · public source</p><h4><a href="https://github.com/Atakan-24/portfolio-tracker" rel="noopener noreferrer">Portfolio analytics and AI chat ↗</a></h4><p>Supabase Edge Functions for portfolio analytics and a grounded AI chat. Rate limiting is built in and no raw IP addresses are stored in application records.</p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Linux</p><h4><a href="https://github.com/Atakan-24/linux-werkzeuge" rel="noopener noreferrer">Linux workstation tooling ↗</a></h4><p>Kali/XFCE desktop setup, power and lock control and hardening notes. Bash and Python with tests and CI. The docs are in German.</p></article>
-                <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Sales</p><h4>Lead intelligence</h4><p>Need, budget and reachability scored apart from a separate ICP-fit score. Several sources merged into one profile, with confidence reported separately from freshness. Hiring, ad-spend and tech-stack signals read from pages already fetched.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Calls</p><h4>Call handling</h4><p>Calls split into customer and agent channels before transcription. AI coaching sits behind human approve, edit or reject, with blind grading. A legal calling-hours check stays separate from scoring, and inbound calls fall back to voicemail by a server-side lock.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Outreach</p><h4>Outreach and experiments</h4><p>An email warm-up ramp and a queued LinkedIn channel, with measured numbers labelled apart from self-reported ones. Test cohorts are locked out of production automation, and the weekly niche focus follows measured success rates.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · AI</p><h4>Agent control</h4><p>MCP servers exposing read-only business data. A Telegram approval step before any money, access or direction decision, a scored model and effort routing policy, and a watchdog that checks whether the checker is still alive.</p></article>
+                <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Sales</p><h4>Team Gold sales system</h4><p>The system behind Team Gold. It scores leads, splits and transcribes calls, runs email outreach and picks the weekly niche from measured success rates. A person approves AI feedback on calls, and any decision about money or access needs approval in Telegram.</p></article>
+        
+        
+        
         <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Workflow</p><h4>Multi-machine agent sync</h4><p>One shared memory for Claude Code and Codex across macOS, Linux and Windows, with Git backups every 15 minutes.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#multi-machine-agent-sync">Project page ↗</a> <a href="https://github.com/Atakan-24/multi-machine-agent-sync" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Workflow</p><h4>Video studio</h4><p>Videos built from HTML with HyperFrames: scripts, text-to-speech, screen captures and a reusable style library.</p></article>
         <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Workflow</p><h4>Self-healing newsletter workflow</h4><p>A workflow that writes and checks a newsletter and repairs its own failed steps. Needs no API key.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · AI</p><h4>YouTube research pipeline</h4><p>RSS-based channel monitoring with no paid API, feeding a pipeline that extracts business and engineering lessons.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#yt-transcript">Project page ↗</a> <a href="https://github.com/Atakan-24/yt-transcript" rel="noopener noreferrer">GitHub ↗</a></p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Client build</p><h4>Mobile lab service, USA</h4><p>Booking website, a patient app that installs on the phone and a clinic portal with ten sections, on React, TypeScript and Supabase. Live visit tracking, package balances, a voice assistant, English and Spanish. Client name and details stay private.</p></article><article class="cat-idx-card" data-cat="systems"><p class="k">Systems · Client build</p><h4>Discord operations bot</h4><p>Daily follow-up for Remote Rizq, an online coaching program: a grouped morning list, quiet-student alerts across 150+ channels, event reminders and attendance imports. Every automation is off until the team switches it on. Python, discord.py, SQLite, 244 tests.</p></article><article class="cat-idx-card" data-cat="systems"><p class="k">Systems · AI</p><h4>Agent team on my own machines</h4><p>Hermes plans and reports in Discord from the Mac and an always-on Arch Linux mini PC. Codex runs browser and research jobs on a second mini PC, and a Discord command stops it without any AI in the loop. Claude Code builds and reviews. One HANDOFF file per project keeps one agent at a time.</p></article>
-        <article class="cat-idx-card" data-cat="systems"><p class="k">Game · private</p><h4>Blackspire Dominion</h4><p>An offline fantasy story game for the browser and the phone. A campaign with about eighty scenes, quests, saved progress and consequences that carry over. React, TypeScript and Vite as an installable app, covered by unit and browser tests. The source is private.</p></article>
-        <article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Desktop</p><h4><a href="https://github.com/Atakan-24/hermes-ricing" rel="noopener noreferrer">Hermes Ricing ↗</a></h4><p>Quran memorization and a prayer-time theme as plugins for the Hermes Desktop agent app on macOS and Arch Linux.</p></article><article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Linux</p><h4><a href="https://github.com/Atakan-24/arch-linux-prayer-board" rel="noopener noreferrer">Arch Ricing Prayer Times ↗</a></h4><p>Prayer-time wallpaper and GTK widget with a countdown, for X11 and Wayland, with Polybar and Waybar modules.</p></article><article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Security</p><h4>git-secret-scan</h4><p>Pre-commit hook and GitHub Action that detect supported key and token formats, with a documented benchmark.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#git-secret-scan">Project page ↗</a> <a href="https://github.com/Atakan-24/git-secret-scan" rel="noopener noreferrer">GitHub ↗</a></p></article>
+        <article class="cat-idx-card" data-cat="systems"><p class="k">Systems · AI</p><h4>YouTube research pipeline</h4><p>RSS-based channel monitoring with no paid API, feeding a pipeline that extracts business and engineering lessons.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#yt-transcript">Project page ↗</a> <a href="https://github.com/Atakan-24/yt-transcript" rel="noopener noreferrer">GitHub ↗</a></p></article><article class="cat-idx-card" data-cat="systems"><p class="k">Systems · AI</p><h4>Agent team on my own machines</h4><p>Hermes plans and reports in Discord from the Mac and an always-on Arch Linux mini PC. Codex runs browser and research jobs on a second mini PC, and a Discord command stops it without any AI in the loop. Claude Code builds and reviews. One HANDOFF file per project keeps one agent at a time.</p></article>
+        <article class="cat-idx-card" data-cat="systems"><p class="k">Game · private</p><h4>Blackspire Dominion</h4><p>An offline fantasy story game for the browser and the phone. A campaign with about eighty scenes, quests, saved progress and consequences that carry over. React, TypeScript and Vite as an installable app, covered by unit and browser tests. The source is private.</p></article><article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Security</p><h4>git-secret-scan</h4><p>Pre-commit hook and GitHub Action that detect supported key and token formats, with a documented benchmark.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#git-secret-scan">Project page ↗</a> <a href="https://github.com/Atakan-24/git-secret-scan" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Tool · GitHub</p><h4>gh-radar</h4><p>A daily, read-only digest of what needs you on GitHub.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#gh-radar">Project page ↗</a> <a href="https://github.com/Atakan-24/gh-radar" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Data</p><h4>postgrest-keyset-page</h4><p>Cursor pagination for PostgREST-style APIs; fixes dropped and duplicated rows under concurrent writes.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#postgrest-keyset-page">Project page ↗</a> <a href="https://github.com/Atakan-24/postgrest-keyset-page" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Research · experimental</p><h4>AutoLM</h4><p>A small language model from scratch: tokenizer, transformer, training and an evaluation of generated n8n workflows.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#autolm">Project page ↗</a> <a href="https://github.com/Atakan-24/autolm" rel="noopener noreferrer">GitHub ↗</a></p></article>
-        <article class="cat-idx-card" data-cat="tools"><p class="k">Learning app</p><h4>Fahm, Arabic vocabulary</h4><p>Single-file web app for Quranic Arabic: 500+ words, word-by-word breakdowns, spaced repetition.</p><p class="cat-idx-card__links"><a href="/projects/?lang=en#fahm">Project page ↗</a> <a href="https://github.com/Atakan-24/fahm" rel="noopener noreferrer">GitHub ↗</a></p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Security</p><h4>Authorized testing toolkit</h4><p>Wraps nmap, nikto, sqlmap and whatweb behind a scope gate that refuses anything outside localhost and private ranges unless deliberately unlocked.</p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Tool · Agents</p><h4>Sound cues for coding agents</h4><p>Hooks that play a short voice clip when Claude Code finishes, asks a question, hits an error or waits for you. Thirteen events, no background process, and one file switches it all off. A small quality-of-life tool for long agent runs.</p></article>
         <article class="cat-idx-card" data-cat="tools"><p class="k">Personal</p><h4>Early projects</h4><p>A chess engine, a crypto-trading backtester and classic learn-to-code exercises. Private, and the actual starting point.</p></article>
@@ -1215,8 +1201,8 @@ img { display: block; max-width: 100%; }
       <div class="v4-rail" data-sc-pan="0.06">
         <div class="v4-rail__lead">
           <p class="v4-eyebrow">Who builds this</p>
-          <h2 class="v4-claim">Built by one person. Here is who.</h2>
-          <p class="v4-sub">How he works, and where he came from. The stack that shipped it all is right below.</p>
+          <h2 class="v4-claim">About me.</h2>
+          <p class="v4-sub">How I work and where I come from. The tools I build with are right below.</p>
         </div>
 
         <div class="v4-rail__item v4-about-card v4-about-card--how" data-sc-in>
@@ -1288,10 +1274,10 @@ img { display: block; max-width: 100%; }
           <h3 class="v4-about__h">Background</h3>
           <p class="v4-note">The short version:</p>
           <ol class="v4-timeline">
-            <li style="--t: 0.16"><span class="yr">~19–21</span><span>Ran online businesses — e-commerce, affiliate marketing, a YouTube channel. Learned how to get someone's attention and turn it into a customer, long before I could write a line of code.</span></li>
-            <li style="--t: 0.26"><span class="yr">~20</span><span>Started learning to code, at first alongside the business work.</span></li>
+            <li style="--t: 0.16"><span class="yr">19 to 21</span><span>Ran online businesses: e-commerce, affiliate marketing and a YouTube channel. Learned how to get someone's attention and turn it into a customer, long before I could write a line of code.</span></li>
+            <li style="--t: 0.26"><span class="yr">20</span><span>Started learning to code, at first alongside the business work.</span></li>
             <li style="--t: 0.36"><span class="yr">22</span><span>Moved to Egypt and shifted focus fully to software.</span></li>
-            <li style="--t: 0.46"><span class="yr">22–23</span><span>Freelance client work, then building my own acquisition infrastructure — cold calling, AI voice calling, email and outreach — for Team Gold, the business behind most of the systems on this page.</span></li>
+            <li style="--t: 0.46"><span class="yr">22 to 23</span><span>Freelance client work, then building my own acquisition infrastructure with cold calling, AI voice calling, email and outreach. All for Team Gold, the business behind most of the systems on this page.</span></li>
             <li style="--t: 0.56"><span class="yr">Now</span><span>Building custom software and developing technical partnerships through Team Gold.</span></li>
           </ol>
         </div>
