@@ -50,6 +50,12 @@ Beschrieben aus der privaten Projektdokumentation und den Anleitungsvideos vom 0
 
 - [1:14 Minuten · Erklärvideo auf Englisch (Musik: Kevin MacLeod, CC BY 4.0).](../assets/discord-bot/guide.mp4)
 - [1:13 Minuten ohne Ton · Rundgang in Discord mit Beispielkanälen.](../assets/discord-bot/walkthrough.mp4)
+- [Wo ist was: ein Kanal, eine Aufgabe](../assets/discord-bot/e-1.png)
+- [#bot-commands: dem Bot sagen, was er tun soll](../assets/discord-bot/e-2.png)
+- [#bot-follow-ups: Teilnehmer, die dich brauchen](../assets/discord-bot/e-3.png)
+- [#bot-attendance: wer in der Sitzung war](../assets/discord-bot/e-4.png)
+- [#meet-email: Teilnehmer verknüpfen ihre Google-Meet-Adresse](../assets/discord-bot/e-5.png)
+- [#bot-status: ist der Bot online](../assets/discord-bot/e-6.png)
 - [Das Team bekommt den Hinweis.](../assets/discord-bot/d-2.jpg)
 - [Terminerinnerungen mit @everyone.](../assets/discord-bot/d-3.jpg)
 - [Tägliche Formularprüfung um 22:00 UK-Zeit.](../assets/discord-bot/d-4.jpg)

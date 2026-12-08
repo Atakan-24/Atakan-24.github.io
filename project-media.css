@@ -100,6 +100,8 @@
    phone screens next to it and the headings of both cards line up. */
 .ps__strip--wide { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; grid-auto-columns: min(432px, calc(88.5% - 11px)); }
 .ps__strip--wide > img, .ps__strip--wide > video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; scroll-snap-align: start; border-radius: 14px; background: #08090b; }
+/* Taller channel cards fill both rows and stay uncropped. */
+.ps__strip--wide > img[src$=".png"] { grid-row: span 2; height: 100%; aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 700px) { .ps__strip--wide { grid-auto-columns: 88%; } }
 /* Phones: the phone mock-up of the Team Gold site is not shown */
 @media (max-width: 760px) { .v4-rail__dev--phone { display: none; } }

@@ -50,6 +50,12 @@ Described from the private project documentation and the guide videos of 6 Decem
 
 - [1:14 minutes · explainer (music: Kevin MacLeod, CC BY 4.0).](../assets/discord-bot/guide.mp4)
 - [1:13 minutes, silent · walkthrough in Discord with sample channels.](../assets/discord-bot/walkthrough.mp4)
+- [Where is what: one channel, one job](../assets/discord-bot/e-1.png)
+- [#bot-commands: tell the bot what to do](../assets/discord-bot/e-2.png)
+- [#bot-follow-ups: students who need you](../assets/discord-bot/e-3.png)
+- [#bot-attendance: who was in the session](../assets/discord-bot/e-4.png)
+- [#meet-email: students link their Google Meet email](../assets/discord-bot/e-5.png)
+- [#bot-status: is the bot online](../assets/discord-bot/e-6.png)
 - [The team gets the alert.](../assets/discord-bot/d-2.jpg)
 - [Event reminders with @everyone.](../assets/discord-bot/d-3.jpg)
 - [Daily form check at 22:00 UK time.](../assets/discord-bot/d-4.jpg)

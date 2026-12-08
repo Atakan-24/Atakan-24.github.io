@@ -2888,6 +2888,54 @@
       },
       {
         "kind": "image",
+        "url": "assets/discord-bot/e-1.png",
+        "caption": {
+          "de": "Wo ist was: ein Kanal, eine Aufgabe",
+          "en": "Where is what: one channel, one job"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/e-2.png",
+        "caption": {
+          "de": "#bot-commands: dem Bot sagen, was er tun soll",
+          "en": "#bot-commands: tell the bot what to do"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/e-3.png",
+        "caption": {
+          "de": "#bot-follow-ups: Teilnehmer, die dich brauchen",
+          "en": "#bot-follow-ups: students who need you"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/e-4.png",
+        "caption": {
+          "de": "#bot-attendance: wer in der Sitzung war",
+          "en": "#bot-attendance: who was in the session"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/e-5.png",
+        "caption": {
+          "de": "#meet-email: Teilnehmer verknüpfen ihre Google-Meet-Adresse",
+          "en": "#meet-email: students link their Google Meet email"
+        }
+      },
+      {
+        "kind": "image",
+        "url": "assets/discord-bot/e-6.png",
+        "caption": {
+          "de": "#bot-status: ist der Bot online",
+          "en": "#bot-status: is the bot online"
+        }
+      },
+      {
+        "kind": "image",
         "url": "assets/discord-bot/d-2.jpg",
         "caption": {
           "de": "Das Team bekommt den Hinweis.",
