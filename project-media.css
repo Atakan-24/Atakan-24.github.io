@@ -102,6 +102,10 @@
 .ps__strip--wide > img, .ps__strip--wide > video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; scroll-snap-align: start; border-radius: 14px; background: #08090b; }
 /* Taller screens fill both rows and stay uncropped. */
 .ps__strip--wide > .ps__tall { grid-row: span 2; height: 100%; aspect-ratio: auto; object-fit: contain; }
+/* One row: the clip first, the next image peeks in from the right. */
+.ps__strip--row { grid-template-rows: auto; grid-auto-columns: calc(100% - 48px); }
+/* 3:2 keeps the heading level with a full-width 16:10 clip next to it. */
+.ps__strip--row > img, .ps__strip--row > video { aspect-ratio: 3 / 2; }
 @media (max-width: 700px) { .ps__strip--wide { grid-auto-columns: 88%; } }
 /* Phones: the phone mock-up of the Team Gold site is not shown */
 @media (max-width: 760px) { .v4-rail__dev--phone { display: none; } }
