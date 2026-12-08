@@ -973,13 +973,10 @@ img { display: block; max-width: 100%; }
   .v4-facts { gap: var(--sc-5); }
 }
 
-/* Phones: the hero stays a normal block. Pinned for 1.85 screens it left an
-   empty page with a clipped terminal once the copy had faded. */
-@media (max-width: 700px) {
-  #hero { height: auto !important; }
-  #hero [data-sc-stage] { position: static; height: auto; overflow: visible; padding-block: var(--sc-5) var(--sc-8); }
-  #hero .v4-hero__copy, #hero .v4-hero__drift { opacity: 1 !important; transform: none !important; }
-}
+/* The hero is a normal block, so the photo rail starts on the first screen.
+   Pinned, it left the lower half of the page empty. */
+#hero [data-sc-stage] { padding-block-end: var(--sc-7); }
+#hero .v4-hero__copy, #hero .v4-hero__drift { opacity: 1 !important; transform: none !important; }
 
 /* Reduced motion. "Fewer and gentler, not zero": what carries meaning stays,
    what only carries motion goes.
@@ -1026,7 +1023,7 @@ img { display: block; max-width: 100%; }
        HERO · pin. The claim greets at full opacity on the landing view, then
        lifts as the laptop dollies in under it and the terminal types itself.
        Four text elements, which is taste.md's ceiling. -->
-  <section id="hero" data-sc-act="pin" data-sc-span="1.85" data-sc-drift="#F4F4F2">
+  <section id="hero" data-sc-drift="#F4F4F2">
     <div data-sc-stage>
       <div class="v4-hero">
         <div class="v4-hero__net" aria-hidden="true"><canvas id="cat-survey"></canvas></div>
