@@ -33,12 +33,12 @@ After recording, you tell Claude Code or Codex how to cut it instead of placing 
 
 ## Key files
 
-- `README.md`: Download, requirements and the first-launch beta note.
+- `README.md`: What the app does, installation, use and status.
 - `assets/`: Website image for the README.
 
 ## Sources
 
-Read the public README (commit c12781f) and releases on 8 December 2026. Structure and features are described from the developer's private project handover; the code itself is not public.
+Read the public README (commit 98a4c4a) and releases on 8 December 2026. Structure and features are described from the developer's private project handover; the code itself is not public.
 
 - [README.md](https://github.com/Atakan-24/simple-rec/blob/main/README.md)
 - [Simple REC website](https://simplerec.teamgoldllc.de)

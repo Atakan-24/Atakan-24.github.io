@@ -56,7 +56,7 @@ sh install.sh
 
 ## Belege
 
-README, docs/PLATFORMS.md, Dateiliste, app/data.py und die Releases am 08.12.2026 statisch geprüft (Commit 77fc8f0). Das Video stammt aus dem Repository. Installation und Tests wurden hier nicht ausgeführt.
+README, docs/PLATFORMS.md, Dateiliste, app/data.py und die Releases am 08.12.2026 statisch geprüft (Commit 375f7b6). Das Video stammt aus dem Repository. Installation und Tests wurden hier nicht ausgeführt.
 
 - [README.md](https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/README.md)
 - [docs/PLATFORMS.md](https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/docs/PLATFORMS.md)

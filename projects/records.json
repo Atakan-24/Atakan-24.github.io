@@ -429,8 +429,8 @@
       }
     ],
     "evidence_note": {
-      "de": "README, docs/PLATFORMS.md, Dateiliste, app/data.py und die Releases am 08.12.2026 statisch geprüft (Commit 77fc8f0). Das Video stammt aus dem Repository. Installation und Tests wurden hier nicht ausgeführt.",
-      "en": "Statically reviewed the README, docs/PLATFORMS.md, file list, app/data.py and releases on 8 December 2026 (commit 77fc8f0). The video comes from the repository. Installation and tests were not run here."
+      "de": "README, docs/PLATFORMS.md, Dateiliste, app/data.py und die Releases am 08.12.2026 statisch geprüft (Commit 375f7b6). Das Video stammt aus dem Repository. Installation und Tests wurden hier nicht ausgeführt.",
+      "en": "Statically reviewed the README, docs/PLATFORMS.md, file list, app/data.py and releases on 8 December 2026 (commit 375f7b6). The video comes from the repository. Installation and tests were not run here."
     }
   },
   {
@@ -3123,8 +3123,8 @@
     "files": [
       {
         "path": "README.md",
-        "de": "Download, Voraussetzungen und Beta-Hinweis zum ersten Start.",
-        "en": "Download, requirements and the first-launch beta note."
+        "de": "Was die App tut, Installation, Nutzung und Stand.",
+        "en": "What the app does, installation, use and status."
       },
       {
         "path": "assets/",
@@ -3241,8 +3241,8 @@
       }
     ],
     "evidence_note": {
-      "de": "Öffentliches README (Commit c12781f) und Releases am 08.12.2026 gelesen. Die Beschreibung von Aufbau und Funktionen stammt aus der privaten Projektübergabe des Entwicklers; der Code selbst ist nicht öffentlich.",
-      "en": "Read the public README (commit c12781f) and releases on 8 December 2026. Structure and features are described from the developer's private project handover; the code itself is not public."
+      "de": "Öffentliches README (Commit 98a4c4a) und Releases am 08.12.2026 gelesen. Die Beschreibung von Aufbau und Funktionen stammt aus der privaten Projektübergabe des Entwicklers; der Code selbst ist nicht öffentlich.",
+      "en": "Read the public README (commit 98a4c4a) and releases on 8 December 2026. Structure and features are described from the developer's private project handover; the code itself is not public."
     }
   },
   {

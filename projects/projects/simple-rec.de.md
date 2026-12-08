@@ -33,12 +33,12 @@ Wer aufnimmt, soll danach Claude Code oder Codex sagen können, wie geschnitten 
 
 ## Wichtige Dateien
 
-- `README.md`: Download, Voraussetzungen und Beta-Hinweis zum ersten Start.
+- `README.md`: Was die App tut, Installation, Nutzung und Stand.
 - `assets/`: Bild der Webseite für das README.
 
 ## Belege
 
-Öffentliches README (Commit c12781f) und Releases am 08.12.2026 gelesen. Die Beschreibung von Aufbau und Funktionen stammt aus der privaten Projektübergabe des Entwicklers; der Code selbst ist nicht öffentlich.
+Öffentliches README (Commit 98a4c4a) und Releases am 08.12.2026 gelesen. Die Beschreibung von Aufbau und Funktionen stammt aus der privaten Projektübergabe des Entwicklers; der Code selbst ist nicht öffentlich.
 
 - [README.md](https://github.com/Atakan-24/simple-rec/blob/main/README.md)
 - [Simple REC website](https://simplerec.teamgoldllc.de)

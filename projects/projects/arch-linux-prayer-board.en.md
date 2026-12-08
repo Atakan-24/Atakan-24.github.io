@@ -56,7 +56,7 @@ sh install.sh
 
 ## Sources
 
-Statically reviewed the README, docs/PLATFORMS.md, file list, app/data.py and releases on 8 December 2026 (commit 77fc8f0). The video comes from the repository. Installation and tests were not run here.
+Statically reviewed the README, docs/PLATFORMS.md, file list, app/data.py and releases on 8 December 2026 (commit 375f7b6). The video comes from the repository. Installation and tests were not run here.
 
 - [README.md](https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/README.md)
 - [docs/PLATFORMS.md](https://github.com/Atakan-24/arch-linux-prayer-board/blob/main/docs/PLATFORMS.md)
