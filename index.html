@@ -361,30 +361,16 @@ img { display: block; max-width: 100%; }
                  max-width: 44ch; margin: var(--sc-4) auto 0; text-wrap: pretty; }
 .v4-hero__act { margin-top: var(--sc-5); display: flex; gap: var(--sc-3); justify-content: center; flex-wrap: wrap; max-width: 46rem; margin-inline: auto; }
 .v4-hero__rig {
-  position: relative; z-index: 1; width: min(48rem, 100%);
+  position: relative; z-index: 1; width: min(32rem, 100%);
   margin-top: clamp(1rem, 3vh, 2.25rem);
   transform: translate3d(0, calc((1 - var(--sc-p, 0)) * 9vh), 0)
              scale(calc(0.88 + var(--sc-p, 0) * 0.12));
   transform-origin: 50% 0%;
   will-change: transform;
 }
-/* The screen is the shape of the six lines it prints. A 16:9 frame here
-   left two thirds of the hero as an empty black rectangle. */
-.v4-hero__rig .dv__screen { aspect-ratio: 16 / 7.4; }
-@media (max-width: 700px) { .v4-hero__rig .dv__screen { aspect-ratio: auto; min-height: 0; padding-block: 0.6rem; } }   /* the typed session is 327px on a 360px phone; a fixed 16/7.4 showed 142 of it */
+/* The pinned hero has room for a landscape frame; the crop keeps the Kaaba and the railing. */
+.v4-hero__photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 68%; border-radius: var(--sc-r-md); }
 
-/* the terminal that types itself, on the laptop screen */
-.v4-term { font-family: var(--sc-font-mono); font-size: var(--sc-t-xs); line-height: 1.72;
-           color: #C9D2DE; padding: clamp(0.9rem, 2vw, 1.6rem); overflow: hidden; }
-.v4-term__bar { display: flex; align-items: center; gap: 0.55rem; font-size: var(--sc-t-xs);
-                color: #7C8798; padding-bottom: 0.7rem; margin-bottom: 0.7rem;
-                border-bottom: 1px solid rgb(255 255 255 / .08); }
-.v4-term__bar span { width: 9px; height: 9px; border-radius: 50%; background: #3E4855; flex: none; }
-.v4-term .line { display: flex; gap: 0.6rem; }
-.v4-term .prompt { color: #7FA5FF; }
-.v4-term .out { color: #94A0B2; padding-left: 1.35rem; }
-.v4-term .out.ok { color: #5FD69B; }
-.v4-term .cursor { display: inline-block; color: #7FA5FF; animation: v4blink 1.05s steps(2) infinite; }
 @keyframes v4blink { 50% { opacity: 0; } }
 
 /* ===========================================================================
@@ -1068,19 +1054,8 @@ img { display: block; max-width: 100%; }
          </div>
         </div>
 
-        <div class="v4-hero__rig" id="cat-hero-term">
-          <div class="dv dv--monitor">
-            <div class="dv__lid">
-              <span class="dv__cam" aria-hidden="true"></span>
-              <div class="dv__screen dv__screen--live">
-                <div class="v4-term">
-                  <p class="v4-term__bar"><span aria-hidden="true"></span>atakan@claw-server · shell</p>
-                  <div id="terminalBody"></div>
-                </div>
-              </div>
-            </div>
-            <div class="dv__base" aria-hidden="true"></div>
-          </div>
+        <div class="v4-hero__rig">
+          <img class="v4-hero__photo" src="/projects/assets/hero-kaaba.jpg" width="1000" height="1334" alt="Atakan at the railing above the Kaaba in Mecca" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -1934,57 +1909,6 @@ img { display: block; max-width: 100%; }
       { threshold: 0 }).observe(c.parentElement);
   } else { start(); }
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
-})();
-
-/* --- 4b. the hero terminal (ported from v3, unchanged) ------------------- */
-(function () {
-  var body = document.getElementById('terminalBody');
-  if (!body) return;
-  body.replaceChildren();
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var script = [
-    { type: 'cmd', text: 'whoami' },
-    { type: 'out', text: 'Atakan · developer · Team Gold' },
-    { type: 'cmd', text: 'cat now.txt' },
-    { type: 'out', text: 'Custom web applications, integrations and automation.' },
-    { type: 'cmd', text: 'cat working-together.txt' },
-    { type: 'out', text: 'Understand the workflow. Plan together. Build and verify.', ok: true }
-  ];
-  function cursor() { var s = document.createElement('span'); s.className = 'cursor'; s.textContent = '▍'; body.appendChild(s); }
-  function row(step) {
-    var r = document.createElement('div');
-    if (step.type === 'cmd') { r.className = 'line'; r.innerHTML = '<span class="prompt">$</span><span class="typed"></span>'; }
-    else { r.className = 'out' + (step.ok ? ' ok' : ''); }
-    body.appendChild(r);
-    return r;
-  }
-  if (reduced) {
-    script.forEach(function (step) {
-      var r = row(step);
-      if (step.type === 'cmd') r.querySelector('.typed').textContent = step.text; else r.textContent = step.text;
-    });
-    cursor(); return;
-  }
-  var i = 0;
-  function typeStep() {
-    if (i >= script.length) { cursor(); return; }
-    var step = script[i], r = row(step);
-    var target = step.type === 'cmd' ? r.querySelector('.typed') : r;
-    var chars = step.text.split(''), c = 0;
-    var speed = step.type === 'cmd' ? 38 : 14;
-    (function typeChar() {
-      if (c < chars.length) { target.textContent += chars[c]; c++; setTimeout(typeChar, speed); }
-      else { i++; setTimeout(typeStep, step.type === 'cmd' ? 220 : 380); }
-    })();
-  }
-  if ('IntersectionObserver' in window) {
-    var started = false;
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting && !started) { started = true; typeStep(); io.disconnect(); } });
-    }, { threshold: 0.3 });
-    io.observe(document.getElementById('cat-hero-term'));
-
-  } else { typeStep(); }
 })();
 
   /* ---- the how-I-work loop, played as a run ------------------------------ */
