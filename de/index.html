@@ -860,6 +860,7 @@ img { display: block; max-width: 100%; }
 .v4-devlink { display: block; color: inherit; text-decoration: none; border-radius: 16px; }
 .v4-devlink:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 6px; }
 .v4-rail__note { width: min(34rem, 80vw); }
+.v4-rail__photo img { display: block; height: min(66vh, 36rem); width: auto; max-width: 100%; object-fit: cover; border-radius: 22px; }
 /* devices.md §3: a staggered settle so lateral travel reads as a drawer being
    pulled rather than a slideshow on rails. First item exempt. */
 @media (prefers-reduced-motion: no-preference) {
@@ -1056,6 +1057,21 @@ img { display: block; max-width: 100%; }
         <div class="v4-hero__rig">
           <img class="v4-hero__photo" src="/projects/assets/hero-kaaba.jpg" width="1000" height="1334" alt="Atakan am Geländer über der Kaaba in Mekka" fetchpriority="high">
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos" data-sc-act="pan" data-sc-span="2" data-sc-drift="#F4F4F2">
+    <div data-sc-stage>
+      <div class="v4-rail" data-sc-pan="0.06">
+        <div class="v4-rail__lead">
+          <p class="v4-eyebrow">Abseits vom Bildschirm</p>
+          <h2 class="v4-claim">Der Mensch hinter dem Code.</h2>
+          <p class="v4-sub">Beim Runterscrollen wandern die Bilder zur Seite.</p>
+        </div>
+        <figure class="v4-rail__photo"><img src="/projects/assets/me-1.jpg" loading="lazy" width="826" height="1100" alt="Atakan im Flugzeug"></figure>
+        <figure class="v4-rail__photo"><img src="/projects/assets/me-2.jpg" loading="lazy" width="1400" height="1050" alt="Atakan an der Cheops-Pyramide in Gizeh"></figure>
+        <figure class="v4-rail__photo"><img src="/projects/assets/me-3.jpg" loading="lazy" width="826" height="1100" alt="Atakan auf seinem Motorrad"></figure>
       </div>
     </div>
   </section>
