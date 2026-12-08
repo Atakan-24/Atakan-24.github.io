@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="scrollcraft.css?v=mobile-photos-2">
 <link rel="stylesheet" href="/project-media.css?v=9">
 <style>
 /* ===========================================================================
@@ -866,6 +866,10 @@ img { display: block; max-width: 100%; }
    every frame, so the override has to be !important, and the pinned section's
    inline height has to come off with it. */
 @media (max-width: 760px) {
+  #photos, #photos [data-sc-stage] { width: 100%; min-width: 0; margin-inline: 0; padding-inline: 0; }
+  #photos .v4-rail { width: calc(100vw - 32px); margin-inline: auto; padding-inline: 0; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  #photos figure.v4-rail__photo { width: 100% !important; min-width: 0; margin: 0; padding: 0; }
+  #photos .v4-rail__photo img { display: block; width: 100%; height: auto; margin-inline: auto; object-fit: contain; }
   #crm .v4-peak__state { --e: 1; --e2: 1; --e3: 1; }
   #crm .v4-explode__stack { transform: none; }
   #crm .v4-plate--a, #crm .v4-plate--b, #crm .v4-plate--c {
