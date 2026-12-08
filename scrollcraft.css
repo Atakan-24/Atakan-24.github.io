@@ -430,3 +430,9 @@ video[data-sc-scrub].sc-has-clip { opacity: 1; }
       transparent 58%);
   }
 }
+
+@media (max-width: 760px) {
+  #photos .v4-rail { width: 100%; min-width: 0; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); }
+  #photos .v4-rail__photo { margin: 0; min-width: 0; }
+  #photos .v4-rail__photo img { width: 100%; height: auto; }
+}
