@@ -3224,6 +3224,14 @@
         }
       },
       {
+        "kind": "image",
+        "url": "assets/simple-rec/site.jpg",
+        "caption": {
+          "en": "The Simple REC website",
+          "de": "Die Simple-REC-Webseite"
+        }
+      },
+      {
         "kind": "demo",
         "url": "https://simplerec.teamgoldllc.de",
         "caption": {

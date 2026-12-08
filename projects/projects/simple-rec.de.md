@@ -47,4 +47,5 @@ Wer aufnimmt, soll danach Claude Code oder Codex sagen können, wie geschnitten 
 ## Bilder und Demos
 
 - [1:22 Minuten · Studio-Rundgang von der Simple-REC-Webseite.](https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4)
+- [Die Simple-REC-Webseite](../assets/simple-rec/site.jpg)
 - [Webseite mit Download und Demo.](https://simplerec.teamgoldllc.de)

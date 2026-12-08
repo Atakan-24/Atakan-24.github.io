@@ -47,4 +47,5 @@ Read the public README (commit c12781f) and releases on 8 December 2026. Structu
 ## Images and demos
 
 - [1:22 minutes · studio tour from the Simple REC website.](https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4)
+- [The Simple REC website](../assets/simple-rec/site.jpg)
 - [Website with download and demo.](https://simplerec.teamgoldllc.de)
