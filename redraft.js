@@ -1,7 +1,8 @@
 /* Titles on index.html and de/index.html redraw through the Redaction cuts
    (see the v4-redraft keyframes) when they scroll into view, and again on hover.
    Project titles also scramble into random letters on hover and settle back
-   left to right, while the other projects dim (see .is-focus in the page CSS). */
+   left to right, while the other projects dim (see .is-focus in the page CSS).
+   Also used by projects/index.html for the repository list. */
 (function () {
   var GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
@@ -23,8 +24,8 @@
     el.addEventListener('mouseenter', function () { redraw(el); });
   });
 
-  document.querySelectorAll('.project-preview h3, .cat-idx-card h4').forEach(function (title) {
-    var card = title.closest('.project-preview, .cat-idx-card');
+  document.querySelectorAll('.project-preview h3, .cat-idx-card h4, .repo strong').forEach(function (title) {
+    var card = title.closest('.project-preview, .cat-idx-card, .repo');
     var walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     var node = walker.nextNode();
     while (node && !node.nodeValue.trim()) node = walker.nextNode();
