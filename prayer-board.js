@@ -76,9 +76,11 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.font = font;
     ctx.textBaseline = 'bottom';
+    ctx.lineWidth = px * 0.05; // thicker strokes so the numeral stays readable as a grid of digits
     ctx.fillText(text, 0, h);
+    ctx.strokeText(text, 0, h);
     var mask = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    var cell = Math.max(3, px / 11);
+    var cell = 4.5; // fixed size: smaller digits blur, bigger ones break up large numerals
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = getComputedStyle(canvas).color;
     ctx.font = '500 ' + cell * 1.25 + 'px "IBM Plex Mono", monospace';
