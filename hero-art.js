@@ -17,15 +17,15 @@
   var wide = false;
   var running = false;
   var columns = {}; // letters by grid column, to find the ones under a raindrop
-  var seal, lit, base, swing, w, h;
+  var seal, lit, base, swing, w, h, step;
 
   // Lilac on the dark theme, dark gold on white; strong enough to read the shape.
   function paint() {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     seal = dark ? '206,184,246' : '90,64,26';
     lit = dark ? '255,255,255' : '28,23,16';
-    base = dark ? 0.62 : 0.9;
-    swing = dark ? 0.38 : 0.1; // the dark seal pulses clearly
+    base = 0.62;
+    swing = 0.38; // the seal pulses clearly in both themes
   }
 
   // The Arch outline from the ricing board (app/view.py, arch_outline), in 0..1 units:
@@ -48,6 +48,7 @@
     var size = wide ? Math.min(h * 1.04, w * 0.52) : Math.min(w, h);
     var x0 = wide ? w * 0.98 - size : (w - size) / 2;
     var y0 = (h - size) / 2;
+    step = size / 66; // same number of letters on a phone as on a laptop
     var stream = [];
     projects.forEach(function (p, i) {
       for (var k = 0; k < p.name.length; k++) stream.push([p.name[k], i]);
@@ -55,12 +56,12 @@
     });
     letters = [];
     columns = {};
-    for (var y = 0; y < size; y += 12) {
-      for (var x = 0; x < size; x += 7.2) {
-        if (!inSeal((x + 3.6) / size, (y - 4) / size)) continue; // test the middle of the letter
+    for (var y = 0; y < size; y += step * 1.67) {
+      for (var x = 0; x < size; x += step) {
+        if (!inSeal((x + step / 2) / size, (y - step * 0.55) / size)) continue; // test the middle of the letter
         var s = stream[letters.length % stream.length];
         var letter = { x: x0 + x, y: y0 + y, ch: s[0], p: s[1], ox: 0, oy: 0, glow: 0 };
-        var c = Math.round(letter.x / 7.2);
+        var c = Math.round(letter.x / step);
         (columns[c] = columns[c] || []).push(letter);
         letters.push(letter);
       }
@@ -69,10 +70,10 @@
 
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
-    ctx.font = '500 11px "IBM Plex Mono", monospace';
+    ctx.font = '500 ' + (step * 1.53).toFixed(1) + 'px "IBM Plex Mono", monospace';
     var r = canvas.getBoundingClientRect();
     (window.rainHeads || []).forEach(function (head) {
-      var c = Math.round((head[0] - r.left) / 7.2);
+      var c = Math.round((head[0] - r.left) / step);
       [c, c + 1].forEach(function (i) {
         (columns[i] || []).forEach(function (l) {
           var dy = head[1] - r.top - l.y;
