@@ -1,7 +1,7 @@
 /* Hero art for index.html and de/index.html: an Arch-shaped seal written in the
    names of the project cards. The pointer pushes letters aside and lights up the
    name under it; a click on a lit name scrolls to that project. The digit rain
-   behind the whole page is rain.js. */
+   behind the whole page is rain.js; letters glow where its drops fall through. */
 (function () {
   var canvas = document.getElementById('hero-art');
   if (!canvas) return;
@@ -16,15 +16,16 @@
   var hover = -1;
   var wide = false;
   var running = false;
+  var columns = {}; // letters by grid column, to find the ones under a raindrop
   var seal, lit, base, swing, w, h;
 
-  // Lilac on the dark theme; darker, stronger gold on white so it stays visible.
+  // Lilac on the dark theme, dark gold on white; strong enough to read the shape.
   function paint() {
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    seal = dark ? '196,168,240' : '112,82,38';
+    seal = dark ? '206,184,246' : '90,64,26';
     lit = dark ? '255,255,255' : '28,23,16';
-    base = dark ? 0.5 : 0.72;
-    swing = dark ? 0.35 : 0.25;
+    base = dark ? 0.62 : 0.9;
+    swing = dark ? 0.38 : 0.1; // the dark seal pulses clearly
   }
 
   // The Arch outline from the ricing board (app/view.py, arch_outline), in 0..1 units:
@@ -53,18 +54,32 @@
       stream.push([' ', -1]);
     });
     letters = [];
+    columns = {};
     for (var y = 0; y < size; y += 12) {
       for (var x = 0; x < size; x += 7.2) {
         if (!inSeal((x + 3.6) / size, (y - 4) / size)) continue; // test the middle of the letter
         var s = stream[letters.length % stream.length];
-        letters.push({ x: x0 + x, y: y0 + y, ch: s[0], p: s[1], ox: 0, oy: 0 });
+        var letter = { x: x0 + x, y: y0 + y, ch: s[0], p: s[1], ox: 0, oy: 0, glow: 0 };
+        var c = Math.round(letter.x / 7.2);
+        (columns[c] = columns[c] || []).push(letter);
+        letters.push(letter);
       }
     }
   }
 
   function draw(t) {
     ctx.clearRect(0, 0, w, h);
-    ctx.font = '11px "IBM Plex Mono", monospace';
+    ctx.font = '500 11px "IBM Plex Mono", monospace';
+    var r = canvas.getBoundingClientRect();
+    (window.rainHeads || []).forEach(function (head) {
+      var c = Math.round((head[0] - r.left) / 7.2);
+      [c, c + 1].forEach(function (i) {
+        (columns[i] || []).forEach(function (l) {
+          var dy = head[1] - r.top - l.y;
+          if (dy > -6 && dy < 12) l.glow = 1;
+        });
+      });
+    });
     letters.forEach(function (l) {
       var dx = l.x - pointer.x;
       var dy = l.y - pointer.y;
@@ -74,7 +89,10 @@
       l.oy += (dy / d * push - l.oy) * 0.18;
       var wave = base + swing * Math.sin(t * 0.0018 - (l.x + l.y) * 0.012);
       var on = l.p === hover && hover >= 0;
-      ctx.fillStyle = on ? 'rgba(' + lit + ',1)' : 'rgba(' + seal + ',' + (wide ? wave : wave * 0.45) + ')';
+      var alpha = wide ? wave : wave * 0.45;
+      l.glow *= 0.97; // fades into a short trail behind the drop
+      if (on) ctx.fillStyle = 'rgba(' + lit + ',1)';
+      else ctx.fillStyle = 'rgba(' + seal + ',' + Math.min(1, alpha + l.glow * 0.25) + ')'; // a drop only brightens a little
       ctx.fillText(l.ch, l.x + l.ox, l.y + l.oy);
     });
   }

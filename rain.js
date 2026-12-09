@@ -3,7 +3,9 @@
    settings (numerals, columns, fall speed, digit size, opacity, position X/Y,
    coverage, trail length) plus a wind angle pick new values on their own every
    few seconds and glide there slowly, so the rain keeps changing shape
-   without jumping. The rain never thins out to almost nothing. */
+   without jumping. The rain never thins out to almost nothing. The heads of
+   the drops are shared as window.rainHeads so hero-art.js can light up the
+   Arch letters they fall through. */
 (function () {
   var canvas = document.getElementById('rain');
   if (!canvas) return;
@@ -16,6 +18,7 @@
   var phase = 0;
   var last = 0;
   var next = 0;
+  var heads = window.rainHeads = []; // [x, y] in viewport pixels
   var color, tip, boost, w, h;
 
   // Lilac on the dark theme, antique gold on the light one, a bit stronger on white.
@@ -66,9 +69,12 @@
     var cols = Math.max(1, Math.round(cur.density * fw / 100));
     var trail = Math.round(cur.trail);
     var alpha = Math.min(0.85, cur.alpha * boost);
+    var tx = (w - fw) * cur.x / 100;
+    var ty = (h - fh) * cur.y / 100;
+    heads.length = 0;
     ctx.clearRect(0, 0, w, h);
     ctx.save();
-    ctx.translate((w - fw) * cur.x / 100, (h - fh) * cur.y / 100);
+    ctx.translate(tx, ty);
     ctx.beginPath();
     ctx.rect(0, 0, fw, fh);
     ctx.clip();
@@ -82,7 +88,9 @@
         var digit = (j * 17 + k * 7 + Math.floor(phase / 40)) % 10;
         var arabic = numerals === 1 || (numerals === 2 && (j + k) % 2);
         ctx.fillStyle = 'rgba(' + (k ? color : tip) + ',' + alpha * Math.pow(1 - k / (trail + 1), 1.4) + ')';
-        ctx.fillText(arabic ? EASTERN[digit] : String(digit), x + (y - fh / 2) * tan, y);
+        var dx = x + (y - fh / 2) * tan;
+        if (!k) heads.push([tx + dx, ty + y]);
+        ctx.fillText(arabic ? EASTERN[digit] : String(digit), dx, y);
       }
     }
     ctx.restore();
