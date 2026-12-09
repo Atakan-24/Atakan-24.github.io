@@ -1076,7 +1076,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-<section class="v4-sec project-index" id="selected-work" data-sc-act="flow" data-sc-drift="#FFFFFF"><div class="v4-wrap"><div class="project-index__heading"><div><h2 class="v4-claim v4-claim--wide">Produkte.</h2><p class="v4-sub">Produkte und Kundenprojekte mit Demo, Screenshot oder Fallstudie. Jede Seite erklärt Aufbau, Entscheidungen und Grenzen.</p></div><a class="v4-cta v4-cta--ghost" href="/projects/?lang=de">Projektdokumentation ↗</a></div><div class="project-index__grid">
+<section class="v4-sec project-index" id="selected-work" data-sc-act="flow" data-sc-drift="#FFFFFF"><div class="v4-wrap"><div class="project-index__heading"><div><h2 class="v4-claim v4-claim--wide">Produkte.</h2><p class="v4-sub">Produkte und Kundenprojekte mit Demo, Screenshot oder Fallstudie. Jede Seite erklärt Aufbau, Entscheidungen und Grenzen.</p></div><a class="v4-cta" href="/projects/?lang=de">Projekt-Bibliothek öffnen ↗</a></div><div class="project-index__grid">
 <article class="project-preview" data-project="simple-rec"><p class="project-preview__type">Eigenes Produkt · Live-Seite</p><div class="ps__strip ps__strip--wide ps__strip--row" tabindex="0"><video controls playsinline preload="none" poster="/projects/assets/simple-rec/tour-poster.jpg" aria-label="Simple REC: Rundgang durchs Studio"><source src="https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4" type="video/mp4"><a href="https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4">Video ansehen</a></video><img src="/projects/assets/simple-rec/site.jpg" loading="lazy" width="1280" height="720" alt="Die Simple-REC-Webseite"></div><h3>Simple REC</h3><p class="project-preview__description">Auf dem Mac aufnehmen und Claude oder Codex sagen, wie das Video geschnitten werden soll, zum Beispiel im Stil eines Creators, den du magst. Simple REC hält Bildschirm, Systemton und Mikrofon als Zeitleiste fest, die KI-Assistenten lesen können, und hat einen eigenen Editor. Läuft lokal. Kostenlose Beta, Webseite auf Deutsch und Englisch, Quellcode privat.</p><p class="project-preview__caption">1:22 Minuten · Studio-Rundgang, daneben die Webseite.</p><p class="project-preview__links"><a href="https://simplerec.teamgoldllc.de" rel="noopener noreferrer">Webseite öffnen ↗</a><a href="https://github.com/Atakan-24/simple-rec" rel="noopener noreferrer">Downloads auf GitHub ↗</a></p></article>
 <article class="project-preview" data-project="team-gold-crm-showcase"><p class="project-preview__type">Eigenes Geschäftssystem · Fallstudie</p>
 <div class="project-preview__media"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/images/02-dashboard.png" aria-label="Team Gold CRM"><source src="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4" type="video/mp4"><a href="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4">Video ansehen</a></video></div>
@@ -2031,7 +2031,6 @@ img { display: block; max-width: 100%; }
 
 /* --- 4d. the ask desk (ported from v3, unchanged) ------------------------ */
 (function () {
-  var ASK_ENDPOINT = 'https://kglqsnltlokyiocvugbo.supabase.co/functions/v1/ask';
   var log = document.getElementById('askLog');
   var form = document.getElementById('askForm');
   var input = document.getElementById('askInput');
@@ -2132,6 +2131,21 @@ img { display: block; max-width: 100%; }
     el.replaceChildren(linkify(text));
     log.scrollTop = log.scrollHeight;
   }
+  // Answers in the browser, free and without a server: the button whose question and
+  // answer share the most words with the visitor's question, or a pointer to Atakan.
+  var FILLER = ['what', 'does', 'with', 'that', 'this', 'your', 'have', 'from', 'about', 'kann', 'eine', 'einen', 'dein', 'deine', 'mich', 'wird', 'sind', 'nicht', 'auch'];
+  function words(text) {
+    return (text.toLowerCase().match(/[a-z0-9äöüß-]{4,}/g) || []).filter(function (w) { return FILLER.indexOf(w) < 0; });
+  }
+  function localAnswer(q) {
+    var asked = words(q), best = null, bestScore = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.cat-ask__chip'), function (chip) {
+      var known = words(chip.textContent + ' ' + chip.getAttribute('data-a'));
+      var score = asked.filter(function (w) { return known.some(function (k) { return k.indexOf(w) === 0 || w.indexOf(k) === 0; }); }).length;
+      if (score > bestScore) { bestScore = score; best = chip; }
+    });
+    return best ? best.getAttribute('data-a') : 'Ich kenne nur, was auf dieser Seite steht. Für alles andere schreib an atakanfisc@gmail.com oder buch einen Termin unter cal.com/atakanoztunc/30min.';
+  }
   Array.prototype.forEach.call(document.querySelectorAll('.cat-ask__chip'), function (chip) {
     chip.addEventListener('click', function () {
       addMsg(chip.textContent, 'user');
@@ -2146,19 +2160,13 @@ img { display: block; max-width: 100%; }
     input.value = '';
     addMsg(q, 'user');
     var pending = addMsg('…', 'bot pending');
-    fetch(ASK_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-                          body: JSON.stringify({ question: q, lang: document.documentElement.lang }) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { resolveMsg(pending, d.answer || 'Keine Antwort erhalten. Bitte noch einmal versuchen.'); })
-      .catch(function () {
-        resolveMsg(pending, 'Der Antwortdienst ist von hier gerade nicht erreichbar. Die fünf Knöpfe oben antworten weiterhin, oder schreib an atakanfisc@gmail.com.');
-      });
+    setTimeout(function () { resolveMsg(pending, localAnswer(q)); }, 450 + Math.random() * 400);
   });
 })();
 </script>
 
 
-<script src="/project-media.js?v=4"></script>
+<script src="/project-media.js?v=5"></script>
 <script src="/rain.js?v=8" defer></script>
 <script src="/hero-art.js?v=7" defer></script>
 <script src="/redraft.js?v=3" defer></script>
