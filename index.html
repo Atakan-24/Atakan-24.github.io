@@ -812,9 +812,9 @@ img { display: block; max-width: 100%; }
    opening line when the block arrives, a pulsing input until the first touch. */
 .v4-chat { margin-top: var(--sc-4); padding: var(--sc-3); border-radius: 20px; background: var(--sc-surface);
   box-shadow: var(--sc-e3), inset 0 0 0 1px var(--v4-hair-soft); }
-.v4-chat, .v4-chat > *, .v4-ask__form > * { min-width: 0; }                /* grid/flex children must be allowed to shrink at 390px */
+.v4-chat, .v4-chat > * { min-width: 0; }                /* grid/flex children must be allowed to shrink at 390px */
 .v4-chat__bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.2rem 0.4rem 0.7rem; flex-wrap: wrap; }
-@media (max-width: 700px) { .v4-chat__sub { display: none; } .cat-ask__send { padding: 0 1rem; } }
+@media (max-width: 700px) { .v4-chat__sub { display: none; } }
 .v4-chat__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--v4-ok); box-shadow: 0 0 0 0 color-mix(in oklab, var(--v4-ok) 55%, transparent); }
 .v4-chat__title { font-weight: 600; font-size: var(--sc-t-base); }
 .v4-chat__sub { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); margin-left: auto; }
@@ -828,8 +828,6 @@ img { display: block; max-width: 100%; }
   @keyframes v4-online { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--v4-ok) 55%, transparent); } 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
   .v4-typing i { animation: v4-bounce 1s infinite; } .v4-typing i:nth-child(2) { animation-delay: .15s; } .v4-typing i:nth-child(3) { animation-delay: .3s; }
   @keyframes v4-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
-  .v4-chat.is-inviting #askInput { animation: v4-invite 2.4s ease-in-out infinite; }
-  @keyframes v4-invite { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--sc-accent) 0%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in oklab, var(--sc-accent) 22%, transparent); border-color: var(--sc-accent); } }
   .v4-chat .cat-ask__msg.bot .cursor { animation: v4blink 1s steps(2) infinite; }
 }
 .v4-ask__chips { display: flex; flex-wrap: wrap; gap: var(--sc-2); }
@@ -849,13 +847,6 @@ img { display: block; max-width: 100%; }
 .cat-ask__msg.user { justify-self: end; background: var(--sc-ink); color: var(--sc-canvas); }
 .cat-ask__msg.bot { justify-self: start; background: var(--sc-surface); box-shadow: var(--sc-e1); }
 .cat-ask__msg.pending { color: var(--sc-ink-soft); }
-.v4-ask__form { display: flex; gap: var(--sc-3); }
-#askInput { flex: 1; min-height: 52px; padding: 0 1.1rem; border-radius: var(--sc-r-pill);
-            border: 1px solid var(--v4-hair); background: var(--sc-surface); color: var(--sc-ink);
-            font-family: var(--sc-font-text); font-size: var(--sc-t-base); }
-.cat-ask__send { min-height: 52px; padding: 0 1.5rem; border: 0; border-radius: var(--sc-r-pill);
-                 background: var(--sc-ink); color: var(--sc-canvas); cursor: pointer;
-                 font-family: var(--sc-font-text); font-size: var(--sc-t-base); font-weight: 600; }
 
 /* ===========================================================================
    9 · PAN RAILS. Two on the page and they carry different things: the
@@ -1369,10 +1360,10 @@ img { display: block; max-width: 100%; }
             <div class="v4-chat__bar">
               <span class="v4-chat__dot" aria-hidden="true"></span>
               <span class="v4-chat__title">Ask this page</span>
-              <span class="v4-chat__sub">quick project answers + AI chat</span>
+              <span class="v4-chat__sub">quick answers about my work</span>
             </div>
             <div class="v4-ask__log" id="askLog" aria-live="polite">
-              <p class="v4-ask__empty">Pick one of the five, or type your own.</p>
+              <p class="v4-ask__empty">Pick a question below.</p>
             </div>
             <div class="v4-ask__chips" aria-label="Suggested questions">
               <button type="button" class="cat-ask__chip" data-a="Custom web applications, integrations and automation. The team-gold-crm-showcase documents my own sales CRM, and ai-voice-agent-demo explains a guided phone receptionist demo.">What do you build?</button>
@@ -1380,12 +1371,8 @@ img { display: block; max-width: 100%; }
               <button type="button" class="cat-ask__chip" data-a="The public team-gold-crm-showcase contains a documented architecture, selected source excerpts and screenshots with synthetic data. It is a case study of my private CRM, not the full application source.">Can I see the CRM?</button>
               <button type="button" class="cat-ask__chip" data-a="No. ai-voice-agent-demo shows a guided receptionist flow with prerecorded replies and sample slots. It does not book, send or store an appointment.">Does the demo book real appointments?</button>
               <button type="button" class="cat-ask__chip" data-a="Email atakanfisc@gmail.com, book a call at cal.com/atakanoztunc/30min, or message me on WhatsApp at wa.me/201069564012 or Telegram at t.me/Akioatakan.">How can I contact you?</button>
+              <button type="button" class="cat-ask__chip" data-a="It depends on the scope. In a free 30-minute call I look at what you need and give you an estimate: cal.com/atakanoztunc/30min">What does a project cost?</button>
             </div>
-            <form id="askForm" class="v4-ask__form">
-              <label for="askInput" class="v4-hidden">Ask a question</label>
-              <input id="askInput" type="text" maxlength="300" placeholder="Type a question…" autocomplete="off">
-              <button type="submit" class="cat-ask__send">Send</button>
-            </form>
           </div>
         </div>
 
@@ -2039,9 +2026,7 @@ img { display: block; max-width: 100%; }
 /* --- 4d. the ask desk (ported from v3, unchanged) ------------------------ */
 (function () {
   var log = document.getElementById('askLog');
-  var form = document.getElementById('askForm');
-  var input = document.getElementById('askInput');
-  if (!log || !form || !input) return;
+  if (!log) return;
   var REPO_LINKS = {
     'team-gold-crm-showcase': 'https://github.com/Atakan-24/team-gold-crm-showcase',
     'ai-voice-agent-demo': 'https://github.com/Atakan-24/ai-voice-agent-demo',
@@ -2099,7 +2084,7 @@ img { display: block; max-width: 100%; }
   var empty = log.querySelector('.v4-ask__empty');
   var chat = document.getElementById('askChat');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WELCOME = 'Hi, I am this page\u2019s chatbot. Ask me anything about Atakan\u2019s work \u2014 tap a question below, or type your own.';
+  var WELCOME = 'Hi, I am this page\u2019s chatbot. Tap a question below to learn about Atakan\u2019s work.';
   var welcomed = false;
   function typingDots() { var d = document.createElement('span'); d.className = 'v4-typing'; d.innerHTML = '<i></i><i></i><i></i>'; return d; }
   function typeInto(el, text, done) {
@@ -2117,18 +2102,16 @@ img { display: block; max-width: 100%; }
     if (welcomed) return; welcomed = true;
     if (empty) { empty.remove(); empty = null; }
     var el = document.createElement('div'); el.className = 'cat-ask__msg bot pending'; el.appendChild(typingDots()); log.appendChild(el);
-    setTimeout(function () { el.classList.remove('pending'); typeInto(el, WELCOME, function () { if (chat) chat.classList.add('is-inviting'); }); }, reduce ? 0 : 900);
+    setTimeout(function () { el.classList.remove('pending'); typeInto(el, WELCOME); }, reduce ? 0 : 900);
   }
   if (chat) {
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) welcome(); }, { threshold: 0.35 }).observe(chat);
-    ['focus', 'pointerdown'].forEach(function (ev) { input.addEventListener(ev, function () { chat.classList.remove('is-inviting'); }); });
   }
   function addMsg(text, kind) {
     if (empty) { empty.remove(); empty = null; }
     var el = document.createElement('div');
     el.className = 'cat-ask__msg ' + kind;
     if (kind.indexOf('pending') >= 0) el.appendChild(typingDots()); else el.textContent = text;
-    if (chat) chat.classList.remove('is-inviting');
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
     return el;
@@ -2138,36 +2121,12 @@ img { display: block; max-width: 100%; }
     el.replaceChildren(linkify(text));
     log.scrollTop = log.scrollHeight;
   }
-  // Answers in the browser, free and without a server: the button whose question and
-  // answer share the most words with the visitor's question, or a pointer to Atakan.
-  var FILLER = ['what', 'does', 'with', 'that', 'this', 'your', 'have', 'from', 'about', 'kann', 'eine', 'einen', 'dein', 'deine', 'mich', 'wird', 'sind', 'nicht', 'auch'];
-  function words(text) {
-    return (text.toLowerCase().match(/[a-z0-9äöüß-]{4,}/g) || []).filter(function (w) { return FILLER.indexOf(w) < 0; });
-  }
-  function localAnswer(q) {
-    var asked = words(q), best = null, bestScore = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('.cat-ask__chip'), function (chip) {
-      var known = words(chip.textContent + ' ' + chip.getAttribute('data-a'));
-      var score = asked.filter(function (w) { return known.some(function (k) { return k.indexOf(w) === 0 || w.indexOf(k) === 0; }); }).length;
-      if (score > bestScore) { bestScore = score; best = chip; }
-    });
-    return best ? best.getAttribute('data-a') : 'I only know what is on this page. For anything else, email atakanfisc@gmail.com or book a call at cal.com/atakanoztunc/30min.';
-  }
   Array.prototype.forEach.call(document.querySelectorAll('.cat-ask__chip'), function (chip) {
     chip.addEventListener('click', function () {
       addMsg(chip.textContent, 'user');
       var pending = addMsg('…', 'bot pending');
       setTimeout(function () { resolveMsg(pending, chip.getAttribute('data-a')); }, 350 + Math.random() * 350);
     });
-  });
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var q = input.value.trim();
-    if (!q) return;
-    input.value = '';
-    addMsg(q, 'user');
-    var pending = addMsg('…', 'bot pending');
-    setTimeout(function () { resolveMsg(pending, localAnswer(q)); }, 450 + Math.random() * 400);
   });
 })();
 </script>
