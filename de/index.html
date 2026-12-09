@@ -229,6 +229,8 @@ img { display: block; max-width: 100%; }
 .v4-cta--ghost { background: transparent; color: var(--sc-accent);
                  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--sc-accent) 34%, transparent); }
 .v4-cta--ghost:hover { background: color-mix(in oklab, var(--sc-accent) 8%, transparent); }
+/* The way into the project library: the biggest button in its section. */
+.v4-cta--library { min-height: 92px; padding: 0 3rem; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem); }
 .v4-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
               clip-path: inset(50%); white-space: nowrap; }
 :where(a, button, input, textarea, summary):focus-visible {
@@ -1048,7 +1050,7 @@ img { display: block; max-width: 100%; }
           <p class="v4-hero__lede">Ich bin Atakan, Entwickler aus Deutschland. Ich baue Buchungs-Apps, Kundenportale, Discord-Bots und Werkzeuge für KI-Assistenten und verbinde sie mit den Programmen, die du schon nutzt. Gebaut wird erst nach deinem Ja, und du probierst früh eine Vorschau aus, bevor etwas live geht.</p>
           <div class="v4-hero__act">
             <a class="v4-cta" href="https://cal.com/atakanoztunc/30min" rel="noopener noreferrer">Projekt besprechen</a>
-            <a class="v4-cta v4-cta--ghost" href="#selected-work">Projekte ansehen</a>
+            <a class="v4-cta v4-cta--ghost" href="/projects/?lang=de">Projekt-Bibliothek ↗</a>
             <a class="v4-cta v4-cta--ghost" href="https://github.com/Atakan-24" rel="noopener noreferrer">GitHub</a>
           </div>
          </div>
@@ -1069,7 +1071,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-<section class="v4-sec project-index" id="selected-work" data-sc-act="flow" data-sc-drift="#FFFFFF"><div class="v4-wrap"><div class="project-index__heading"><div><h2 class="v4-claim v4-claim--wide">Produkte.</h2><p class="v4-sub">Produkte und Kundenprojekte mit Demo, Screenshot oder Fallstudie. Jede Seite erklärt Aufbau, Entscheidungen und Grenzen.</p></div><a class="v4-cta" href="/projects/?lang=de">Projekt-Bibliothek öffnen ↗</a></div><div class="project-index__grid">
+<section class="v4-sec project-index" id="selected-work" data-sc-act="flow" data-sc-drift="#FFFFFF"><div class="v4-wrap"><div class="project-index__heading"><div><h2 class="v4-claim v4-claim--wide">Produkte.</h2><p class="v4-sub">Produkte und Kundenprojekte mit Demo, Screenshot oder Fallstudie. Jede Seite erklärt Aufbau, Entscheidungen und Grenzen.</p></div><a class="v4-cta v4-cta--library" href="/projects/?lang=de">Projekt-Bibliothek öffnen ↗</a></div><div class="project-index__grid">
 <article class="project-preview" data-project="simple-rec"><p class="project-preview__type">Eigenes Produkt · Live-Seite</p><div class="ps__strip ps__strip--wide ps__strip--row" tabindex="0"><video controls playsinline preload="none" poster="/projects/assets/simple-rec/tour-poster.jpg" aria-label="Simple REC: Rundgang durchs Studio"><source src="https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4" type="video/mp4"><a href="https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4">Video ansehen</a></video><img src="/projects/assets/simple-rec/site.jpg" loading="lazy" width="1280" height="720" alt="Die Simple-REC-Webseite"></div><h3>Simple REC</h3><p class="project-preview__description">Auf dem Mac aufnehmen und Claude oder Codex sagen, wie das Video geschnitten werden soll, zum Beispiel im Stil eines Creators, den du magst. Simple REC hält Bildschirm, Systemton und Mikrofon als Zeitleiste fest, die KI-Assistenten lesen können, und hat einen eigenen Editor. Läuft lokal. Kostenlose Beta, Webseite auf Deutsch und Englisch, Quellcode privat.</p><p class="project-preview__caption">1:22 Minuten · Studio-Rundgang, daneben die Webseite.</p><p class="project-preview__links"><a href="https://simplerec.teamgoldllc.de" rel="noopener noreferrer">Webseite öffnen ↗</a><a href="https://github.com/Atakan-24/simple-rec" rel="noopener noreferrer">Downloads auf GitHub ↗</a></p></article>
 <article class="project-preview" data-project="team-gold-crm-showcase"><p class="project-preview__type">Eigenes Geschäftssystem · Fallstudie</p>
 <div class="project-preview__media"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/images/02-dashboard.png" aria-label="Team Gold CRM"><source src="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4" type="video/mp4"><a href="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4">Video ansehen</a></video></div>
@@ -2129,6 +2131,6 @@ img { display: block; max-width: 100%; }
 
 <script src="/project-media.js?v=5"></script>
 <script src="/rain.js?v=8" defer></script>
-<script src="/hero-art.js?v=10" defer></script>
+<script src="/hero-art.js?v=12" defer></script>
 <script src="/redraft.js?v=3" defer></script>
 </body></html>

@@ -230,6 +230,8 @@ img { display: block; max-width: 100%; }
 .v4-cta--ghost { background: transparent; color: var(--sc-accent);
                  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--sc-accent) 34%, transparent); }
 .v4-cta--ghost:hover { background: color-mix(in oklab, var(--sc-accent) 8%, transparent); }
+/* The way into the project library: the biggest button in its section. */
+.v4-cta--library { min-height: 92px; padding: 0 3rem; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.2rem); }
 .v4-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden;
               clip-path: inset(50%); white-space: nowrap; }
 :where(a, button, input, textarea, summary):focus-visible {
@@ -1053,7 +1055,7 @@ img { display: block; max-width: 100%; }
           <p class="v4-hero__lede">I’m Atakan, a developer from Germany. I build booking apps, client portals, Discord bots and tools for AI assistants, and connect them to the software you already use. Work starts only after your yes, and you try an early preview before anything goes live.</p>
           <div class="v4-hero__act">
             <a class="v4-cta" href="https://cal.com/atakanoztunc/30min" rel="noopener noreferrer">Discuss a project</a>
-            <a class="v4-cta v4-cta--ghost" href="#selected-work">Explore my work</a>
+            <a class="v4-cta v4-cta--ghost" href="/projects/?lang=en">Project library ↗</a>
             <a class="v4-cta v4-cta--ghost" href="https://github.com/Atakan-24" rel="noopener noreferrer">GitHub</a>
           </div>
          </div>
@@ -1074,7 +1076,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-<section class="v4-sec project-index" id="selected-work" data-sc-act="flow" data-sc-drift="#FFFFFF"><div class="v4-wrap"><div class="project-index__heading"><div><h2 class="v4-claim v4-claim--wide">Products.</h2><p class="v4-sub">Products and client builds with a demo, screenshot or case study. Each page explains structure, decisions and limits.</p></div><a class="v4-cta" href="/projects/?lang=en">Open the project library ↗</a></div><div class="project-index__grid">
+<section class="v4-sec project-index" id="selected-work" data-sc-act="flow" data-sc-drift="#FFFFFF"><div class="v4-wrap"><div class="project-index__heading"><div><h2 class="v4-claim v4-claim--wide">Products.</h2><p class="v4-sub">Products and client builds with a demo, screenshot or case study. Each page explains structure, decisions and limits.</p></div><a class="v4-cta v4-cta--library" href="/projects/?lang=en">Open the project library ↗</a></div><div class="project-index__grid">
 <article class="project-preview" data-project="simple-rec"><p class="project-preview__type">Own product · live site</p><div class="ps__strip ps__strip--wide ps__strip--row" tabindex="0"><video controls playsinline preload="none" poster="/projects/assets/simple-rec/tour-poster.jpg" aria-label="Simple REC studio tour"><source src="https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4" type="video/mp4"><a href="https://simplerec.teamgoldllc.de/assets/home24/studio-tour-720.mp4">Watch video</a></video><img src="/projects/assets/simple-rec/site.jpg" loading="lazy" width="1280" height="720" alt="The Simple REC website"></div><h3>Simple REC</h3><p class="project-preview__description">Record on your Mac, then tell Claude or Codex how to cut the video, for example in the style of a creator you like. Simple REC saves screen, system sound and microphone as a timeline that AI assistants can read, and has its own editor. Runs locally. Free beta, English and German website, private source.</p><p class="project-preview__caption">1:22 minutes · studio tour, next to it the website.</p><p class="project-preview__links"><a href="https://simplerec.teamgoldllc.de" rel="noopener noreferrer">Open the website ↗</a><a href="https://github.com/Atakan-24/simple-rec" rel="noopener noreferrer">Downloads on GitHub ↗</a></p></article>
 <article class="project-preview" data-project="team-gold-crm-showcase"><p class="project-preview__type">Own business system · case study</p>
 <div class="project-preview__media"><video controls playsinline preload="none" poster="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/images/02-dashboard.png" aria-label="Team Gold CRM"><source src="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4" type="video/mp4"><a href="https://raw.githubusercontent.com/Atakan-24/team-gold-crm-showcase/main/docs/media/demo.mp4">Watch video</a></video></div>
@@ -2132,7 +2134,7 @@ img { display: block; max-width: 100%; }
 </script>
 <script src="/project-media.js?v=5"></script>
 <script src="/rain.js?v=8" defer></script>
-<script src="/hero-art.js?v=10" defer></script>
+<script src="/hero-art.js?v=12" defer></script>
 <script src="/redraft.js?v=3" defer></script>
 </body>
 </html>

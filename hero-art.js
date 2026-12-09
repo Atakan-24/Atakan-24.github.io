@@ -17,7 +17,7 @@
   var wide = false;
   var running = false;
   var columns = {}; // letters by grid column, to find the ones under a raindrop
-  var seal, lit, base, swing, w, h, step;
+  var seal, lit, base, swing, w, h, step, box;
 
   // Lilac on the dark theme, dark gold on white; strong enough to read the shape.
   function paint() {
@@ -48,6 +48,7 @@
     var size = wide ? Math.min(h * 1.04, w * 0.52) : Math.min(w, h);
     var x0 = wide ? w * 0.98 - size : (w - size) / 2;
     var y0 = (h - size) / 2;
+    box = [x0, y0, size];
     step = size / 66; // same number of letters on a phone as on a laptop
     var stream = [];
     projects.forEach(function (p, i) {
@@ -126,8 +127,11 @@
     hover = -1;
     hero.style.cursor = '';
   });
-  hero.addEventListener('click', function () {
-    if (hover >= 0) projects[hover].card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // A click on the seal opens the project library, on phones too.
+  hero.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    var r = canvas.getBoundingClientRect();
+    if (inSeal((e.clientX - r.left - box[0]) / box[2], (e.clientY - r.top - box[1]) / box[2])) location.href = '/projects/?lang=' + document.documentElement.lang;
   });
 
   new IntersectionObserver(function (entries) {
