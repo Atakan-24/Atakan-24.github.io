@@ -45,9 +45,9 @@
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     wide = w >= 900;
-    var size = wide ? Math.min(h * 1.04, w * 0.52) : Math.min(w * 0.92, h * 0.55);
+    var size = wide ? Math.min(h * 1.04, w * 0.52) : Math.min(w, h);
     var x0 = wide ? w * 0.98 - size : (w - size) / 2;
-    var y0 = wide ? (h - size) / 2 : h - size - 16;
+    var y0 = (h - size) / 2;
     var stream = [];
     projects.forEach(function (p, i) {
       for (var k = 0; k < p.name.length; k++) stream.push([p.name[k], i]);
@@ -89,7 +89,7 @@
       l.oy += (dy / d * push - l.oy) * 0.18;
       var wave = base + swing * Math.sin(t * 0.0018 - (l.x + l.y) * 0.012);
       var on = l.p === hover && hover >= 0;
-      var alpha = wide ? wave : wave * 0.45;
+      var alpha = wave;
       l.glow *= 0.97; // fades into a short trail behind the drop
       if (on) ctx.fillStyle = 'rgba(' + lit + ',1)';
       else ctx.fillStyle = 'rgba(' + seal + ',' + Math.min(1, alpha + l.glow * 0.25) + ')'; // a drop only brightens a little
