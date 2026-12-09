@@ -15,6 +15,7 @@
   var pointer = { x: -1e4, y: -1e4 };
   var hover = -1;
   var wide = false;
+  var board = false; // the hidden prayer board (prayer-board.js) centres the seal
   var running = false;
   var columns = {}; // letters by grid column, to find the ones under a raindrop
   var seal, lit, base, swing, w, h, step, box;
@@ -46,7 +47,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     wide = w >= 900;
     var size = wide ? Math.min(h * 1.04, w * 0.52) : Math.min(w, h);
-    var x0 = wide ? w * 0.98 - size : (w - size) / 2;
+    var x0 = wide && !board ? w * 0.98 - size : (w - size) / 2;
     var y0 = (h - size) / 2;
     box = [x0, y0, size];
     step = size / 66; // same number of letters on a phone as on a laptop
@@ -127,11 +128,32 @@
     hover = -1;
     hero.style.cursor = '';
   });
-  // A click on the seal opens the project library, on phones too.
+  function toggleBoard() {
+    board = !board;
+    hero.classList.toggle('is-board', board);
+    document.dispatchEvent(new Event('v4:board'));
+    layout();
+  }
+  document.addEventListener('v4:board-close', toggleBoard);
+  addEventListener('keydown', function (e) { if (board && e.key === 'Escape') toggleBoard(); });
+
+  // A click on the seal opens the project library, on phones too, with the
+  // scroll of the project under the pointer already open.
   hero.addEventListener('click', function (e) {
     if (e.target.closest('a, button')) return;
-    var r = canvas.getBoundingClientRect();
-    if (inSeal((e.clientX - r.left - box[0]) / box[2], (e.clientY - r.top - box[1]) / box[2])) location.href = '/projects/?lang=' + document.documentElement.lang;
+    var x = e.clientX - canvas.getBoundingClientRect().left;
+    var y = e.clientY - canvas.getBoundingClientRect().top;
+    var u = (x - box[0]) / box[2];
+    var v = (y - box[1]) / box[2];
+    // Secret: the opening of the archway turns the hero into the prayer board.
+    if (!inSeal(u, v) && u > 0.42 && u < 0.58 && v > 0.64 && v < 0.9) {
+      toggleBoard();
+      return;
+    }
+    if (!inSeal(u, v)) return;
+    var p = nearest(x, y);
+    var scroll = p >= 0 ? '#' + projects[p].card.dataset.project : '';
+    location.href = '/projects/?lang=' + document.documentElement.lang + scroll;
   });
 
   new IntersectionObserver(function (entries) {

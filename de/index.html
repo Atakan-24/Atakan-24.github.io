@@ -373,6 +373,23 @@ img { display: block; max-width: 100%; }
   .v4-hero .v4-hero__lede, .v4-hero .v4-hero__act { margin-inline: 0; justify-content: flex-start; }
 }
 .v4-hero__copy { position: relative; z-index: 2; }
+/* Hidden prayer board (prayer-board.js), opened from the archway of the seal. */
+#hero.is-board .v4-hero__copy { visibility: hidden; }
+.pb { position: absolute; inset: 0 0 0 0; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr; gap: 1rem 30%; padding: 4.5rem 0 1.2rem; color: var(--sc-accent); font-family: "IBM Plex Mono", monospace; text-align: left; }
+.pb header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding-bottom: .7rem; border-bottom: 1px solid color-mix(in oklab, currentColor 27%, transparent); font-size: 1.05rem; }
+.pb-hijri { margin-left: auto; font-weight: 600; font-size: 1.3rem; }
+.pb-close { width: 40px; height: 40px; border: 1px solid color-mix(in oklab, currentColor 40%, transparent); border-radius: 8px; background: none; color: inherit; font-size: 1.3rem; cursor: pointer; }
+.pb-side p { margin: 0; text-align: center; font-size: 1.2rem; }
+.pb-side .pb-left-ar, .pb-side .pb-left { font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 700; line-height: 1.05; }
+.pb-side .pb-now { display: block; margin: .4rem auto 0; font-size: clamp(3rem, 6.5vw, 6rem); color: var(--sc-accent); opacity: .75; }
+.pb-city { font: inherit; font-weight: 600; color: inherit; background: none; border: 1px solid color-mix(in oklab, currentColor 40%, transparent); border-radius: 8px; padding: .3rem .5rem; }
+.pb-city option { color: initial; }
+.pb-times { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+.pb-times li { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid color-mix(in oklab, currentColor 20%, transparent); font-size: 1.3rem; }
+.pb-times b { font-size: clamp(2rem, 3.8vw, 3.2rem); font-weight: 700; }
+.pb-times canvas { font-size: clamp(1.8rem, 3.4vw, 2.9rem); color: var(--sc-accent); opacity: .75; }
+@media (max-width: 899px) { .pb { position: relative; grid-template-columns: minmax(0, 1fr); gap: 1rem; grid-row: 1; } .pb-hijri { font-size: 1rem; } .pb-date { order: 1; width: 100%; } }
 .v4-hero__drift { transform: translate3d(0, calc(var(--sc-p, 0) * -5vh), 0); will-change: transform; }
 .v4-hero__h1 {
   font-size: clamp(3rem, 6.4vw, 6.5rem); font-weight: 650; line-height: 1;
@@ -2139,6 +2156,7 @@ img { display: block; max-width: 100%; }
 
 <script src="/project-media.js?v=5"></script>
 <script src="/rain.js?v=8" defer></script>
-<script src="/hero-art.js?v=12" defer></script>
+<script src="/hero-art.js?v=14" defer></script>
+<script src="/prayer-board.js?v=4" defer></script>
 <script src="/redraft.js?v=3" defer></script>
 </body></html>

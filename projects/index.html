@@ -39,7 +39,7 @@ function setLanguage(value){lang=value;document.documentElement.lang=lang;docume
 // On a phone the board sits below the list, so jump down to the scroll that opens.
 buttons.forEach(button=>button.addEventListener('click',()=>{select(button.dataset.id);if(matchMedia('(max-width:820px)').matches)document.querySelector('main').scrollIntoView({behavior:'smooth'});}));
 search.addEventListener('input',filter);kind.addEventListener('change',filter);languageButton.addEventListener('click',()=>setLanguage(lang==='de'?'en':'de'));
-select(location.hash.slice(1)||(sheets.some(sheet=>sheet.id==='team-gold-crm-showcase')?'team-gold-crm-showcase':buttons[0]?.dataset.id));setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'de');
+select(sheets.some(sheet=>'#'+sheet.id===location.hash)?location.hash.slice(1):(sheets.some(sheet=>sheet.id==='team-gold-crm-showcase')?'team-gold-crm-showcase':buttons[0]?.dataset.id));setLanguage(new URLSearchParams(location.search).get('lang')==='en'?'en':'de');
 const themeButton=document.getElementById('theme-toggle');
 function setTheme(mode,persist){if(mode==='dark')document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;themeButton.textContent=mode==='dark'?'Light':'Dark';themeButton.setAttribute('aria-pressed',String(mode==='dark'));if(persist)try{localStorage.setItem('v4-theme',mode)}catch(e){}document.dispatchEvent(new CustomEvent('v4:theme',{detail:mode}));}
 let savedTheme=null;try{savedTheme=localStorage.getItem('v4-theme')}catch(e){}
