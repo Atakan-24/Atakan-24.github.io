@@ -41,7 +41,11 @@
   {
    "@type": "Organization",
    "@id": "https://teamgoldllc.de/#organization",
-   "name": "TEAM Gold LLC",
+   "name": "TEAM GOLD LLC",
+   "alternateName": [
+    "TEAM Gold LLC",
+    "Team Gold LLC"
+   ],
    "url": "https://teamgoldllc.de/"
   },
   {
@@ -76,7 +80,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction:ital,wght@0,400;0,700;1,400&family=Redaction+35:wght@700&family=Redaction+50:wght@700&family=Redaction+70:wght@700&family=Redaction+100:wght@700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<!-- fonts load without blocking the first paint; display=swap shows the fallback until they arrive -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction:ital,wght@0,400;0,700;1,400&family=Redaction+35:wght@700&family=Redaction+50:wght@700&family=Redaction+70:wght@700&family=Redaction+100:wght@700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Redaction:ital,wght@0,400;0,700;1,400&family=Redaction+35:wght@700&family=Redaction+50:wght@700&family=Redaction+70:wght@700&family=Redaction+100:wght@700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/scrollcraft.css">
 <link rel="stylesheet" href="/project-media.css?v=15">
 <style>
@@ -1145,10 +1151,10 @@ img { display: block; max-width: 100%; }
   <section id="photos" data-sc-act="pan" data-sc-span="2" data-sc-drift="#FBFAF8">
     <div data-sc-stage>
       <div class="v4-rail" data-sc-pan="0.06">
-        <figure class="v4-rail__photo"><img src="/projects/assets/hero-kaaba.jpg" width="1000" height="1334" alt="Atakan Ismail Öztunç am Geländer über der Kaaba in Mekka"></figure>
-        <figure class="v4-rail__photo"><img src="/projects/assets/me-1.jpg" loading="lazy" width="826" height="1100" alt="Atakan im Flugzeug"></figure>
-        <figure class="v4-rail__photo"><img src="/projects/assets/me-2.jpg" loading="lazy" width="1400" height="1050" alt="Atakan an der Cheops-Pyramide in Gizeh"></figure>
-        <figure class="v4-rail__photo"><img src="/projects/assets/me-3.jpg" loading="lazy" width="826" height="1100" alt="Atakan auf seinem Motorrad"></figure>
+        <figure class="v4-rail__photo"><img src="/projects/assets/hero-kaaba.jpg" srcset="/projects/assets/hero-kaaba-700.webp 700w, /projects/assets/hero-kaaba.jpg 1000w" sizes="(max-width: 760px) calc(100vw - 32px), 432px" width="1000" height="1334" alt="Atakan Ismail Öztunç am Geländer über der Kaaba in Mekka"></figure>
+        <figure class="v4-rail__photo"><img src="/projects/assets/me-1.jpg" srcset="/projects/assets/me-1-700.webp 700w, /projects/assets/me-1.jpg 826w" sizes="(max-width: 760px) calc(100vw - 32px), 432px" loading="lazy" width="826" height="1100" alt="Atakan im Flugzeug"></figure>
+        <figure class="v4-rail__photo"><img src="/projects/assets/me-2.jpg" srcset="/projects/assets/me-2-700.webp 700w, /projects/assets/me-2.jpg 1400w" sizes="(max-width: 760px) calc(100vw - 32px), 768px" loading="lazy" width="1400" height="1050" alt="Atakan an der Cheops-Pyramide in Gizeh"></figure>
+        <figure class="v4-rail__photo"><img src="/projects/assets/me-3.jpg" srcset="/projects/assets/me-3-700.webp 700w, /projects/assets/me-3.jpg 826w" sizes="(max-width: 760px) calc(100vw - 32px), 432px" loading="lazy" width="826" height="1100" alt="Atakan auf seinem Motorrad"></figure>
       </div>
     </div>
   </section>
@@ -1482,6 +1488,8 @@ img { display: block; max-width: 100%; }
               <span>Projekt-Bibliothek ↗<small>alle Projekte mit Bildern und Details</small></span></a>
             <a class="v4-big__btn v4-big__btn--ghost" href="https://teamgoldllc.de" rel="noopener noreferrer">
               <span>TEAM GOLD LLC · individuelle Software &amp; Projektpartnerschaften<small>teamgoldllc.de ↗</small></span></a>
+            <a class="v4-big__btn v4-big__btn--ghost" href="https://teamgoldllc.de/hvac" rel="noopener noreferrer">
+              <span>Telefonannahme nach Feierabend für HVAC-Firmen<small>teamgoldllc.de/hvac ↗</small></span></a>
           </div>
         </div>
       </div>
