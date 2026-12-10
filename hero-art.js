@@ -47,7 +47,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     wide = w >= 900;
     var size = wide ? Math.min(h * 1.04, w * 0.52) : Math.min(w, h);
-    var x0 = wide && !board ? w * 0.98 - size : (w - size) / 2;
+    var x0 = !wide ? (w - size) / 2 : board ? (w - size) / 2 + w * 0.04 : w * 0.98 - size; // the board nudges the seal right of centre
     var y0 = (h - size) / 2;
     box = [x0, y0, size];
     step = size / 66; // same number of letters on a phone as on a laptop

@@ -83,6 +83,9 @@
     var cell = 4.5; // fixed size: smaller digits blur, bigger ones break up large numerals
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = getComputedStyle(canvas).color;
+    ctx.globalAlpha = 0.45; // a faint solid numeral underneath keeps it readable on any screen
+    ctx.fillText(text, 0, h);
+    ctx.globalAlpha = 1;
     ctx.font = '500 ' + cell * 1.25 + 'px "IBM Plex Mono", monospace';
     for (var y = cell; y < h; y += cell * 1.2) {
       for (var x = 0; x < w; x += cell * 0.8) {
