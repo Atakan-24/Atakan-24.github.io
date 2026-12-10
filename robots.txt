@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atakan-24.github.io/sitemap.xml
+Sitemap: https://atakan-24.github.io/arch-linux-prayer-board/sitemap.xml
+Sitemap: https://atakan-24.github.io/hermes-ricing/sitemap.xml
